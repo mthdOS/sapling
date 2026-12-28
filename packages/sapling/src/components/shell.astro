@@ -75,7 +75,9 @@ const { title, description } = Astro.props;
     <Search client:idle sections={sections} />
     <script>
       import { trackPointerFocus } from "@compose/ui/lib/focus";
+      import { trackScrolling } from "@compose/ui/lib/scrollbar";
       trackPointerFocus();
+      trackScrolling();
     </script>
   </body>
 </html>
