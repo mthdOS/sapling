@@ -1,5 +1,5 @@
 ---
-import CheckIcon from "@compose/symbols/icons/check";
+import Checkmark1Icon from "@compose/symbols/icons/checkmark-1";
 import CopyIcon from "@compose/symbols/icons/copy-simple";
 import { buttonVariants } from "@compose/ui/components/button";
 import { Code } from "astro:components";
@@ -32,7 +32,7 @@ const { code, ...rest } = Astro.props;
       aria-label="Copy code"
       class={buttonVariants({ variant: "ghost-muted", size: "icon-sm" })}
     >
-      <span class="swap"><CopyIcon /><CheckIcon /></span>
+      <span class="swap"><CopyIcon /><Checkmark1Icon /></span>
     </button>
   </div>
 </figure>
