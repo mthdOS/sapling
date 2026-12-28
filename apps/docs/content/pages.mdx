@@ -51,3 +51,10 @@ You don't have to keep track of links when you rename a page. The next build sto
 Every page has a plain Markdown copy. To see it, click the Markdown button at the bottom of the navigation, or at the top of the page on a phone. Click it again to go back.
 
 This is useful when you want to give a page to a coding agent. You can also send it the file itself, which has the same address with `.md` at the end, as in [/pages.md](/pages.md). Demos are swapped for their source code, so the agent can read those too.
+
+If the agent needs more than one page, give it one of these:
+
+- [/llms.txt](/llms.txt) lists every page, with a link and the first paragraph. It follows the [llms.txt format](https://llmstxt.org).
+- [/llms-full.txt](/llms-full.txt) has every page in one file.
+
+Sapling writes both again on every build. Set `site` in `astro.config.ts`, as for [link previews](/config#link-previews), and their links work outside the site too.

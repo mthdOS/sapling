@@ -51,6 +51,10 @@ import { Sapling } from "@method/sapling/logo";
 
 Takumi doesn't run a browser, so check that it supports a style before using it. It never uses the computer's own fonts either. A letter that isn't in Compose's typefaces or in Takumi's built-in font, which covers Western European languages, is drawn as an empty box and the build prints a warning.
 
+## Files for agents
+
+`/llms.txt` lists every page with its first paragraph, in the format of [llmstxt.org](https://llmstxt.org), and `/llms-full.txt` has every page in one file. `src/lib/agents.ts` writes both from the pages, so a site has nothing to add. Their links are full addresses once `astro.config.ts` sets `site`.
+
 ## Icons
 
 Interface icons, such as search and copy, come from `@compose/symbols`. Marks for tools, languages and frameworks, such as Markdown or GitHub, come from [svgl](https://svgl.app) where it has them. Make each one a component like `method.tsx`, drawn in `currentColor` where the mark is a single colour.
@@ -75,4 +79,4 @@ Esqia wraps blocks in extra elements during development, so `prose.css` must not
 
 ## Checks
 
-`bun run test` covers reading the content and creating a site. Building a site stops at a page that is missing or unlisted, a link that goes nowhere, or a demo that doesn't exist. TypeScript does not check `.astro` files; a build catches what breaks in them.
+`bun run test` covers reading the content, the files for agents and creating a site. Building a site stops at a page that is missing or unlisted, a link that goes nowhere, or a demo that doesn't exist. TypeScript does not check `.astro` files; a build catches what breaks in them.

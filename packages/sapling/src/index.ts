@@ -8,6 +8,7 @@ import { existsSync } from "node:fs";
 import { markBlocks, refreshContent, startEditor } from "../dev/esqia";
 import { STAGE } from "../dev/names";
 import { iconLinks } from "./icons";
+import { FULL_TEXT, PAGE_LIST } from "./lib/address";
 
 export type { Site } from "./lib/site";
 
@@ -18,6 +19,8 @@ const ROUTES = {
   "/[...slug]": "./pages/[...slug].astro",
   "/[...slug].md": "./pages/[...slug].md.ts",
   "/cards/[name].png": "./pages/card.png.ts",
+  [PAGE_LIST]: "./pages/llms.txt.ts",
+  [FULL_TEXT]: "./pages/llms-full.txt.ts",
 };
 
 /**

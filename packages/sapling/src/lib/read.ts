@@ -7,7 +7,7 @@ import remarkParse from "remark-parse";
 import { unified } from "unified";
 import { visit } from "unist-util-visit";
 import { STAGE } from "../../dev/names";
-import { markdownOf } from "./address";
+import { FULL_TEXT, markdownOf, PAGE_LIST } from "./address";
 import type { Site } from "./site";
 
 export interface Heading {
@@ -78,6 +78,20 @@ export function splitAtHeadings(markdown: string): { id?: string; text: string }
   ];
 }
 
+/** Changes where the links in plain Markdown lead, and nothing else. */
+export function replaceLinks(markdown: string, change: (url: string) => string): string {
+  const parts: string[] = [];
+  let done = 0;
+  visit(plainParser.parse(markdown), "link", ({ children, position, url }) => {
+    // The address comes after the text, which may contain it too.
+    const start = markdown.indexOf(url, children.at(-1)?.position?.end.offset);
+    if (start < 0 || start >= (position?.end.offset ?? 0)) return;
+    parts.push(markdown.slice(done, start), change(url));
+    done = start + url.length;
+  });
+  return parts.join("") + markdown.slice(done);
+}
+
 export interface Page extends Parsed {
   /** Its file in `content/`, without the extension. */
   name: string;
@@ -140,13 +154,15 @@ export function readPages({ sections }: Site, files: ReadonlyMap<string, string>
 
 /** Throws for links between pages that go nowhere, naming each one. */
 export function checkLinks(pages: Page[]): void {
-  const addresses = new Set(
-    pages.flatMap(({ href, markdown, headings }) => [
+  const addresses = new Set([
+    PAGE_LIST,
+    FULL_TEXT,
+    ...pages.flatMap(({ href, markdown, headings }) => [
       href,
       markdown,
       ...headings.map(({ id }) => `${href}#${id}`),
     ]),
-  );
+  ]);
   const broken = pages.flatMap(({ href, links }) =>
     links
       .filter((link) => link.startsWith("/") || link.startsWith("#"))
