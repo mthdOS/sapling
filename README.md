@@ -10,7 +10,6 @@ This is a new site before you change anything. `bun run docs:new <name>` makes o
 | ------------------ | ----------------- | ------------------------------------------------- |
 | `packages/sapling` | `@method/sapling` | The framework, and the starter for a new site     |
 | `apps/docs`        | `@method/docs`    | Sapling's own docs, for `sapling.method.computer` |
-| `compose`          | `@compose/*`      | The Compose design system, as a Git submodule     |
 
 To start a site outside this repository, use the npm package: `npx @mthd/sapling <name>`. See [RELEASING.md](RELEASING.md) for how it is published.
 
@@ -19,7 +18,6 @@ To start a site outside this repository, use the npm package: `npx @mthd/sapling
 Needs Node 24 and the Bun version in `.bun-version`.
 
 ```bash
-git submodule update --init
 bun install
 bun run docs
 ```
@@ -44,12 +42,11 @@ bun run docs
 
 ## Compose
 
-Sapling takes its components, icons and typefaces from the commit of Compose that the submodule points to. To move to the latest:
+Sapling takes its components, tokens and typefaces from [`@mthd/compose`](https://www.npmjs.com/package/@mthd/compose). To move to a new version:
 
 ```bash
-git submodule update --remote compose
-bun install
+bun update --latest --filter '*' @mthd/compose
 bun run ci
 ```
 
-Change Compose in its own repository, not in `compose/`.
+Then set the same version in `packages/sapling/template/package.json`, which new sites start from.

@@ -1,10 +1,4 @@
 {
-  "extends": "@compose/tsconfig/web.json",
-  "compilerOptions": {
-    "types": ["astro/client"],
-    "lib": ["ES2023", "DOM", "DOM.Iterable"],
-    // The demos import Compose by its npm name, because readers copy them. Here that is the submodule.
-    "paths": { "@mthd/compose/*": ["../../compose/packages/ui/src/components/*"] }
-  },
+  "extends": "../../packages/sapling/template/tsconfig.json",
   "include": [".astro/types.d.ts", "*.ts", "demos"]
 }

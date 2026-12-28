@@ -1,8 +1,8 @@
 /**
  * Writes the npm package `@mthd/sapling` to `dist/sapling`, ready for `npm publish`.
  *
- * Inside this repository the packages are `@method/*` and `@compose/*`, scopes that belong to other people on npm, so
- * the copy gets the published names. Pages and components ship as source, because Astro compiles them with the site.
+ * Inside this repository the package is `@method/sapling`, a scope that belongs to someone else on npm, so the copy gets
+ * the published name. Pages and components ship as source, because Astro compiles them with the site.
  * What Node runs on its own, the integration and the `sapling` command, is compiled.
  */
 import {
@@ -22,26 +22,14 @@ import manifest from "./package.json" with { type: "json" };
 const HERE = import.meta.dirname;
 const OUT = path.join(HERE, "../../dist/sapling");
 
-/** The Compose release this version of Sapling is tested with. Raise it together with the `compose` submodule. */
-const COMPOSE = { "@mthd/compose": "^0.3.0" };
-
 const NAMES: [RegExp, string][] = [
   // Esqia is copied in below, so Vite reads it as part of Sapling.
   [/,\s*[`"]@method\/sapling > esqia[`"]/g, ""],
   [/(?<=from\s*")esqia(?=")/g, "../vendor/esqia/index.js"],
   [/(?<=from\s*")esqia\/(next|remark)(?=")/g, "../vendor/esqia/$1.js"],
-  [/@compose\/ui\/globals\.css/g, "@mthd/compose/styles.css"],
-  [/@compose\/ui\/components\//g, "@mthd/compose/"],
-  [/@compose\/ui\b/g, "@mthd/compose"],
-  [/@compose\/fonts\//g, "@mthd/compose/fonts/"],
-  // Compose's icons aren't on npm, so the ones Sapling draws are copied in below. Every import is in `src/components`.
-  [/@compose\/symbols\/icons\/([\w-]+)/g, "../../vendor/icons/$1.js"],
-  [/[`"]@compose\/symbols[`"],\s*/g, ""],
   [/@method\/sapling\b/g, "@mthd/sapling"],
   [/\bbun run\b/g, "npm run"],
   [/^.*`\/stageshow`.*\n\n/gm, ""],
-  // Compose's own stylesheet names its files for Tailwind.
-  [/^@source "[^"]*\/compose\/packages\/ui\/src";\n/gm, ""],
 ];
 
 const read = (file: string): string => readFileSync(file, "utf8");
@@ -58,8 +46,9 @@ for (const folder of ["src", "dev", "template"]) {
     filter: (file) => !LEFTOVERS.has(path.basename(file)),
   });
 }
-// The `/stageshow` preview draws with files from Compose's repository that aren't in its npm package.
-for (const file of ["stage.astro", "stage.tsx"]) rmSync(path.join(OUT, "dev", file));
+// The `/stageshow` preview is for work on Sapling itself.
+for (const file of ["frames.tsx", "stage.astro", "stage.css", "stage.tsx"])
+  rmSync(path.join(OUT, "dev", file));
 
 const compile: InlineConfig = {
   config: false,
@@ -111,25 +100,6 @@ for (const file of globSync("{src,dev}/**/*.{astro,css,js,ts,tsx}", { cwd: OUT }
   }
 }
 
-const symbols = path.join(HERE, "../../compose/packages/symbols");
-const icons = new Set<string>();
-for (const file of globSync("src/components/*.{astro,tsx}", { cwd: OUT })) {
-  for (const [, name = ""] of read(path.join(OUT, file)).matchAll(/vendor\/icons\/([\w-]+)\.js/g)) {
-    icons.add(`${name}.js`).add(`${name}.d.ts`);
-  }
-}
-for (const file of icons) {
-  cpSync(path.join(symbols, "dist", file), path.join(OUT, "vendor/icons", file));
-  // The files an icon shares with the others. A Set also visits what is added on the way.
-  const end = file.endsWith(".d.ts") ? ".d.ts" : ".js";
-  for (const [, name = ""] of read(path.join(symbols, "dist", file)).matchAll(
-    /"\.\/([\w-]+)\.js"/g,
-  )) {
-    icons.add(name + end);
-  }
-}
-cpSync(path.join(symbols, "LICENSE.md"), path.join(OUT, "vendor/icons/LICENSE.md"));
-
 // Esqia asks for Next.js as a peer, which would add 300 MB to every site. Sapling doesn't use that part, so it ships
 // Esqia's files, under Esqia's own license, and depends on what they import.
 const esqia = path.join(HERE, "node_modules/esqia");
@@ -154,26 +124,12 @@ writeJson(path.join(OUT, "template/package.json"), {
   },
   dependencies: {
     ...outside(template.dependencies),
-    ...COMPOSE,
     "@mthd/sapling": `^${manifest.version}`,
   },
   devDependencies: outside(template.devDependencies),
 });
-const settings = "../../compose/packages/tsconfig";
-const options = ["base.json", "web.json"].map(
-  (file) =>
-    (JSON.parse(read(path.join(HERE, settings, file))) as { compilerOptions: object })
-      .compilerOptions,
-);
-const site = JSON.parse(read(path.join(HERE, "template/tsconfig.json"))) as {
-  compilerOptions: object;
-  include: string[];
-};
-writeJson(path.join(OUT, "template/tsconfig.json"), {
-  compilerOptions: Object.assign({}, ...options, site.compilerOptions) as object,
-  include: site.include,
-});
 
+cpSync(path.join(HERE, "LICENSE-ICONS.md"), path.join(OUT, "LICENSE-ICONS.md"));
 cpSync(path.join(HERE, "npm.md"), path.join(OUT, "README.md"));
 cpSync(path.join(HERE, "../../LICENSE"), path.join(OUT, "LICENSE"));
 writeJson(path.join(OUT, "package.json"), {
@@ -195,7 +151,7 @@ writeJson(path.join(OUT, "package.json"), {
     "./logo": { types: "./src/logo.d.ts", default: "./src/logo.js" },
     "./package.json": "./package.json",
   },
-  dependencies: { ...editor, ...dependencies, ...COMPOSE },
+  dependencies: { ...editor, ...dependencies },
   peerDependencies: manifest.peerDependencies,
   publishConfig: { access: "public" },
 });

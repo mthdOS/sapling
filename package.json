@@ -3,20 +3,18 @@
   "private": true,
   "workspaces": [
     "apps/*",
-    "packages/*",
-    "compose/packages/*"
+    "packages/*"
   ],
   "type": "module",
   "scripts": {
     "prepare": "git config core.hooksPath .githooks || true",
-    "symbols": "bun run --cwd compose/packages/symbols build",
-    "docs": "bun run symbols && bun run --cwd apps/docs dev --open /stageshow",
+    "docs": "bun run --cwd apps/docs dev --open /stageshow",
     "docs:new": "bun run --cwd packages/sapling create",
     "pack": "bun run --cwd packages/sapling pack:npm",
-    "build": "bun run symbols && vp run --filter './apps/*' build",
+    "build": "vp run --filter './apps/*' build",
     "check": "vp check",
     "fix": "vp check --fix",
-    "check:types": "bun run symbols && vp run --filter './packages/*' --filter './apps/*' check:types",
+    "check:types": "vp run --filter './packages/*' --filter './apps/*' check:types",
     "test": "bun run --cwd packages/sapling test",
     "ci": "bun run check && bun run check:types && bun run test && bun run build"
   },

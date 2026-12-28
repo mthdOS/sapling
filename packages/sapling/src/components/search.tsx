@@ -8,7 +8,7 @@ import {
   CommandItem,
   CommandList,
   CommandSearch,
-} from "@compose/ui/components/command";
+} from "@mthd/compose/command";
 import { navigate } from "astro:transitions/client";
 import { useEffect, useState } from "react";
 import type { Section } from "../lib/pages";

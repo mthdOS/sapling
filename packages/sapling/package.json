@@ -17,9 +17,7 @@
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.0",
     "@astrojs/mdx": "^8.2.1",
-    "@compose/fonts": "workspace:*",
-    "@compose/symbols": "workspace:*",
-    "@compose/ui": "workspace:*",
+    "@mthd/compose": "^0.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "agentation": "^3.1.2",
     "esqia": "^0.2.10",
@@ -37,9 +35,9 @@
   },
   "devDependencies": {
     "@astrojs/react": "^7.1.11",
-    "@compose/tsconfig": "workspace:*",
     "@types/hast": "^3.0.5",
     "@types/mdast": "^4.0.4",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "astro": "^7.5.3",

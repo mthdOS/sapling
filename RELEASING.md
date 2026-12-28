@@ -6,7 +6,7 @@ You need an npm account that can publish to `@mthd`, with a security key. A publ
 
 ## Prepare
 
-1. If Sapling needs something new from Compose, wait for that version of `@mthd/compose` to be on npm. Then move the `compose` submodule to its commit, and raise the version under `COMPOSE` in `packages/sapling/pack.ts`.
+1. If Sapling needs something new from Compose, wait for that version of `@mthd/compose` to be on npm. Then move Sapling to it, as `README.md` describes.
 2. On a new branch, set the version in `packages/sapling/package.json`.
 3. Run `bun run ci`.
 4. Merge the branch into `main`, and check out the merge.

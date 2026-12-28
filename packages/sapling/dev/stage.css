@@ -1,0 +1,4 @@
+@import "../src/styles/globals.css";
+
+/* The preview uses classes that no site does. */
+@source "./";

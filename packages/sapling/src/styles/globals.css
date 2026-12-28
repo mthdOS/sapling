@@ -1,10 +1,9 @@
 @import "tailwindcss";
-@import "@compose/ui/globals.css";
+@import "@mthd/compose/styles.css";
 @import "./prose.css";
 
-/* Tailwind scans the site on its own. These two live outside it. */
+/* Tailwind scans the site on its own. Sapling lives outside it, and Compose names its own files. */
 @source "../";
-@source "../../../../compose/packages/ui/src";
 
 :root {
   /* The page is three columns: navigation, the reading column, and the outline. */

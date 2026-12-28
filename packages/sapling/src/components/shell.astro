@@ -70,8 +70,8 @@ const exists = pages.some(({ href }) => href === pageOf(Astro.url.pathname));
     <Copy />
     <Search client:idle sections={sections} />
     <script>
-      import { trackPointerFocus } from "@compose/ui/lib/focus";
-      import { trackScrolling } from "@compose/ui/lib/scrollbar";
+      import { trackPointerFocus } from "@mthd/compose/lib/focus";
+      import { trackScrolling } from "@mthd/compose/lib/scrollbar";
       import { start } from "../lib/router";
 
       trackPointerFocus();

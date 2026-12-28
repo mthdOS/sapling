@@ -1,7 +1,7 @@
-import StarIcon from "@compose/symbols/icons/star-filled";
 import { describeRepository, type Repository } from "../lib/host";
 import { GitHub } from "./github";
 import { Tangled } from "./tangled";
+import { StarIcon } from "./symbols";
 
 const logos = { GitHub, Tangled };
 

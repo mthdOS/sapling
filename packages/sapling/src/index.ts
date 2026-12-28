@@ -86,8 +86,6 @@ export function sapling(): AstroIntegration {
               // Every island is scanned at start-up. A dependency found later would reload the page mid-visit.
               entries: ["demos/*.tsx", here("./components/*.tsx"), here("../dev/*.tsx")],
               include: [
-                // Linked source of thousands of modules: bundled once, instead of one request per icon.
-                "@compose/symbols",
                 "react",
                 "react-dom",
                 "react-dom/client",

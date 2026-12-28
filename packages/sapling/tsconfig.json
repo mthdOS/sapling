@@ -1,8 +1,6 @@
 {
-  "extends": "@compose/tsconfig/web.json",
+  "extends": "./template/tsconfig.json",
   "compilerOptions": {
-    "types": ["astro/client"],
-    "lib": ["ES2023", "DOM", "DOM.Iterable"],
     // The engine reads the site it is installed in through `@site`. Here the starter stands in for that site.
     "paths": { "@site/*": ["./template/*"], "@method/sapling": ["./src/index.ts"] }
   },

@@ -1,5 +1,5 @@
-import sans from "@compose/fonts/fonts/ComposeSans/webfonts/ComposeSans-Variable.woff2?inline";
-import serif from "@compose/fonts/fonts/ComposeSerif/webfonts/ComposeSerif-Variable.woff2?inline";
+import sans from "@mthd/compose/fonts/fonts/ComposeSans/webfonts/ComposeSans-Variable.woff2?inline";
+import serif from "@mthd/compose/fonts/fonts/ComposeSerif/webfonts/ComposeSerif-Variable.woff2?inline";
 import { createElement } from "react";
 import site from "@site/docs.config";
 import { Card, CARD_SIZE, CardTitle, TEXT_WIDTH, type CardText } from "../components/card";

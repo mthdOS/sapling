@@ -1,5 +1,4 @@
-import MenuIcon from "@compose/symbols/icons/bars-three";
-import { Button } from "@compose/ui/components/button";
+import { Button } from "@mthd/compose/button";
 import {
   Drawer,
   DrawerHeader,
@@ -7,10 +6,11 @@ import {
   DrawerPopup,
   DrawerTitle,
   DrawerTrigger,
-} from "@compose/ui/components/drawer";
+} from "@mthd/compose/drawer";
 import { useState } from "react";
 import type { Section } from "../lib/pages";
 import { Links } from "./links";
+import { MenuIcon } from "./symbols";
 
 /** The navigation on narrow screens. */
 export function Menu({ sections }: { sections: Section[] }) {
