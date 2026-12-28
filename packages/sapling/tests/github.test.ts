@@ -3,8 +3,17 @@ import { describeRepository, readRepository } from "../src/lib/github";
 
 const answer = (body: unknown, status = 200) =>
   vi.fn<typeof fetch>(async () => new Response(JSON.stringify(body), { status }));
-const starred = (stars: number) =>
-  readRepository("example/handbook", answer({ stargazers_count: stars }));
+const released = (tag: string) => () => Response.json({ tag_name: tag });
+const unreleased = () => Response.json({ message: "Not Found" }, { status: 404 });
+
+/** GitHub, for a repository with this many stars, and this answer about its latest release. */
+const github = (stars: number, latest: () => Response = unreleased) =>
+  vi.fn<typeof fetch>(async (address) =>
+    String(address).endsWith("/releases/latest")
+      ? latest()
+      : Response.json({ stargazers_count: stars }),
+  );
+const starred = (stars: number) => readRepository("example/handbook", github(stars));
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -19,7 +28,28 @@ describe("readRepository", () => {
     expect((await starred(1234)).stars).toBe("1.2k");
   });
 
-  it("keeps the link and warns when GitHub gives no count", async () => {
+  it("shows the latest release as its tag names it", async () => {
+    const { version } = await readRepository("example/handbook", github(1, released("v1.2.0")));
+    expect(version).toBe("v1.2.0");
+  });
+
+  it("shows no version for a repository without releases, and doesn't warn", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    expect((await starred(1)).version).toBeUndefined();
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it("keeps the stars when only the release can't be read", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const failing = github(1, () => Response.json({}, { status: 500 }));
+    expect(await readRepository("example/handbook", failing)).toEqual({
+      href: "https://github.com/example/handbook",
+      stars: "1",
+    });
+    expect(warn).toHaveBeenCalledExactlyOnceWith(expect.stringContaining("no version"));
+  });
+
+  it("keeps the link and warns when GitHub gives neither", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     const offline = vi.fn<typeof fetch>(async () => {
       throw new Error("offline");
@@ -29,7 +59,7 @@ describe("readRepository", () => {
         href: "https://github.com/example/handbook",
       });
     }
-    expect(warn).toHaveBeenCalledTimes(3);
+    expect(warn).toHaveBeenCalledTimes(6);
     expect(warn).toHaveBeenCalledWith(expect.stringContaining("403 for example/handbook"));
   });
 

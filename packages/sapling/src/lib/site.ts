@@ -8,7 +8,7 @@ export interface Site {
   logo?: ComponentType<{ size: number }>;
   /** Text beside the logo in the header, in place of `name`. */
   logoText?: string;
-  /** The product's repository on GitHub, as `owner/name`. A footer links to it with its stars. */
+  /** The product's repository on GitHub, as `owner/name`. A footer links to it with its stars, and to its latest release. */
   github?: `${string}/${string}`;
   /** What a shared link to the first page says. The site's `name` and the page's first paragraph unless set. */
   share?: { title?: string; description?: string };

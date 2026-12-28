@@ -48,13 +48,15 @@ Without a `logo`, the header shows the Method logo, alone unless you set `logoTe
 
 ## GitHub
 
-Set `github` to add a footer with a link to your repository and its number of stars:
+Set `github` to add a footer with your latest release, and a link to your repository with its number of stars:
 
 ```ts
 github: "example/handbook",
 ```
 
-The stars are counted when you build the site. If GitHub doesn't answer, the link shows without a number. On a shared build server, set `GITHUB_TOKEN` to raise GitHub's limit on requests.
+The release shows as its tag, such as `v1.2.0`. If your repository has no releases, the footer shows no version.
+
+Both are read when you build the site, so build it again after each release. If GitHub doesn't answer, the footer leaves them out. On a shared build server, set `GITHUB_TOKEN` to raise GitHub's limit on requests.
 
 ## Icons
 
