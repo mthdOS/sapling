@@ -1,6 +1,6 @@
 # Configuration
 
-Every option in `docs.config.ts`, the one config file a site needs.
+The options you set in `docs.config.ts`, and two that belong in `astro.config.ts`.
 
 ```ts
 import type { Site } from "@method/sapling";
@@ -24,69 +24,57 @@ export default site;
 | `sections` | Headings in the navigation, each with its pages in order    | Yes    |
 | `logo`     | A React component that draws the logo at a `size` in pixels | No     |
 | `logoText` | Text beside the logo, if you want something other than `name` | No   |
-| `github`   | The repository to link to, as `owner/name`                  | No     |
+| `github`   | A GitHub repository to link to in a footer, as `owner/name` | No     |
 | `share`    | The `title` and `description` in the first page's link preview | No   |
 
 Each name in `sections` is a file, so `quickstart` is `content/quickstart.mdx`. One of them has to be `index`, the first page.
 
 ## Logo
 
-The header shows your `logo` with the site's `name` beside it. Without a `logo`, it shows the Method logo, alone unless you set `logoText`.
-
-Import the component at the top of the config:
+The header shows your logo with the site's `name` beside it. Import the component at the top of the config, then set it as `logo`:
 
 ```ts
 import { Handbook } from "./logos/handbook";
+
+const site: Site = {
+  logo: Handbook,
+  // The other options
+};
 ```
 
 Draw it in `currentColor`, so it follows the theme.
 
-## GitHub link
+Without a `logo`, the header shows the Method logo, alone unless you set `logoText`.
 
-Set `github` to add a footer that links to the product's repository, with the number of stars it has:
+## GitHub
+
+Set `github` to add a footer with a link to your repository and its number of stars:
 
 ```ts
 github: "example/handbook",
 ```
 
-The number is read when the site is built, so it changes the next time you build. If GitHub doesn't give a number, the build carries on and the link shows without one.
-
-GitHub limits how often a machine can ask. If your builds run on a shared one, set `GITHUB_TOKEN` in the build's environment to raise the limit.
+The stars are counted when you build the site. If GitHub doesn't answer, the link shows without a number. On a shared build server, set `GITHUB_TOKEN` to raise GitHub's limit on requests.
 
 ## Icons
 
-The browser tab shows your `logo`, or the Method logo if you haven't set one. It is drawn for you and follows the reader's light or dark system theme.
+The browser tab shows your `logo`, light or dark to match the reader's system. For phones and older browsers, add these files to `public`:
 
-To cover phones and older browsers too, put any of these in the site's `public` folder. Every page then links to the ones it finds.
+| File                                                          | Where it shows                                   |
+| ------------------------------------------------------------- | ------------------------------------------------ |
+| `apple-touch-icon.png`, 180 pixels square                     | The home screen on iPhone and iPad               |
+| `site.webmanifest`                                            | The home screen on Android, with the icons it lists |
+| `favicon-16x16.png`, `favicon-32x32.png`, `favicon-96x96.png` | Tabs in browsers that can't show an SVG          |
 
-| File                                                          | Where it shows                          |
-| ------------------------------------------------------------- | --------------------------------------- |
-| `favicon-16x16.png`, `favicon-32x32.png`, `favicon-96x96.png` | Tabs in browsers that can't show an SVG |
-| `apple-touch-icon.png`, 180 pixels square                     | The home screen on iPhone and iPad      |
-| `site.webmanifest`                                            | Android, through the icons it lists     |
+Give `apple-touch-icon.png` a solid background, because iPhones turn a clear one black. To open the site from the home screen without the browser's address bar, put `"display": "standalone"` in `site.webmanifest`.
 
-<Note>
-  Give `apple-touch-icon.png` a solid background. iPhones turn a clear one black.
-</Note>
-
-Safari shows its address bar on every page you open in it. To hide it, readers can add the site to their Home Screen. Put `"display": "standalone"` in `site.webmanifest` so that it opens without one there.
-
-To use a different icon in the tab, add your own `favicon.svg`. Safari always shows it in its light colours, so add `favicon-light.png` and `favicon-dark.png` too, 32 pixels square, for Safari to use in light and dark mode.
+To replace the icon in the tab, add your own `favicon.svg`. Safari doesn't change it for dark mode, so add `favicon-light.png` and `favicon-dark.png` too, 32 pixels square.
 
 ## Link previews
 
-When someone shares a link to your docs, most apps show a card with an image. Sapling draws one for every page, with its title, its first paragraph and your logo. It is redrawn on every build. To see one, open `/cards/config.png` on your site, using the name of any page.
+Sapling draws an image for every page, which most apps show when someone shares a link to it. The image has the page's title, its first paragraph and your logo. To see one, open `/cards/config.png`, using the name of any page.
 
-The first page stands for the whole site, so its card shows the site's `name` instead of a title. Use `share` to say something better:
-
-```ts
-share: {
-  title: "How we work",
-  description: "Everything a new colleague needs in the first week.",
-},
-```
-
-Apps only show the image if they know its full address, so add the site's own to `astro.config.ts`:
+Apps need the image's full address, so set the site's own in `astro.config.ts`:
 
 ```ts
 export default defineConfig({
@@ -95,9 +83,18 @@ export default defineConfig({
 });
 ```
 
+The first page's image shows the site's `name`. Use `share` to say something else:
+
+```ts
+share: {
+  title: "How we work",
+  description: "Everything a new colleague needs in the first week.",
+},
+```
+
 ## Port
 
-The address in development is Astro's to set, in `astro.config.ts`. Give each site its own port to run two at once.
+To run two sites at once, give each its own port in `astro.config.ts`:
 
 ```ts
 export default defineConfig({
