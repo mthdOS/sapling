@@ -24,6 +24,8 @@ A site documents one product and has its own address, such as `sapling.method.co
 | `dev/`            | Development only: the editor, notes and Stageshow                        |
 | `template/`       | The starter, a complete site                                             |
 | `create.ts`       | Copies the starter                                                       |
+| `cli.ts`          | The `sapling` command of the npm package                                 |
+| `pack.ts`         | Writes the npm package, with `npm.md` as its README                      |
 
 ### Names
 

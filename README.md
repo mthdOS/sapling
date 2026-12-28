@@ -11,6 +11,8 @@ This is a new site before you change anything. `bun run docs:new <name>` makes o
 | `apps/docs`        | `@method/docs`    | Sapling's own docs, for `sapling.method.computer` |
 | `compose`          | `@compose/*`      | The Compose design system, as a Git submodule     |
 
+To start a site outside this repository, use the npm package: `npx @mthd/sapling <name>`. See [RELEASING.md](RELEASING.md) for how it is published.
+
 ## Setup
 
 Needs Node 24 and the Bun version in `.bun-version`.
@@ -37,6 +39,7 @@ bun run docs
 | `bun run check:types`            | TypeScript 7 across the framework and sites |
 | `bun run test`                   | The framework's tests                       |
 | `bun run ci`                     | Every check, in order                       |
+| `bun run pack`                   | Write the npm package to `dist/sapling`     |
 
 ## Compose
 
