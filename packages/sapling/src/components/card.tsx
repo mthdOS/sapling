@@ -4,8 +4,8 @@ import { MethodShaded } from "./method";
 /** The image's size in pixels. Apps crop a shared link's image to this shape. */
 export const CARD_SIZE = { width: 1200, height: 630 };
 
-/** Room for the text: the paper's 744 pixels less its margins. */
-export const TEXT_WIDTH = 612;
+/** Room for the text: the paper's 744 pixels less its margins. The right one is wider, so a full line stays clear of the ink. */
+export const TEXT_WIDTH = 552;
 
 const PAPER = { background: "#f5f5f5", title: "#343434", text: "#636363" };
 const INK = { background: "#161616", logo: "#f5f5f5" };
@@ -61,7 +61,7 @@ export function Card({ logo: Logo, name, section, description, titleLines, ...ti
           color: PAPER.text,
           display: "flex",
           flexDirection: "column",
-          padding: "64px 60px 68px 72px",
+          padding: "64px 120px 68px 72px",
           width: 744,
         }}
       >
@@ -86,7 +86,7 @@ export function Card({ logo: Logo, name, section, description, titleLines, ...ti
         <div
           style={{
             fontSize: 30,
-            lineClamp: titleLines > 2 ? 2 : 3,
+            lineClamp: titleLines > 2 ? 2 : 4,
             lineHeight: 1.4,
             marginTop: 30,
             textWrap: "balance",
