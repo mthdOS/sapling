@@ -1,6 +1,6 @@
 # Docs site
 
-Built with Sapling (`@method/sapling`), an Astro integration in `packages/sapling`. This folder holds only what is particular to this site; the layout, components and editor are in the package.
+Built with Sapling (`@method/sapling`), an Astro integration. This folder holds only what is particular to this site; the layout, components and editor are in the package.
 
 - `docs.config.ts`: the name, the sections, and the order of the pages.
 - `content/<page>.mdx`: one file per page, served at `/<page>`. `index` is the first page, at `/`.

@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { unified } from "@astrojs/markdown-remark";
 import mdx from "@astrojs/mdx";
@@ -27,8 +28,8 @@ const ROUTES = {
  * Sapling, the docs framework, as one Astro integration. The project it is added to holds only what differs between sites:
  * `docs.config.ts`, `content/` and `demos/`.
  *
- * In development it adds an editor that saves to the MDX files (Esqia), notes for a coding agent (Agentation) and a
- * preview at `/stageshow`. A build has none of them.
+ * In development it adds an editor that saves to the MDX files (Esqia) and notes for a coding agent (Agentation). In
+ * Sapling's own repository it also adds a preview at `/stageshow`. A build has none of them.
  */
 export function sapling(): AstroIntegration {
   return {
@@ -47,7 +48,9 @@ export function sapling(): AstroIntegration {
 
         const dev = command === "dev";
         if (dev) {
-          injectRoute({ pattern: STAGE, entrypoint: here("../dev/stage.astro") });
+          // The npm package leaves the preview out: see `pack.ts`.
+          const stage = here("../dev/stage.astro");
+          if (existsSync(stage)) injectRoute({ pattern: STAGE, entrypoint: stage });
           injectScript("page", `import ${JSON.stringify(here("../dev/tools.tsx"))};`);
         }
 

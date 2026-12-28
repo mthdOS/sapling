@@ -1,6 +1,6 @@
 {
   "name": "@method/sapling",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "Sapling, the Method docs framework: an Astro integration, and the starter for a new site.",
   "type": "module",
@@ -10,6 +10,7 @@
   },
   "scripts": {
     "create": "bun create.ts",
+    "pack:npm": "bun pack.ts",
     "check:types": "tsc --noEmit",
     "test": "vp test run"
   },

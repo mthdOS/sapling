@@ -12,6 +12,7 @@
     "symbols": "bun run --cwd compose/packages/symbols build",
     "docs": "bun run symbols && bun run --cwd apps/docs dev --open /stageshow",
     "docs:new": "bun run --cwd packages/sapling create",
+    "pack": "bun run --cwd packages/sapling pack:npm",
     "build": "bun run symbols && vp run --filter './apps/*' build",
     "check": "vp check",
     "fix": "vp check --fix",

@@ -1,4 +1,4 @@
-A docs site built with Sapling, the framework in `packages/sapling`.
+A docs site built with [Sapling](https://sapling.method.computer).
 
 | Command           | Does                                                    |
 | ----------------- | ------------------------------------------------------- |
@@ -6,7 +6,7 @@ A docs site built with Sapling, the framework in `packages/sapling`.
 | `bun run build`   | Build to `dist/`, and find dead links and missing pages |
 | `bun run preview` | Serve the build                                         |
 
-Add `--open /stageshow` to `bun run dev` to see the site in a browser window and on a phone.
+While the site runs, open `/stageshow` to see it in a browser window and on a phone.
 
 ```
 ├── docs.config.ts    The name, the sections, and the order of the pages
