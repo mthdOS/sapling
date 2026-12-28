@@ -20,6 +20,8 @@ bun run docs
 
 `bun run docs` opens the Method site in Stageshow, with inline editing.
 
+`bun install` also turns on a Git hook that refuses to force-push or delete `main`. It only guards against accidents: `git push --no-verify` skips it.
+
 ## Commands
 
 | Command                         | Does                                        |

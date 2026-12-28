@@ -1,0 +1,29 @@
+#!/bin/sh
+# Refuses to delete main or rewrite its history on the remote.
+# `bun install` turns this on. `git push --no-verify` skips it.
+
+status=0
+while read -r _ local_sha remote_ref remote_sha; do
+  [ "$remote_ref" = refs/heads/main ] || continue
+
+  # Git sends an all-zero id for a side that has no commit.
+  case $local_sha in
+    *[!0]*) ;;
+    *)
+      echo "pre-push: refusing to delete main on the remote." >&2
+      status=1
+      continue
+      ;;
+  esac
+  case $remote_sha in
+    *[!0]*) ;;
+    *) continue ;;
+  esac
+
+  if ! git merge-base --is-ancestor "$remote_sha" "$local_sha" 2>/dev/null; then
+    echo "pre-push: refusing to force-push main. It would drop commits from the remote." >&2
+    echo "Run 'git pull --rebase origin main', then push without --force." >&2
+    status=1
+  fi
+done
+exit $status
