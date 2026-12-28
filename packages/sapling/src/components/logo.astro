@@ -11,7 +11,8 @@ const text = site.logoText ?? (Logo && name);
   href="/"
   class="relative inline-flex min-h-6 w-fit items-center gap-2 text-foreground before:absolute before:-inset-2.5"
 >
-  {Logo ? <Logo size={18} /> : <MethodShaded className="shrink-0" height={text ? 18 : 22} />}
+  {/* As large as the search icon below it in the sidebar, so their centres and the words beside them line up. */}
+  {Logo ? <Logo size={16} /> : <MethodShaded className="shrink-0" height={text ? 18 : 22} />}
   {text && <span class="font-serif text-xl leading-none tracking-[-0.02em]">{text}</span>}
   <span class="sr-only">{text ? "home" : `${name} docs home`}</span>
 </a>
