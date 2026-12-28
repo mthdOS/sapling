@@ -23,7 +23,7 @@ const HERE = import.meta.dirname;
 const OUT = path.join(HERE, "../../dist/sapling");
 
 /** The Compose release this version of Sapling is tested with. Raise it together with the `compose` submodule. */
-const COMPOSE = { "@mthd/compose": "^0.2.0" };
+const COMPOSE = { "@mthd/compose": "^0.3.0" };
 
 const NAMES: [RegExp, string][] = [
   // Esqia is copied in below, so Vite reads it as part of Sapling.
