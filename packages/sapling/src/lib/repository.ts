@@ -11,3 +11,9 @@ async function findRepository(): Promise<Repository | undefined> {
 
 /** The site's repository, if it names one. What the footer shows of it is read once, when the site is built. */
 export const repository = await findRepository();
+
+/** The repository with the releases. A mirror on GitHub may have the code and no releases. */
+export const released =
+  site.github && site.tangled && !repository?.version
+    ? await readTangled(site.tangled)
+    : repository;

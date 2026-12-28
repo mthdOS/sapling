@@ -5,11 +5,13 @@ import { releasePage, type Repository } from "../lib/host";
 
 /** A row across the end of the page. The latest release is at the content's near edge, and the repository at its far edge. */
 interface Props {
+  /** The repository with the releases, which can be another one. */
+  released?: Repository;
   repository: Repository;
 }
 
-const { repository } = Astro.props;
-const { version } = repository;
+const { released, repository } = Astro.props;
+const version = released?.version;
 ---
 
 <footer class="bg-(--shade-5) text-muted-foreground">
@@ -19,11 +21,11 @@ const { version } = repository;
     <p class="shrink-0 ps-6 text-sm lg:w-(--margin-width) lg:ps-7">Built @Method</p>
     <div class="flex min-w-0 flex-1 items-center gap-4 px-6 lg:max-w-(--column-width) lg:px-8">
       {
-        version && (
+        released && version && (
           <a
             aria-label={`${site.name} ${version}, latest release`}
             class="min-w-0 truncate py-2 text-sm transition-colors duration-(--duration-control) hover:text-foreground"
-            href={releasePage(repository)}
+            href={releasePage(released)}
           >
             {version}
           </a>

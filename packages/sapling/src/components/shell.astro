@@ -9,7 +9,7 @@ import Nav from "./nav.astro";
 import { Search } from "./search";
 import { pageOf } from "../lib/address";
 import { pages, sections } from "../lib/pages";
-import { repository } from "../lib/repository";
+import { released, repository } from "../lib/repository";
 
 interface Props {
   title: string;
@@ -66,7 +66,7 @@ const exists = pages.some(({ href }) => href === pageOf(Astro.url.pathname));
         <slot name="margin" />
       </div>
     </div>
-    {repository && <Footer repository={repository} />}
+    {repository && <Footer released={released} repository={repository} />}
     <Copy />
     <Search client:idle sections={sections} />
     <script>
