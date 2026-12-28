@@ -49,9 +49,11 @@ Safari ignores the theme inside an SVG icon, so `lib/icon.ts` also draws `/favic
 import { Sapling } from "@method/sapling/logo";
 ```
 
-## GitHub link
+## Repository link
 
 A site that sets `github` gets a footer with links to its repository and its latest release. Other sites have no footer. `src/lib/github.ts` asks GitHub for the star count and the release's tag once per build. What it can't get is left out with a warning, so GitHub being down never stops a build. A repository without releases shows no version, and that gives no warning.
+
+A site that sets `tangled` gets the same footer with a link to its repository on Tangled and its stars, but no version. `src/lib/tangled.ts` reads the stars once per build, and also leaves them out with a warning. `github` comes first if a site sets both.
 
 ## Link previews
 

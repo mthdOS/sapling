@@ -10,6 +10,8 @@ export interface Site {
   logoText?: string;
   /** The product's repository on GitHub, as `owner/name`. A footer links to it with its stars, and to its latest release. */
   github?: `${string}/${string}`;
+  /** The product's repository on Tangled, as `owner/name`. A footer links to it with its stars, unless `github` is set too. */
+  tangled?: `${string}/${string}`;
   /** What a shared link to the first page says. The site's `name` and the page's first paragraph unless set. */
   share?: { title?: string; description?: string };
   /** Headings in the navigation, each with its pages in reading order. A page is a file name in `content/`. */
