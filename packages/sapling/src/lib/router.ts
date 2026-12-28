@@ -15,8 +15,11 @@ const root = document.documentElement;
 
 /** Where to scroll once a page and its Markdown have swapped. Unset, the router decides. */
 let place: number | undefined;
-/** Where the last change between a page and its Markdown left both. Changing back without scrolling is then exact. */
-let last: { from: number; to: number } | undefined;
+/**
+ * Where the last change between a page and its Markdown left both, and the address it went to. Changing back from there
+ * without scrolling is then exact.
+ */
+let last: { from: number; to: number; pathname: string } | undefined;
 
 /** The newest click, and the one whose page is going in. They differ when a second click comes midway. */
 let newest: AbortSignal | undefined;
@@ -124,10 +127,11 @@ export function start(): void {
         const stops = measure();
         replace(newDocument);
         // Firefox scrolls to parts of a pixel at the end of a page.
-        const back = last && Math.abs(last.to - top) < 1 ? last.from : undefined;
+        const back =
+          last?.pathname === from.pathname && Math.abs(last.to - top) < 1 ? last.from : undefined;
         const end = root.scrollHeight - root.clientHeight;
         place = Math.min(back ?? carry(top, stops, measure()), end);
-        last = { from: top, to: place };
+        last = { from: top, pathname: to.pathname, to: place };
       } else {
         replace(newDocument);
         if (navigationType !== "traverse") last = undefined;
@@ -144,6 +148,8 @@ export function start(): void {
     for (const old of document.querySelectorAll(".astro-route-announcer")) old.remove();
     if (place !== undefined) scrollTo({ top: place, behavior: "instant" });
     place = undefined;
+    // After a swipe back the router starts no view transition, so the stand-in is still waiting for one.
+    keepViewTransitions();
     if (swapping !== newest) return;
     point(location);
     enter();

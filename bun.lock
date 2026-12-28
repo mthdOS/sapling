@@ -134,6 +134,7 @@
         "@types/react": "^19.2.0",
         "@types/react-dom": "^19.2.0",
         "astro": "^7.5.3",
+        "jsdom": "^28.1.0",
         "react": "19.2.3",
         "react-dom": "19.2.3",
         "typescript": "7.1.1-rc",
