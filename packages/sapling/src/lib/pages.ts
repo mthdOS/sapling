@@ -3,7 +3,7 @@ import site from "@site/docs.config";
 import { checkLinks, readPages, type Page } from "./read";
 
 /** A page as the navigation and search show it. */
-export type Entry = Pick<Page, "title" | "href" | "description" | "headings">;
+type Entry = Pick<Page, "title" | "href" | "description" | "headings">;
 
 /** A heading in the navigation with its pages, as plain data that can cross to the browser. */
 export interface Section {

@@ -39,6 +39,7 @@ export function Site() {
               style={{ position: "absolute", inset: "0 380px 0 0" }}
               url={`${location.host}${path === "/" ? "" : path}`}
             >
+              {/* react-doctor-disable-next-line react-doctor/iframe-missing-sandbox -- this is the site itself, which needs its scripts and origin */}
               <iframe
                 className="block size-full border-0"
                 onLoad={follow}
@@ -52,6 +53,7 @@ export function Site() {
               wallpaper="var(--background)"
               width={350}
             >
+              {/* react-doctor-disable-next-line react-doctor/iframe-missing-sandbox -- this is the site itself, which needs its scripts and origin */}
               <iframe
                 className="block size-full border-0"
                 name={PHONE}

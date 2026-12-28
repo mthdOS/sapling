@@ -19,10 +19,8 @@ export async function refresh(): Promise<void> {
     patchBlocks(previous, next);
     for (const region of document.querySelectorAll<HTMLElement>("[data-refresh]")) {
       const selector = `[data-refresh="${region.dataset["refresh"]}"]`;
-      const fresh = next.querySelector(selector)?.innerHTML;
-      if (fresh !== undefined && fresh !== previous.querySelector(selector)?.innerHTML) {
-        region.innerHTML = fresh;
-      }
+      const fresh = next.querySelector(selector);
+      if (fresh && !same(fresh, previous.querySelector(selector))) fill(region, fresh);
     }
     // The outline marks the heading being read when it hears a scroll.
     dispatchEvent(new Event("scroll"));
@@ -32,7 +30,12 @@ export async function refresh(): Promise<void> {
   }
 }
 
-const same = (a?: Element, b?: Element) => a !== undefined && a.innerHTML === b?.innerHTML;
+const same = (a?: Element | null, b?: Element | null) => a?.innerHTML === b?.innerHTML && !!a;
+
+/** Puts a copy of the source's children in the target. */
+function fill(target: Element, source: Element): void {
+  target.replaceChildren(...document.importNode(source, true).childNodes);
+}
 
 /** Updates changed blocks in place, as Esqia expects: it follows a block by its element and version. */
 function patchBlocks(previous: Document, next: Document): void {
@@ -57,7 +60,7 @@ function patchBlocks(previous: Document, next: Document): void {
     const block = index < freshEnd ? fresh[index] : undefined;
     const target = index < oldEnd ? live[index] : undefined;
     if (block && target) {
-      if (!same(old[index], block)) target.innerHTML = block.innerHTML;
+      if (!same(old[index], block)) fill(target, block);
       stamp(target, block);
       last = target;
     } else if (block) {
