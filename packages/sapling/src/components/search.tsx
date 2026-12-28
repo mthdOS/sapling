@@ -12,13 +12,36 @@ import {
 import { navigate } from "astro:transitions/client";
 import { useEffect, useState } from "react";
 import type { Section } from "../lib/pages";
+import { search } from "../lib/search";
 
-/** Keeps pages that contain every word typed, and puts matches in the title first. */
-function rank(_href: string, search: string, [title = "", ...rest]: string[] = []): number {
-  const words = search.toLowerCase().split(/\s+/);
-  const has = (text: string) => words.every((word) => text.toLowerCase().includes(word));
-  if (has(title)) return 1;
-  return has([title, ...rest].join(" ")) ? 0.5 : 0;
+/** The field and its results. Closing the dialog removes them, so the next search starts empty. */
+function Palette({
+  sections,
+  onChoose,
+}: {
+  sections: Section[];
+  onChoose: (href: string) => void;
+}) {
+  const [query, setQuery] = useState("");
+
+  // `Command` sorts its items before the ones a new search adds are on the page, so the order is decided here.
+  return (
+    <Command label="Search the docs" loop shouldFilter={false} size="compact">
+      <CommandSearch onValueChange={setQuery} placeholder="Page or heading" value={query} />
+      <CommandList>
+        <CommandEmpty>No page matches. Try a shorter word.</CommandEmpty>
+        {search(sections, query).map((section) => (
+          <CommandGroup heading={section.title} key={section.title}>
+            {section.pages.map(({ href, title }) => (
+              <CommandItem key={href} onSelect={() => onChoose(href)} value={href}>
+                {title}
+              </CommandItem>
+            ))}
+          </CommandGroup>
+        ))}
+      </CommandList>
+    </Command>
+  );
 }
 
 /** Opens from ⌘K, Ctrl K, or any element marked `data-search`. Finds a page by its title, description or headings. */
@@ -49,29 +72,13 @@ export function Search({ sections }: { sections: Section[] }) {
         <CommandDialogPrimitive.Title className="sr-only">
           Search the docs
         </CommandDialogPrimitive.Title>
-        <Command filter={rank} label="Search the docs" loop size="compact">
-          <CommandSearch placeholder="Page or heading" />
-          <CommandList>
-            <CommandEmpty>No page matches. Try a shorter word.</CommandEmpty>
-            {sections.map((section) => (
-              <CommandGroup heading={section.title} key={section.title}>
-                {section.pages.map(({ href, title, description, headings }) => (
-                  <CommandItem
-                    key={href}
-                    keywords={[title, description, ...headings.map(({ text }) => text)]}
-                    onSelect={() => {
-                      setOpen(false);
-                      void navigate(href);
-                    }}
-                    value={href}
-                  >
-                    {title}
-                  </CommandItem>
-                ))}
-              </CommandGroup>
-            ))}
-          </CommandList>
-        </Command>
+        <Palette
+          onChoose={(href) => {
+            setOpen(false);
+            void navigate(href);
+          }}
+          sections={sections}
+        />
       </CommandDialogPopup>
     </CommandDialog>
   );
