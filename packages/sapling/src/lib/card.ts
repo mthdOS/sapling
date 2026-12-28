@@ -11,11 +11,11 @@ const fonts = [
   { name: "Compose Sans", data: bytes(sans) },
 ];
 
-/** Title sizes to try, largest first, with the most lines each may take. The last one is cut if it still doesn't fit. */
+/**
+ * The title's size, with the most lines it may take, then a smaller one for a title that needs more. Titles share the
+ * first size, so the images of different pages and sites match. The last one is cut if the title still doesn't fit.
+ */
 const TITLES = [
-  { titleSize: 92, titleLines: 2 },
-  { titleSize: 76, titleLines: 2 },
-  { titleSize: 66, titleLines: 2 },
   { titleSize: 58, titleLines: 3 },
   { titleSize: 50, titleLines: 4 },
 ];
