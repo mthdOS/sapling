@@ -15,6 +15,25 @@ const LINKS: Record<string, Link> = {
   "site.webmanifest": { rel: "manifest" },
 };
 
+const SVG = "favicon.svg";
+export const DARK_ICON = "favicon-dark.png";
+/** Safari can't follow the theme inside an SVG, so it gets a PNG for each. See `components/icons.astro`. */
+const SAFARI = ["favicon-light.png", DARK_ICON];
+
+const missing = (publicDir: URL) => (file: string) => !existsSync(new URL(file, publicDir));
+
+/** The tab icons to draw from the site's logo. A site's own file wins. */
+export function drawnIcons(publicDir: URL): string[] {
+  // Drawn PNGs would show the logo in Safari and the site's own icon everywhere else.
+  if (!missing(publicDir)(SVG)) return [];
+  return [SVG, ...SAFARI].filter(missing(publicDir));
+}
+
+/** Whether there is a PNG for each theme, drawn or the site's own. */
+export function followsInSafari(publicDir: URL): boolean {
+  return missing(publicDir)(SVG) || !SAFARI.some(missing(publicDir));
+}
+
 /** Links for the icon files that are in the site's `public/`. */
 export function iconLinks(publicDir: URL): Link[] {
   return Object.entries(LINKS)

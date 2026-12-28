@@ -4,10 +4,9 @@ import mdx from "@astrojs/mdx";
 import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
 import type { AstroIntegration } from "astro";
-import { existsSync } from "node:fs";
 import { markBlocks, refreshContent, startEditor } from "../dev/esqia";
 import { STAGE } from "../dev/names";
-import { iconLinks } from "./icons";
+import { drawnIcons, followsInSafari, iconLinks } from "./icons";
 import { FULL_TEXT, PAGE_LIST } from "./lib/address";
 
 export type { Site } from "./lib/site";
@@ -40,9 +39,9 @@ export function sapling(): AstroIntegration {
           injectRoute({ pattern, entrypoint: here(file) });
         }
 
-        // A site's own file wins.
-        if (!existsSync(new URL("favicon.svg", config.publicDir))) {
-          injectRoute({ pattern: "/favicon.svg", entrypoint: here("./pages/favicon.svg.ts") });
+        for (const file of drawnIcons(config.publicDir)) {
+          const type = file.endsWith(".svg") ? "svg" : "png";
+          injectRoute({ pattern: `/${file}`, entrypoint: here(`./pages/favicon.${type}.ts`) });
         }
 
         const dev = command === "dev";
@@ -65,6 +64,9 @@ export function sapling(): AstroIntegration {
             define: {
               "import.meta.env.SAPLING_URL": JSON.stringify(import.meta.url),
               "import.meta.env.SAPLING_ICONS": JSON.stringify(iconLinks(config.publicDir)),
+              "import.meta.env.SAPLING_SAFARI_ICONS": JSON.stringify(
+                followsInSafari(config.publicDir),
+              ),
               ...(dev ? startEditor() : {}),
             },
             plugins: [tailwindcss(), dev && refreshContent(root)],

@@ -37,6 +37,8 @@ The header shows the site's `logo` and `name` from `docs.config.ts`. A site with
 
 `src/components/method.tsx` holds the logo twice: `MethodShaded` for the header, which matches the shading of the product logos, and the solid `Method` for sizes where those lines would blur. Both take the colour of the text around them, so they follow the site's theme. `favicon.tsx` draws `/favicon.svg`, which follows the system's theme because browser tabs do: the site's `logo`, or the solid Method logo on a square. `icons.ts` lists the other icon files a site can add in `public/`.
 
+Safari ignores the theme inside an SVG icon, so `lib/icon.ts` also draws `/favicon-light.png` and `/favicon-dark.png`, and a script in `src/components/icons.astro` picks one. Neither is drawn for a site with its own `favicon.svg`, or Safari would show the logo in its place.
+
 `src/components/sapling.tsx` is Sapling's own logo, for places that are about the framework. It has two drawings and picks one by `size`: detailed from 48px, and simpler below that. Its three circles are growth rings that meet at the root, so keep them touching at the bottom.
 
 `logo` is a component that takes a `size` in pixels, drawn in the site or, as in `apps/docs`, imported:

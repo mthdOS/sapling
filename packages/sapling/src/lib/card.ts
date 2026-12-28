@@ -1,17 +1,9 @@
-import { createRequire } from "node:module";
 import sans from "@compose/fonts/fonts/ComposeSans/webfonts/ComposeSans-Variable.woff2?inline";
 import serif from "@compose/fonts/fonts/ComposeSerif/webfonts/ComposeSerif-Variable.woff2?inline";
 import { createElement } from "react";
 import site from "@site/docs.config";
 import { Card, CARD_SIZE, CardTitle, TEXT_WIDTH, type CardText } from "../components/card";
-
-/**
- * Takumi draws with a native file, which can't be bundled into a site's build. It is loaded from where the framework
- * is installed instead, which `index.ts` sets.
- */
-const { measure, render } = createRequire(import.meta.env.SAPLING_URL)(
-  "takumi-js",
-) as typeof import("takumi-js");
+import { measure, render } from "./takumi";
 
 const bytes = (dataUri: string) => Buffer.from(dataUri.slice(dataUri.indexOf(",") + 1), "base64");
 const fonts = [

@@ -42,7 +42,7 @@ Draw it in `currentColor`, so it follows the theme.
 
 ## Icons
 
-The browser tab shows your `logo`, or the Method logo if you haven't set one. It is drawn for you at `/favicon.svg` and follows the reader's light or dark system theme.
+The browser tab shows your `logo`, or the Method logo if you haven't set one. It is drawn for you and follows the reader's light or dark system theme.
 
 To cover phones and older browsers too, put any of these in the site's `public` folder. Every page then links to the ones it finds.
 
@@ -53,8 +53,10 @@ To cover phones and older browsers too, put any of these in the site's `public` 
 | `site.webmanifest`                                            | Android, through the icons it lists     |
 
 <Note>
-  Give `apple-touch-icon.png` a solid background. iPhones turn a clear one black. A `favicon.svg` of your own replaces the drawn one.
+  Give `apple-touch-icon.png` a solid background. iPhones turn a clear one black.
 </Note>
+
+To use a different icon in the tab, add your own `favicon.svg`. Safari always shows it in its light colours, so add `favicon-light.png` and `favicon-dark.png` too, 32 pixels square, for Safari to use in light and dark mode.
 
 ## Link previews
 

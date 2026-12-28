@@ -1,0 +1,29 @@
+---
+/** Both set in `index.ts`, from the files in the site's `public/`. */
+const icons: Record<string, string>[] = import.meta.env.SAPLING_ICONS;
+const followsInSafari: boolean = import.meta.env.SAPLING_SAFARI_ICONS;
+---
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+{icons.map((icon) => <link {...icon} />)}
+{
+  followsInSafari && (
+    <script is:inline>
+      // Safari (checked in 27.2) ignores the theme inside favicon.svg and always draws its light colours, so it gets a
+      // PNG for the current theme. Every browser on iPhone and iPad runs on Safari's engine and reports the same vendor.
+      if (navigator.vendor.startsWith("Apple")) {
+        const system = matchMedia("(prefers-color-scheme: dark)");
+        const pick = () => {
+          for (const icon of document.querySelectorAll('link[rel~="icon"]')) icon.remove();
+          const icon = document.createElement("link");
+          icon.rel = "icon";
+          icon.type = "image/png";
+          icon.href = system.matches ? "/favicon-dark.png" : "/favicon-light.png";
+          document.head.append(icon);
+        };
+        pick();
+        system.addEventListener("change", pick);
+      }
+    </script>
+  )
+}

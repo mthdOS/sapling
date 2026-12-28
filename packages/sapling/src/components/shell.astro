@@ -2,6 +2,7 @@
 import "../styles/globals.css";
 import Bar from "./bar.astro";
 import Copy from "./copy.astro";
+import Icons from "./icons.astro";
 import Nav from "./nav.astro";
 import Place from "./place.astro";
 import { Search } from "./search";
@@ -13,8 +14,6 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
-/** Set in `index.ts`, from the files in the site's `public/`. */
-const icons: Record<string, string>[] = import.meta.env.SAPLING_ICONS;
 ---
 
 <!doctype html>
@@ -24,8 +23,7 @@ const icons: Record<string, string>[] = import.meta.env.SAPLING_ICONS;
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    {icons.map((icon) => <link {...icon} />)}
+    <Icons />
     <script is:inline>
       // The theme follows the system. This runs before first paint, so a dark page never flashes light.
       {

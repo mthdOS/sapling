@@ -4,20 +4,23 @@ import { Method, METHOD_SIZE } from "./method";
 /** The side of the square. The mark is 640 wide, which leaves 12% of its width free on each side. */
 const SIZE = 794;
 
+const INK = "oklch(16% 0 0)";
+const PAPER = "oklch(97% 0 0)";
+
 /** Fills the icon, and centres a logo that is not square. */
 const LOGO_STYLE = `
-  svg svg { color: oklch(16% 0 0); width: 100%; height: 100% }
+  svg svg { color: ${INK}; width: 100%; height: 100% }
   @media (prefers-color-scheme: dark) {
-    svg svg { color: oklch(97% 0 0) }
+    svg svg { color: ${PAPER} }
   }
 `;
 
 const METHOD_STYLE = `
-  rect { fill: oklch(16% 0 0) }
-  svg svg { color: oklch(97% 0 0) }
+  rect { fill: ${INK} }
+  svg svg { color: ${PAPER} }
   @media (prefers-color-scheme: dark) {
-    rect { fill: oklch(97% 0 0) }
-    svg svg { color: oklch(16% 0 0) }
+    rect { fill: ${PAPER} }
+    svg svg { color: ${INK} }
   }
 `;
 
@@ -44,5 +47,39 @@ export function Favicon({ logo: Logo }: Pick<Site, "logo">) {
         y={(SIZE - METHOD_SIZE.height) / 2}
       />
     </svg>
+  );
+}
+
+export type Theme = "light" | "dark";
+
+interface TabIconProps extends Pick<Site, "logo"> {
+  /** Both in pixels. */
+  size: number;
+  logoSize: number;
+  theme: Theme;
+}
+
+/** `Favicon` in one theme's colours, for `lib/icon.ts` to draw as a PNG. */
+export function TabIcon({ logo: Logo, logoSize, size, theme }: TabIconProps) {
+  const [mark, square] = theme === "light" ? [INK, PAPER] : [PAPER, INK];
+  const box = {
+    alignItems: "center",
+    display: "flex",
+    height: size,
+    justifyContent: "center",
+    width: size,
+  };
+  if (Logo) {
+    return (
+      <div style={{ ...box, color: mark }}>
+        <Logo size={logoSize} />
+      </div>
+    );
+  }
+  const scale = size / SIZE;
+  return (
+    <div style={{ ...box, background: mark, color: square }}>
+      <Method height={METHOD_SIZE.height * scale} width={METHOD_SIZE.width * scale} />
+    </div>
   );
 }
