@@ -1,0 +1,15 @@
+{
+  // Serves the build from Cloudflare. The domain's DNS is there too, so a deploy adds the record for the address.
+  "$schema": "https://unpkg.com/wrangler@4.177.0/config-schema.json",
+  "name": "sapling-docs",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+  "routes": [{ "pattern": "sapling.method.computer", "custom_domain": true }],
+  // One public address, so a page is never found at two.
+  "workers_dev": false,
+  "preview_urls": false,
+}
