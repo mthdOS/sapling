@@ -1,0 +1,44 @@
+# Add a page
+
+A page is one Markdown file and one word in the config.
+
+## Write the file
+
+Create `dialog.mdx` in the product's folder, such as `content/handbook`. Start with a title, then one paragraph that says what the page is for.
+
+```md
+# Dialog
+
+A window over the page for one short task.
+
+## When to use one
+```
+
+The title names the page in the navigation, in search and in the browser tab. The paragraph describes it in search results. There is no metadata to repeat them in.
+
+## List it
+
+Add the file's name to a section in `docs.config.ts`. The order there is the order readers see.
+
+```ts
+sections: {
+  Components: ["button", "dialog", "menu"],
+},
+```
+
+The build stops and names a page that is listed but missing, or present but not listed.
+
+## Name it
+
+- Use one lowercase word where you can: `dialog`, not `dialog-component`.
+- Join two words with a hyphen: `date-picker`.
+- Call the first page `index`.
+- Avoid `stageshow` and `404`, which Sapling uses itself.
+
+## Link to it
+
+Write the address without the file extension, as in `[Dialog](/dialog)`. A build follows every link between pages and names any that go nowhere.
+
+## Read it as Markdown
+
+Add `.md` to any address, as in [/pages.md](/pages.md). Demos turn into their source. It is a good way to hand a page to an agent.

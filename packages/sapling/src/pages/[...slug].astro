@@ -1,54 +1,13 @@
 ---
-import Demo from "../components/demo.astro";
-import Heading from "../components/heading.astro";
-import Note from "../components/note.astro";
-import Outline from "../components/outline.astro";
-import Shell from "../components/shell.astro";
-import Snippet from "../components/snippet.astro";
-import Subheading from "../components/subheading.astro";
-import Tab from "../components/tab.astro";
-import Table from "../components/table.astro";
-import Tile from "../components/tile.astro";
-import { contentOf, pages } from "../lib/pages";
+import Page from "../components/page.astro";
+import { pages } from "../lib/pages";
 
 export function getStaticPaths() {
-  return pages.map((page, index) => {
-    const near = (step: 1 | -1) => {
-      const other = pages[index + step];
-      return other?.product === page.product ? other : undefined;
-    };
-    return {
-      params: { slug: page.href.slice(1) },
-      props: { page, previous: near(-1), next: near(1) },
-    };
-  });
+  // `index.astro` serves the page at `/`.
+  return pages
+    .filter(({ href }) => href !== "/")
+    .map((page) => ({ params: { slug: page.href.slice(1) }, props: { page } }));
 }
-
-const { page, previous, next } = Astro.props;
-const Content = await contentOf(page);
-
-/** What Markdown renders to, and the components a page can use without importing them. */
-const components = { Demo, Note, h2: Heading, h3: Subheading, pre: Snippet, table: Table };
 ---
 
-<Shell title={page.title} description={page.description}>
-  <link slot="head" rel="alternate" type="text/markdown" href={`${page.href}.md`} />
-  <article>
-    <Tab>{page.section}</Tab>
-    <div class="px-6 pt-8 lg:px-8">
-      <div class="prose"><Content components={components} /></div>
-      <nav aria-label="Next and previous pages" class="mt-20 flex flex-col gap-3 sm:flex-row">
-        {previous && <Tile href={previous.href} rel="prev">{previous.title}</Tile>}
-        {next && <Tile href={next.href} rel="next">{next.title}</Tile>}
-      </nav>
-      <p class="mt-8 text-sm">
-        <a
-          href={`${page.href}.md`}
-          class="text-muted-foreground underline decoration-(--shade-55) underline-offset-4 transition-colors duration-(--duration-control) hover:text-foreground"
-          >View this page as Markdown</a
-        >
-      </p>
-    </div>
-  </article>
-  <Outline slot="margin" headings={page.headings} />
-</Shell>
+<Page page={Astro.props.page} />

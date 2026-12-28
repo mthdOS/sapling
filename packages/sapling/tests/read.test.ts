@@ -3,16 +3,23 @@ import { toMarkdown } from "../src/lib/markdown";
 import { checkLinks, parse, readPages } from "../src/lib/read";
 import type { Site } from "../src/lib/site";
 
+const compose = { name: "Compose", sections: { Start: ["index", "install"] } };
 const site: Site = {
   name: "Method",
-  title: "Documentation",
-  description: "Docs.",
-  products: {
-    compose: { name: "Compose", description: "Parts.", sections: { Start: ["index", "install"] } },
-  },
+  products: { compose, sapling: { name: "Sapling", sections: { Start: ["index"] } } },
 };
 const page = (title: string) => `# ${title}\n\nWhat it is for.\n`;
-const files = { "compose/index": page("Compose"), "compose/install": page("Install") };
+const files = {
+  "compose/index": page("Compose"),
+  "compose/install": page("Install"),
+  "sapling/index": page("Sapling"),
+};
+/** A site about one product, with these pages in it. */
+const readOne = (names: string[]) =>
+  readPages(
+    { name: "Compose", products: { compose: { name: "Compose", sections: { Start: names } } } },
+    new Map(names.map((name) => [`compose/${name}`, page(name)])),
+  );
 const read = (entries: Record<string, string>) => readPages(site, new Map(Object.entries(entries)));
 
 describe("parse", () => {
@@ -41,13 +48,25 @@ describe("readPages", () => {
     expect(read(files).map(({ href, section }) => [href, section])).toEqual([
       ["/compose", "Start"],
       ["/compose/install", "Start"],
+      ["/sapling", "Start"],
     ]);
   });
 
+  it("serves the only product of a site from the root", () => {
+    expect(readOne(["index", "install"]).map(({ href, markdown }) => [href, markdown])).toEqual([
+      ["/", "/index.md"],
+      ["/install", "/install.md"],
+    ]);
+  });
+
+  it("refuses a product with no first page, or a page at an address the framework uses", () => {
+    expect(() => readOne(["install"])).toThrow('lists no "index" under compose');
+    expect(() => readOne(["index", "stageshow"])).toThrow("uses the address /stageshow itself");
+  });
+
   it("names a page that is listed but missing, unlisted, or badly formed", () => {
-    expect(() => read({ "compose/index": page("Compose") })).toThrow(
-      "content/compose/install.mdx is missing",
-    );
+    const { "compose/install": _, ...rest } = files;
+    expect(() => read(rest)).toThrow("content/compose/install.mdx is missing");
     expect(() => read({ ...files, "compose/extra": page("Extra") })).toThrow(
       "content/compose/extra.mdx is not in docs.config.ts",
     );
@@ -66,6 +85,10 @@ describe("checkLinks", () => {
       "Links that go nowhere:\n/compose links to /compose/gone",
     );
     expect(() => checkLinks(read(files))).not.toThrow();
+
+    const [first, second] = readOne(["index", "install"]);
+    const root = [{ ...first!, links: ["/", "/install", "/index.md"] }, second!];
+    expect(() => checkLinks(root)).not.toThrow();
   });
 });
 

@@ -9,8 +9,8 @@ A docs site built with Sapling, the framework in `packages/sapling`.
 Add `--open /stageshow` to `bun run dev` to see the site in a browser window and on a phone.
 
 ```
-├── docs.config.ts    The title, the products, and the order of their pages
-├── content/          <product>/<page>.mdx, served at /<product>/<page>
+├── docs.config.ts    The product, its sections, and the order of its pages
+├── content/          <product>/<page>.mdx, served at /<page>
 ├── demos/            Live examples, shown with <Demo name="button" />
 └── astro.config.ts   Adds the docs integration
 ```

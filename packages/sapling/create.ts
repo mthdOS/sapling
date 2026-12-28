@@ -33,7 +33,9 @@ if (import.meta.main) {
   try {
     const name = process.argv[2] ?? "";
     create(name);
-    console.log(`Created apps/${name}. Next:\n\n  bun install\n  bun run --cwd apps/${name} dev\n`);
+    console.log(
+      `Created apps/${name}. Next:\n\n  bun install\n  bun run symbols\n  bun run --cwd apps/${name} dev\n`,
+    );
   } catch (error) {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

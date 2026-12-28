@@ -6,9 +6,11 @@ The framework behind every Method docs site, as one Astro integration (`@method/
 bun run docs:new handbook
 ```
 
-Run that from the repository root to copy `template/` to `apps/handbook`. The Method site, `apps/method`, has the same layout.
+Run that from the repository root to copy `template/` to `apps/handbook`. Sapling's own docs, `apps/docs`, have the same layout.
 
 A site holds only what differs from the others: `docs.config.ts`, `content/` and `demos/`. The framework reads them through the alias `@site`, and adds the routes, styles and editor.
+
+A site about one product is served from the root, with its first page at `/`. With several, `/` lists them and each has its own folder in the address. `src/lib/read.ts` decides every address.
 
 ## Files
 
@@ -31,19 +33,19 @@ A site holds only what differs from the others: `docs.config.ts`, `content/` and
 
 ## Logos
 
-The header shows the logo alone. A site sets `logoText` in `docs.config.ts` to put text beside it.
+A site about one product shows that product's `logo` and name in the header. Any other shows the Method logo, alone unless `logoText` is set in `docs.config.ts`.
 
-`src/components/method.tsx` holds the logo twice: `MethodShaded` for the header, which matches the shading of the product logos, and the solid `Method` for sizes where those lines would blur. Both take the colour of the text around them, so they follow the site's theme. `favicon.tsx` draws the solid one on a square for `/favicon.svg` and follows the system's theme, because browser tabs do.
+`src/components/method.tsx` holds the logo twice: `MethodShaded` for the header, which matches the shading of the product logos, and the solid `Method` for sizes where those lines would blur. Both take the colour of the text around them, so they follow the site's theme. `favicon.tsx` draws `/favicon.svg`, which follows the system's theme because browser tabs do: the product's `logo` on a site about one product, and otherwise the solid Method logo on a square. `icons.ts` lists the other icon files a site can add in `public/`.
 
 `src/components/sapling.tsx` is Sapling's own logo, for places that are about the framework. It has two drawings and picks one by `size`: detailed from 48px, and simpler below that. Its three circles are growth rings that meet at the root, so keep them touching at the bottom.
 
-A site gives a product a logo with `logo` in `docs.config.ts`. `apps/method` draws the Compose logo itself, in `logos/compose.tsx`, and imports Sapling's:
+A site gives a product a logo with `logo` in `docs.config.ts`. It is a component that takes a `size` in pixels, drawn in the site or, as in `apps/docs`, imported:
 
 ```ts
 import { Sapling } from "@method/sapling/logo";
 ```
 
-It appears beside the product's name on the home page.
+With several products, it appears beside the name on the home page instead of in the header.
 
 ## Icons
 

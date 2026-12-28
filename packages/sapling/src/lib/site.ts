@@ -4,22 +4,25 @@ import type { ComponentType } from "react";
 export interface Site {
   /** Whose site it is. Screen readers say it for the logo. */
   name: string;
-  /** Text beside the logo, such as "Docs". Leave it out to show the logo alone. */
+  /** Text beside the logo in the header. Left out, a site with its own product logo shows the product's name. */
   logoText?: string;
-  /** The home page's heading. */
-  title: string;
+  /** The home page's heading, "Documentation" unless set. A site about one product opens on its first page instead. */
+  title?: string;
   /** The line under that heading. */
-  description: string;
-  /** Keyed by folder name in `content/`, which is also the first part of the address. */
+  description?: string;
+  /**
+   * Keyed by folder name in `content/`. One product is served from the root of the site. With several, the folder name
+   * is the first part of the address.
+   */
   products: Record<string, Product>;
 }
 
 export interface Product {
   name: string;
-  /** Drawn beside the name on the home page. `size` is in pixels. */
+  /** Drawn beside the name, on the home page or, with one product, in the header. `size` is in pixels. */
   logo?: ComponentType<{ size: number }>;
   /** One sentence for the home page. */
-  description: string;
+  description?: string;
   /** Headings in the navigation, each with its pages in reading order. */
   sections: Record<string, string[]>;
 }

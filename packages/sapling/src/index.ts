@@ -4,8 +4,10 @@ import mdx from "@astrojs/mdx";
 import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
 import type { AstroIntegration } from "astro";
+import { existsSync } from "node:fs";
 import { markBlocks, refreshContent, startEditor } from "../dev/esqia";
 import { STAGE } from "../dev/names";
+import { iconLinks } from "./icons";
 
 export type { Product, Site } from "./lib/site";
 
@@ -16,7 +18,6 @@ const ROUTES = {
   "/404": "./pages/404.astro",
   "/[...slug]": "./pages/[...slug].astro",
   "/[...slug].md": "./pages/[...slug].md.ts",
-  "/favicon.svg": "./pages/favicon.svg.ts",
 };
 
 /**
@@ -36,6 +37,11 @@ export function sapling(): AstroIntegration {
           injectRoute({ pattern, entrypoint: here(file) });
         }
 
+        // A site's own file wins.
+        if (!existsSync(new URL("favicon.svg", config.publicDir))) {
+          injectRoute({ pattern: "/favicon.svg", entrypoint: here("./pages/favicon.svg.ts") });
+        }
+
         const dev = command === "dev";
         if (dev) {
           injectRoute({ pattern: STAGE, entrypoint: here("../dev/stage.astro") });
@@ -53,7 +59,10 @@ export function sapling(): AstroIntegration {
           },
           prefetch: { prefetchAll: true, defaultStrategy: "hover" },
           vite: {
-            define: dev ? startEditor() : {},
+            define: {
+              "import.meta.env.SAPLING_ICONS": JSON.stringify(iconLinks(config.publicDir)),
+              ...(dev ? startEditor() : {}),
+            },
             plugins: [tailwindcss(), dev && refreshContent(root)],
             resolve: {
               alias: { "@site": root.replace(/\/$/, "") },

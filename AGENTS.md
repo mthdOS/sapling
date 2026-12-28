@@ -1,6 +1,6 @@
 # Sapling
 
-Docs framework and the Method docs site, on Bun workspaces. See `README.md` for packages and commands.
+Docs framework and its own docs site, on Bun workspaces. See `README.md` for packages and commands.
 
 - Run `git submodule update --init` before `bun install`. The packages under `compose/` are part of the workspace.
 - Verify changes with `bun run ci`.

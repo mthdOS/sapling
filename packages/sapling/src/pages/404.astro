@@ -1,16 +1,17 @@
 ---
 import Shell from "../components/shell.astro";
 import Tile from "../components/tile.astro";
+import { only } from "../lib/pages";
 ---
 
 <Shell title="Page not found" description="No page has this address.">
   <div class="px-6 lg:px-8">
     <h1 class="font-serif text-[1.875rem] leading-[1.2] tracking-[-0.02em]">Page not found</h1>
     <p class="mt-3 max-w-[38rem] text-ui leading-[1.6] text-pretty text-muted-foreground">
-      No page has this address. Search for it, or start from the list of products.
+      No page has this address. Search for it, or start from {only ? "the first page" : "the list of products"}.
     </p>
     <div class="mt-8 flex">
-      <Tile href="/">See every product</Tile>
+      <Tile href="/">{only ? "Go to the first page" : "See every product"}</Tile>
     </div>
   </div>
 </Shell>

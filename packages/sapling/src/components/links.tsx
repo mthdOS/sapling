@@ -16,28 +16,31 @@ const SIZE = {
   lg: "py-2.5 text-ui before:inset-y-2.5",
 };
 
-/** Every product, then the pages of the one being read. The bar beside a row marks the open page. */
+/** Every product, if there are several, then the pages of the one being read. The bar beside a row marks the open page. */
 export function Links({ guides, path, size = "sm" }: Props) {
-  const here = path.replace(/\/$/, "");
-  const open = guides.find(({ id }) => id === here.split("/")[1]);
+  const here = path.replace(/\/$/, "") || "/";
+  const several = guides.length > 1;
+  const open = several ? guides.find(({ id }) => id === here.split("/")[1]) : guides[0];
   const link = `${LINK} ${SIZE[size]}`;
   return (
     <>
-      <section>
-        <h2 className={LABEL}>Products</h2>
-        <ul>
-          {guides.map((guide) => (
-            <li key={guide.id}>
-              <a className={link} data-open={guide === open ? "" : undefined} href={guide.href}>
-                {guide.name}
-                {guide === open && <span className="sr-only"> (open)</span>}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {several && (
+        <section>
+          <h2 className={LABEL}>Products</h2>
+          <ul>
+            {guides.map((guide) => (
+              <li key={guide.id}>
+                <a className={link} data-open={guide === open ? "" : undefined} href={guide.href}>
+                  {guide.name}
+                  {guide === open && <span className="sr-only"> (open)</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {open?.sections.map((section) => (
-        <section className="mt-6" key={section.title}>
+        <section className="not-first:mt-6" key={section.title}>
           <h2 className={LABEL}>{section.title}</h2>
           <ul>
             {section.pages.map(({ href, title }) => (

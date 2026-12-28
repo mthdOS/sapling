@@ -49,7 +49,7 @@ export function Search({ guides }: { guides: Guide[] }) {
           Search the docs
         </CommandDialogPrimitive.Title>
         <Command filter={rank} label="Search the docs" loop size="compact">
-          <CommandSearch placeholder="Install, button, dark theme" />
+          <CommandSearch placeholder="Page or heading" />
           <CommandList>
             <CommandEmpty>No page matches. Try a shorter word.</CommandEmpty>
             {guides.map((guide) => (

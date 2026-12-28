@@ -4,16 +4,16 @@ import Bar from "./bar.astro";
 import Copy from "./copy.astro";
 import Nav from "./nav.astro";
 import { Search } from "./search";
-import site from "@site/docs.config";
 import { guides } from "../lib/pages";
 
 interface Props {
-  /** Left out on the home page, which takes the site's own title. */
-  title?: string;
-  description: string;
+  title: string;
+  description?: string;
 }
 
 const { title, description } = Astro.props;
+/** Set in `index.ts`, from the files in the site's `public/`. */
+const icons: Record<string, string>[] = import.meta.env.SAPLING_ICONS;
 ---
 
 <!doctype html>
@@ -21,9 +21,10 @@ const { title, description } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>{title ? `${title} · Docs` : site.title}</title>
-    <meta name="description" content={description} />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {icons.map((icon) => <link {...icon} />)}
     <script is:inline>
       // Before first paint, so a dark page never flashes light.
       {

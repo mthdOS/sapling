@@ -1,5 +1,0 @@
-{
-  "extends": "@compose/tsconfig/web.json",
-  "compilerOptions": { "types": ["astro/client"], "lib": ["ES2023", "DOM", "DOM.Iterable"] },
-  "include": [".astro/types.d.ts", "*.ts", "demos", "logos"]
-}

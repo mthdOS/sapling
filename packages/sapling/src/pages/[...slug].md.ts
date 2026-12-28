@@ -5,7 +5,10 @@ import { pages } from "../lib/pages";
 import type { Page } from "../lib/read";
 
 export function getStaticPaths() {
-  return pages.map((page) => ({ params: { slug: page.href.slice(1) }, props: { page } }));
+  return pages.map((page) => ({
+    params: { slug: page.markdown.slice(1, -".md".length) },
+    props: { page },
+  }));
 }
 
 /** The same page as plain Markdown, for reading outside a browser and for agents. */

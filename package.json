@@ -10,7 +10,7 @@
   "scripts": {
     "prepare": "git config core.hooksPath .githooks || true",
     "symbols": "bun run --cwd compose/packages/symbols build",
-    "docs": "bun run symbols && bun run --cwd apps/method dev --open /stageshow",
+    "docs": "bun run symbols && bun run --cwd apps/docs dev --open /stageshow",
     "docs:new": "bun run --cwd packages/sapling create",
     "build": "bun run symbols && vp run --filter './apps/*' build",
     "check": "vp check",

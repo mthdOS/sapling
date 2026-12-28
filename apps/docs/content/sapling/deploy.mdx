@@ -1,0 +1,53 @@
+# Put a site online
+
+A build is a folder of plain files, so any host for static sites can serve it.
+
+## Build it
+
+From the root of the repository, with a fresh copy of the code:
+
+```bash
+git submodule update --init
+bun install
+bun run symbols
+bun run --cwd apps/docs build
+```
+
+The site is then in `apps/docs/dist`. For another site, use its folder instead of `docs`.
+
+`bun run symbols` draws the icons, which are not kept in Git. Run it again after you update Compose.
+
+## Check it
+
+Serve the build on your machine before you upload it.
+
+```bash
+bun run --cwd apps/docs preview
+```
+
+The build has already stopped for any page that is missing, any link between pages that goes nowhere and any demo that doesn't exist.
+
+## Set up the host
+
+| Setting       | Value                                    |
+| ------------- | ---------------------------------------- |
+| Build command | The four commands above, joined by `&&`  |
+| Output folder | `apps/docs/dist`                         |
+| Submodules    | On, if the host has a setting for it     |
+| Bun           | The version in `.bun-version`            |
+| Node          | 24                                       |
+
+Set two things if the host doesn't do them already:
+
+- Serve `edit/index.html` at `/edit`.
+- Serve `404.html` for an address that doesn't exist.
+
+<Note>
+  Give each site a domain or subdomain of its own. Links start at the root, so a site can't live in a folder of another one, such as `example.com/docs`.
+</Note>
+
+## Several sites
+
+Set up each site as its own project on the host, with its own output folder and subdomain. They can all build from this repository.
+
+If two addresses should lead to one site, choose one and redirect the other to it permanently. Readers and search engines then settle on a single address.

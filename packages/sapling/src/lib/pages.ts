@@ -9,7 +9,7 @@ export type Entry = Pick<Page, "title" | "href" | "description" | "headings">;
 export interface Guide {
   id: string;
   name: string;
-  description: string;
+  description?: string;
   href: string;
   sections: { title: string; pages: Entry[] }[];
 }
@@ -37,7 +37,8 @@ export const guides: Guide[] = Object.entries(site.products).map(
     id,
     name,
     description,
-    href: `/${id}`,
+    // `readPages` makes sure there is one.
+    href: pages.find((page) => page.key === `${id}/index`)?.href ?? "/",
     sections: Object.keys(sections).map((title) => ({
       title,
       pages: pages
@@ -52,10 +53,12 @@ export const guides: Guide[] = Object.entries(site.products).map(
   }),
 );
 
+/** The product of a site that has just one, which is served from `/`. */
+export const only: Guide | undefined = guides.length === 1 ? guides[0] : undefined;
+
 /** The compiled page, ready to render as a component. */
-export async function contentOf({ href }: Page): Promise<MDXInstance<object>["Content"]> {
-  const key = href.slice(1);
-  const load = loaders.get(key) ?? loaders.get(`${key}/index`);
-  if (!load) throw new Error(`No file for ${href} in content.`);
+export async function contentOf({ key }: Page): Promise<MDXInstance<object>["Content"]> {
+  const load = loaders.get(key);
+  if (!load) throw new Error(`No file at content/${key}.mdx.`);
   return (await load()).Content;
 }
