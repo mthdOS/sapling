@@ -1,7 +1,5 @@
 # Sapling
 
-The docs framework by Method Computer.
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/starter-dark.png">
   <img src="assets/starter-light.png" width="1600" height="900" alt="Sapling beside a new site, which has navigation and search on the left and an introduction page to type over">
