@@ -1,0 +1,22 @@
+# Menu
+
+A list of actions that opens from a button.
+
+<Demo name="menu" />
+
+## Keyboard
+
+| Key                 | What it does                         |
+| ------------------- | ------------------------------------ |
+| Enter, Space or ↓   | Opens the menu                       |
+| ↑ and ↓             | Move between items                   |
+| A letter            | Moves to the next item that has it first |
+| Esc                 | Closes the menu and returns to the button |
+
+## Choose one of several
+
+Put `MenuRadioItem`s in a `MenuRadioGroup`. A screen reader then announces which one is chosen.
+
+## Long menus
+
+Set `maxVisibleItems` on `MenuPopup` to cap the height. The rest scroll.

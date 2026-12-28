@@ -1,0 +1,54 @@
+# Install
+
+Add Compose to an app that uses React 19 and Tailwind 4.
+
+## Add the packages
+
+The packages are private to the Compose repository, so an app in the same workspace depends on them by name.
+
+```json
+{
+  "dependencies": {
+    "@compose/fonts": "workspace:*",
+    "@compose/symbols": "workspace:*",
+    "@compose/ui": "workspace:*"
+  }
+}
+```
+
+## Import the styles
+
+Import Compose after Tailwind, then point Tailwind at the component sources so it generates the classes they use.
+
+```css
+@import "tailwindcss";
+@import "@compose/ui/globals.css";
+
+@source "../../../packages/ui/src";
+```
+
+<Note>
+  The `@source` path is relative to your stylesheet. If components appear without styles, check this path first.
+</Note>
+
+## Use a component
+
+Import each component from its own file. There is no single entry point, so a page only ships what it uses.
+
+```tsx
+import { Button } from "@compose/ui/components/button";
+
+export function Save() {
+  return <Button>Save changes</Button>;
+}
+```
+
+## Tell keyboard from pointer
+
+Call this once when the app starts. A field focused with a pointer then draws a fainter ring than one reached with the keyboard.
+
+```ts
+import { trackPointerFocus } from "@compose/ui/lib/focus";
+
+trackPointerFocus();
+```

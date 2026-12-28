@@ -1,0 +1,30 @@
+# Colour
+
+Every grey is a share of ink mixed into the paper, and dark mode swaps the two.
+
+## The shade ladder
+
+Six steps carry every role, so a component names a step rather than a percentage.
+
+<Demo name="shades" />
+
+| Token        | Role                                       |
+| ------------ | ------------------------------------------ |
+| `--shade-5`  | A quiet band                               |
+| `--shade-10` | A tile: fields, raised controls and hovers |
+| `--shade-17` | A tile that is held or focused             |
+| `--shade-22` | A hairline between rows                    |
+| `--shade-55` | A drawn edge                               |
+| `--shade-70` | Secondary text                             |
+
+## Name the role, not the value
+
+Use the token that says what the colour is for, such as `text-muted-foreground` or `bg-raised`. The value behind it can then change without a visit to every component.
+
+## Dark theme
+
+Add the `dark` class to `<html>`. Every token changes with it.
+
+```ts
+document.documentElement.classList.toggle("dark");
+```

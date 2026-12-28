@@ -1,0 +1,33 @@
+# Start a new site
+
+One command copies a working site you can type over.
+
+Most docs belong here, as [another product](/sapling/products). Start a separate site when the docs need their own address or their own readers.
+
+## Create it
+
+```bash
+bun run docs:new handbook
+bun install
+bun run --cwd apps/handbook dev
+```
+
+This makes `apps/handbook` from the starter in `packages/sapling/template`.
+
+## What you get
+
+| Path              | What to do with it                                 |
+| ----------------- | -------------------------------------------------- |
+| `docs.config.ts`  | Set the title, the products and the page order     |
+| `content/guide`   | Write over the introduction and the quickstart     |
+| `demos`           | Replace the example with your own                  |
+| `astro.config.ts` | Leave it: one line adds Sapling              |
+| `AGENTS.md`       | Add the terms and style a coding agent should know |
+
+## Put text beside the logo
+
+A new site shows the logo alone. To name the site there, set `logoText` in `docs.config.ts`.
+
+```ts
+logoText: "Handbook",
+```

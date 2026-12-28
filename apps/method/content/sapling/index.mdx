@@ -1,0 +1,30 @@
+# How this site works
+
+One app serves the docs of every Method product, and adding to it takes one file.
+
+The app is built with Sapling, the Method docs framework, which runs on Astro. Each product is a folder of Markdown files, and one config file says what order they come in.
+
+## Run it
+
+From the root of the repository:
+
+```bash
+git submodule update --init
+bun install
+bun run docs
+```
+
+The site opens in [Stageshow](/sapling/stageshow), a preview that shows it in a browser window and on a phone. The site itself is at `localhost:4400`.
+
+## Where things are
+
+A site holds only what is particular to it.
+
+| In `apps/method`    | What it holds                                   |
+| ------------------- | ----------------------------------------------- |
+| `docs.config.ts`    | The products, their sections and the page order |
+| `content/<product>` | One `.mdx` file per page                        |
+| `demos`             | Live examples that pages show                   |
+| `logos`             | Product logos for the home page                 |
+
+The layout, components, editor and preview are Sapling, in `packages/sapling`. Every site shares it, so a fix there reaches all of them. To make another site, see [Start a new site](/sapling/sites).
