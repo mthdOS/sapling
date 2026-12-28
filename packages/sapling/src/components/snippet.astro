@@ -2,9 +2,9 @@
 import Checkmark1Icon from "@compose/symbols/icons/checkmark-1";
 import CopyIcon from "@compose/symbols/icons/copy-simple";
 import { buttonVariants } from "@compose/ui/components/button";
-import { Code } from "astro:components";
+import { highlight } from "sugar-high";
 
-/** A code block with a copy button. Give it `code`, or let MDX pass a rendered fence through the slot. */
+/** A code block with a copy button. Give it `code` in TSX, or let MDX pass a rendered fence through the slot. */
 interface Props {
   code?: string;
   [attribute: string]: unknown;
@@ -13,7 +13,7 @@ interface Props {
 const { code, ...rest } = Astro.props;
 ---
 
-<!-- The `pre` scrolls. Shiki makes it focusable, so the keyboard can scroll it too. -->
+<!-- The `pre` scrolls, and `tabindex` lets the keyboard scroll it too. -->
 <figure
   dir="ltr"
   class="relative my-5 bg-(--shade-5) text-start [.not-prose_&]:my-0 [&>pre]:max-h-120 [&>pre]:overflow-auto [&>pre]:overscroll-x-contain [&>pre]:py-4 [&>pre]:ps-4 [&>pre]:pe-14 [&>pre]:font-mono [&>pre]:text-sm-minus [&>pre]:leading-[1.6] [&_code]:font-mono"
@@ -22,7 +22,7 @@ const { code, ...rest } = Astro.props;
     code === undefined ? (
       <pre {...rest}><slot /></pre>
     ) : (
-      <Code code={code} lang="tsx" theme="css-variables" />
+      <pre tabindex="0"><code set:html={highlight(code, { lang: "typescript" })} /></pre>
     )
   }
   <div class="absolute end-0 top-0 bg-(--shade-5) p-1">
