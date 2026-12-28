@@ -2,6 +2,9 @@
 # everything passes on main, it publishes the docs to sapling.method.computer, which needs the repository secret
 # CLOUDFLARE_API_TOKEN.
 #
+# A release tag runs it too, because the docs' footer shows the latest tag. The tag can be on an older commit, so that
+# run checks and publishes the newest main.
+#
 # One machine does it all: after setup the steps take about ten seconds together, so there is little to gain from
 # splitting them.
 #
@@ -19,6 +22,8 @@ when:
       - bun.lock
       - vite.config.ts
       - .tangled/**
+  - event: push
+    tag: v*
 engine: microvm
 image: nixos
 dependencies: [nodejs_24, "unstable#bun"]
@@ -32,6 +37,12 @@ cache:
   - key: icons
     paths: [node_modules/.icons]
 steps:
+  - name: Move to the newest main for a release
+    command: |
+      if [ "${TANGLED_REF_TYPE:-}" = tag ]; then
+        git fetch --depth 1 "$TANGLED_REPO_URL" main
+        git checkout FETCH_HEAD
+      fi
   - name: Install packages and build the icons
     command: .tangled/setup.sh
   - name: Check formatting and lint

@@ -1,20 +1,33 @@
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
-import { describeRepository } from "../src/lib/host";
+import { describeRepository, releasePage } from "../src/lib/host";
 import { readTangled } from "../src/lib/tangled";
 
 const PATH = "example.tngl.sh/handbook";
 const HREF = `https://tangled.org/${PATH}`;
 const IDENTIFIER = "did:plc:abc123";
 
-const moved = () =>
-  new Response(null, {
-    status: 307,
-    headers: { location: `https://knot.example/${IDENTIFIER}/info/refs?service=git-upload-pack` },
-  });
+const SERVER = `https://knot.example/${IDENTIFIER}/info/refs?service=git-upload-pack`;
 
-/** Tangled, with these answers for the repository's address and for its stars. */
-const tangled = (count: () => Response, address: () => Response = moved) =>
-  vi.fn<typeof fetch>(async (url) => (String(url).startsWith(HREF) ? address() : count()));
+const moved = () => new Response(null, { status: 307, headers: { location: SERVER } });
+
+/** Git's list for a repository with these tags. */
+const list = (...tags: string[]) =>
+  new Response(
+    ["heads/main", ...tags.map((tag) => `tags/${tag}`)]
+      .map((ref) => `003e0a1b refs/${ref}\n`)
+      .join(""),
+  );
+
+/** Tangled, with these answers for the repository's stars, its address and its tags. */
+const tangled = (
+  count: () => Response,
+  address: () => Response = moved,
+  tags: () => Response = () => list(),
+) =>
+  vi.fn<typeof fetch>(async (url) => {
+    if (String(url).startsWith(HREF)) return address();
+    return String(url) === SERVER ? tags() : count();
+  });
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -26,8 +39,26 @@ describe("readTangled", () => {
     const repository = await readTangled(PATH, request);
     expect(repository).toEqual({ host: "Tangled", href: HREF, stars: "1.2k" });
     expect(describeRepository("Handbook", repository)).toBe("Handbook on Tangled, 1.2k stars");
-    const asked = new URL(String(request.mock.lastCall?.[0]));
-    expect(asked.searchParams.get("subject")).toBe(IDENTIFIER);
+    const asked = request.mock.calls.map(([url]) => new URL(String(url)).searchParams);
+    expect(asked.map((search) => search.get("subject"))).toContain(IDENTIFIER);
+  });
+
+  it("shows the highest version, and links to its tag", async () => {
+    const counted = () => Response.json({ distinctAuthors: 1 });
+    const tags = () =>
+      list("v0.10.0", "v0.2.0", "v0.9.1", "v1.0.0-beta.1", "v0.10.0-rc.2", "nightly");
+    const repository = await readTangled(PATH, tangled(counted, moved, tags));
+    expect(repository.version).toBe("v0.10.0");
+    expect(releasePage(repository)).toBe(`${HREF}/tags/v0.10.0`);
+  });
+
+  it("keeps the stars when Tangled doesn't give the tags", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const counted = () => Response.json({ distinctAuthors: 1 });
+    const broken = () => new Response("", { status: 502 });
+    const repository = await readTangled(PATH, tangled(counted, moved, broken));
+    expect(repository).toEqual({ host: "Tangled", href: HREF, stars: "1" });
+    expect(warn).toHaveBeenCalledExactlyOnceWith(expect.stringContaining("no version"));
   });
 
   it("keeps the link and warns when Tangled doesn't give the stars", async () => {
@@ -46,7 +77,8 @@ describe("readTangled", () => {
     for (const request of failures) {
       expect(await readTangled(PATH, request)).toEqual({ host: "Tangled", href: HREF });
     }
-    expect(warn).toHaveBeenCalledTimes(failures.length);
+    // Without the address there are no tags either, which is a second warning.
+    expect(warn).toHaveBeenCalledTimes(failures.length + 2);
     expect(warn).toHaveBeenCalledWith(expect.stringContaining(`404 for ${PATH}`));
   });
 

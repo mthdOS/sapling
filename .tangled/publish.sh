@@ -1,9 +1,11 @@
 #!/bin/sh
-# Publishes a Cloudflare Worker from its settings file. Does nothing for a pull request, or a branch other than main.
+# Publishes a Cloudflare Worker from its settings file. Does nothing for a pull request, or a branch other than main. A
+# release tag publishes too, because the workflow then builds the newest main.
 set -eu
 cd "$(dirname "$0")/.."
 
-if [ "${TANGLED_PIPELINE_KIND:-}" = pull_request ] || [ "${TANGLED_REF_NAME:-}" != main ]; then
+if [ "${TANGLED_PIPELINE_KIND:-}" = pull_request ] ||
+  { [ "${TANGLED_REF_TYPE:-}" != tag ] && [ "${TANGLED_REF_NAME:-}" != main ]; }; then
   echo "Only main is published."
   exit
 fi

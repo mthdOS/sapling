@@ -53,7 +53,7 @@ import { Sapling } from "@method/sapling/logo";
 
 A site that sets `github` gets a footer with links to its repository and its latest release. Other sites have no footer. `src/lib/github.ts` asks GitHub for the star count and the release's tag once per build. What it can't get is left out with a warning, so GitHub being down never stops a build. A repository without releases shows no version, and that gives no warning.
 
-A site that sets `tangled` gets the same footer with a link to its repository on Tangled and its stars, but no version. `src/lib/tangled.ts` reads the stars once per build, and also leaves them out with a warning. `github` comes first if a site sets both.
+A site that sets `tangled` gets the same footer from Tangled. `src/lib/tangled.ts` reads the stars and the tags once per build. Tangled has no list of releases, so the version is the highest tag such as `v1.2.0`, and previews such as `v2.0.0-beta.1` don't count. What it can't get is also left out with a warning. `github` comes first if a site sets both.
 
 ## Link previews
 
