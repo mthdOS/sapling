@@ -48,6 +48,8 @@ git tag -v v<version>
 git push origin v<version>
 ```
 
+Pushing the tag also publishes the docs again from the newest `main`, so that their footer shows the new version.
+
 Write the notes for someone who uses the package:
 
 - The first line is only the tag's name, such as `v0.1.0`.

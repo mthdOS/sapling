@@ -61,13 +61,13 @@ Both are read when you build the site, so build it again after each release. If 
 
 ## Tangled
 
-If your repository is on Tangled, set `tangled` to add the footer with a link to it and its number of stars:
+If your repository is on Tangled, set `tangled` to add the footer with your latest version, and a link to your repository with its number of stars:
 
 ```ts
 tangled: "example.tngl.sh/handbook",
 ```
 
-The stars are read when you build the site, and left out if Tangled doesn't answer. This footer has no version. If you set `github` too, the footer links to GitHub.
+The version is your highest tag, such as `v1.2.0`. Tags for previews, such as `v2.0.0-beta.1`, don't count. As with GitHub, build the site again after each release. If you set `github` too, the footer links to GitHub.
 
 ## Icons
 

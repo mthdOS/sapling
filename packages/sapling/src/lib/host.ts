@@ -41,6 +41,11 @@ export async function orWarn(
   }
 }
 
+/** The page about the latest release, with its notes. */
+export function releasePage({ host, href, version }: Repository): string {
+  return `${href}/${host === "GitHub" ? "releases/tag" : "tags"}/${version}`;
+}
+
 /** What a screen reader says for the link. */
 export function describeRepository(name: string, { host, stars }: Repository): string {
   if (!stars) return `${name} on ${host}`;

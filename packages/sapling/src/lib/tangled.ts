@@ -1,21 +1,20 @@
 import { checkPath, orWarn, shortenStars, type Repository } from "./host";
 
-/**
- * Finds the identifier that Tangled counts a repository's stars under. The address that `git clone` reads redirects to
- * the server that has the repository, and the identifier is in that address.
- */
-async function findIdentifier(href: string, request: typeof fetch): Promise<string> {
+/** Finds the address that `git clone` reads. Tangled redirects it to the server that has the repository. */
+async function findServer(href: string, request: typeof fetch): Promise<string> {
   const response = await request(`${href}/info/refs?service=git-upload-pack`, {
     redirect: "manual",
     signal: AbortSignal.timeout(5000),
   });
-  const identifier = response.headers.get("location")?.match(/\/(did:[a-z]+:[\w.:%-]+)\//)?.[1];
-  if (!identifier) throw new Error(`Tangled answered ${response.status} without an identifier`);
-  return identifier;
+  const address = response.headers.get("location");
+  if (!address) throw new Error(`Tangled answered ${response.status} without an address`);
+  return address;
 }
 
-async function countStars(href: string, request: typeof fetch): Promise<string> {
-  const subject = await findIdentifier(href, request);
+async function countStars(server: Promise<string>, request: typeof fetch): Promise<string> {
+  // Tangled counts stars under the repository's identifier, which is part of the address.
+  const subject = (await server).match(/\/(did:[a-z]+:[\w.:%-]+)\//)?.[1];
+  if (!subject) throw new Error("Tangled's address has no identifier");
   const query = new URLSearchParams({ subject });
   const response = await request(
     `https://api.tangled.org/xrpc/org.tangled.feed.countStars?${query}`,
@@ -27,10 +26,30 @@ async function countStars(href: string, request: typeof fetch): Promise<string> 
   return shortenStars("Tangled", distinctAuthors);
 }
 
-/** Reads the stars of `owner/name` on Tangled. They are left out if it can't. */
+/** Finds the highest version among the tags, such as `v1.2.0`. Previews such as `v2.0.0-beta.1` don't count. */
+async function findVersion(
+  server: Promise<string>,
+  request: typeof fetch,
+): Promise<string | undefined> {
+  const response = await request(await server, { signal: AbortSignal.timeout(5000) });
+  if (!response.ok) throw new Error(`Tangled answered ${response.status}`);
+  // Git's list of branches and tags, one to a line.
+  const tags = [...(await response.text()).matchAll(/ refs\/tags\/(v?\d+\.\d+\.\d+)$/gm)];
+  const order = new Intl.Collator("en", { numeric: true });
+  return tags
+    .map(([, tag = ""]) => tag)
+    .toSorted((a, b) => order.compare(a.replace("v", ""), b.replace("v", "")))
+    .at(-1);
+}
+
+/** Reads the stars and the latest version of `owner/name` on Tangled. What it can't read is left out. */
 export async function readTangled(path: string, request = fetch): Promise<Repository> {
   checkPath("tangled", path);
   const href = `https://tangled.org/${path}`;
-  const stars = await orWarn(path, "star count", countStars(href, request));
-  return { host: "Tangled", href, stars };
+  const server = findServer(href, request);
+  const [stars, version] = await Promise.all([
+    orWarn(path, "star count", countStars(server, request)),
+    orWarn(path, "version", findVersion(server, request)),
+  ]);
+  return { host: "Tangled", href, stars, version };
 }
