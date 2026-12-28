@@ -12,10 +12,12 @@ const { headings } = Astro.props;
 <div data-refresh="outline" class="contents">
   {
     headings.length > 1 && (
+      // A scrollbar can lie over the list without taking any room, so the text and a link's focus ring end before it.
+      // The list fades at each end that has more to scroll to, like the navigation.
       <nav
         aria-label="On this page"
         data-scrollbar="fade"
-        class="sticky top-0 max-h-(--screen) overflow-y-auto overscroll-contain ps-7 pt-24 pb-8"
+        class="sticky top-0 max-h-(--screen) scroll-py-(--fade) overflow-y-auto overscroll-contain ps-7 pe-6 pt-24 pb-8 [--fade:min(6rem,20%)] scroll-mask-y-edge-(length:--fade) contrast-more:[--fade:0px] forced-colors:[--fade:0px]"
       >
         <h2 class="mb-1 text-xs text-muted-foreground">On this page</h2>
         <ul data-outline>
