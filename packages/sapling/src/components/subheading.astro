@@ -1,0 +1,10 @@
+---
+import Heading from "./heading.astro";
+
+/** `###` in MDX, which passes no level of its own. */
+interface Props {
+  id: string;
+}
+---
+
+<Heading as="h3" id={Astro.props.id}><slot /></Heading>

@@ -1,0 +1,39 @@
+---
+/** Makes every `data-copy` button on the page copy the code block it sits in. */
+---
+
+<p
+  role="status"
+  data-copy-status
+  class="pointer-events-none fixed inset-x-0 bottom-6 z-(--layer-float) mx-auto w-fit bg-primary text-meta text-primary-foreground not-data-failed:sr-only data-failed:px-4 data-failed:py-2"
+>
+</p>
+
+<script>
+  const status = document.querySelector<HTMLElement>("[data-copy-status]");
+  let timer = 0;
+
+  document.addEventListener("click", async (event) => {
+    if (!(event.target instanceof Element) || !status) return;
+    const button = event.target.closest<HTMLElement>("[data-copy]");
+    const code = button?.closest("figure")?.querySelector("pre")?.textContent;
+    if (!button || !code) return;
+    const reset = () => {
+      for (const copied of document.querySelectorAll("[data-copied]")) copied.removeAttribute("data-copied");
+      delete status.dataset.failed;
+      status.textContent = "";
+    };
+    clearTimeout(timer);
+    reset();
+    try {
+      await navigator.clipboard.writeText(code);
+      button.dataset.copied = "";
+      status.textContent = "Copied";
+      timer = window.setTimeout(reset, 2000);
+    } catch {
+      status.dataset.failed = "";
+      status.textContent = "Unable to copy. Select the code and copy it instead.";
+      timer = window.setTimeout(reset, 6000);
+    }
+  });
+</script>

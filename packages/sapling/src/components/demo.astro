@@ -1,0 +1,22 @@
+---
+import { Example } from "./example";
+import Snippet from "./snippet.astro";
+import { demoSource } from "../lib/demos";
+
+/** The component in the site's `demos/<name>.tsx`, running, above its source. */
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+const code = demoSource(name);
+---
+
+<div class="not-prose my-6 border">
+  <div class="flex min-h-48 min-w-0 items-center justify-center-safe overflow-x-auto px-6 py-10 text-foreground">
+    <Example client:visible name={name} />
+  </div>
+  <div class="border-t">
+    <Snippet code={code} />
+  </div>
+</div>

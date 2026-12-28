@@ -1,0 +1,99 @@
+@import "tailwindcss";
+@import "@compose/ui/globals.css";
+@import "./prose.css";
+
+/* Tailwind scans the site on its own. These two live outside it. */
+@source "../";
+@source "../../../../compose/packages/ui/src";
+
+:root {
+  /* The page is three columns: navigation, the reading column, and the outline. */
+  --margin-width: 14rem;
+  --column-width: 50rem;
+  /* The sticky bar that replaces the navigation on narrow screens. */
+  --bar-height: 3.5rem;
+}
+
+@layer base {
+  html {
+    scroll-padding-block-start: calc(var(--bar-height) + 1rem);
+    text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (width >= 64rem) {
+    html {
+      scroll-padding-block-start: 3rem;
+    }
+  }
+
+  /* Links and plain buttons share the ring the Compose controls draw. */
+  :is(a, button, summary, [tabindex]):focus-visible {
+    outline: var(--focus-ring-width) solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* The two hairlines that hold the reading column. They fade at both ends, so the page reads as open. */
+.rails::before,
+.rails::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inline-size: 1px;
+  pointer-events: none;
+  background: linear-gradient(transparent, var(--border) 8rem calc(100% - 8rem), transparent);
+}
+
+.rails::before {
+  inset-inline-start: 0;
+}
+
+.rails::after {
+  inset-inline-end: 0;
+}
+
+@media (width < 64rem) {
+  .rails::before,
+  .rails::after {
+    display: none;
+  }
+}
+
+/* Set for one frame while the theme changes, so every colour switches together. */
+[data-theme-switch] * {
+  transition: none !important;
+}
+
+/* Two icons in one place, one shown at a time. The state is `data-copied` on the button around them. */
+.swap {
+  display: grid;
+}
+
+.swap > * {
+  grid-area: 1 / 1;
+  transition:
+    opacity 300ms var(--ease-standard),
+    scale 300ms var(--ease-standard),
+    filter 300ms var(--ease-standard);
+}
+
+.swap > :last-child,
+[data-copied] .swap > :first-child {
+  opacity: 0;
+  scale: 0.25;
+  filter: blur(4px);
+}
+
+[data-copied] .swap > :last-child {
+  opacity: 1;
+  scale: 1;
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swap > * {
+    scale: none !important;
+    filter: none !important;
+  }
+}

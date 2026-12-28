@@ -1,0 +1,38 @@
+---
+import CheckIcon from "@compose/symbols/icons/check";
+import CopyIcon from "@compose/symbols/icons/copy-simple";
+import { buttonVariants } from "@compose/ui/components/button";
+import { Code } from "astro:components";
+
+/** A code block with a copy button. Give it `code`, or let MDX pass a rendered fence through the slot. */
+interface Props {
+  code?: string;
+  [attribute: string]: unknown;
+}
+
+const { code, ...rest } = Astro.props;
+---
+
+<!-- The `pre` scrolls. Shiki makes it focusable, so the keyboard can scroll it too. -->
+<figure
+  dir="ltr"
+  class="relative my-5 bg-(--shade-5) text-start [.not-prose_&]:my-0 [&>pre]:max-h-120 [&>pre]:overflow-auto [&>pre]:overscroll-x-contain [&>pre]:py-4 [&>pre]:ps-4 [&>pre]:pe-14 [&>pre]:font-mono [&>pre]:text-sm-minus [&>pre]:leading-[1.6] [&_code]:font-mono"
+>
+  {
+    code === undefined ? (
+      <pre {...rest}><slot /></pre>
+    ) : (
+      <Code code={code} lang="tsx" theme="css-variables" />
+    )
+  }
+  <div class="absolute end-0 top-0 bg-(--shade-5) p-1">
+    <button
+      type="button"
+      data-copy
+      aria-label="Copy code"
+      class={buttonVariants({ variant: "ghost-muted", size: "icon-sm" })}
+    >
+      <span class="swap"><CopyIcon /><CheckIcon /></span>
+    </button>
+  </div>
+</figure>

@@ -1,0 +1,62 @@
+---
+import type { Heading } from "../lib/read";
+
+/** The page's headings, marking the one being read. */
+interface Props {
+  headings: Heading[];
+}
+
+const { headings } = Astro.props;
+---
+
+<div data-refresh="outline" class="contents">
+  {
+    headings.length > 1 && (
+      <nav
+        aria-label="On this page"
+        class="sticky top-0 max-h-(--screen) overflow-y-auto overscroll-contain ps-7 pt-24 pb-8 [scrollbar-width:none]"
+      >
+        <h2 class="mb-1 text-xs text-muted-foreground">On this page</h2>
+        <ul data-outline>
+          {headings.map(({ depth, id, text }) => (
+            <li>
+              <a
+                href={`#${id}`}
+                class:list={[
+                  "relative block py-1 text-sm text-muted-foreground transition-colors duration-(--duration-control) before:absolute before:inset-y-1.5 before:-start-3 before:w-0.5 before:bg-foreground before:opacity-0 hover:text-foreground aria-[current=location]:text-foreground aria-[current=location]:before:opacity-100",
+                  depth === 3 && "ps-3",
+                ]}
+              >
+                {text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )
+  }
+</div>
+
+<script>
+  /** Marks the last heading above the upper third of the screen, or the last one once the page can scroll no further. */
+  function update() {
+    // Read each time, because an edit in development replaces the list.
+    const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-outline] a")];
+    const root = document.documentElement;
+    const atEnd =
+      root.scrollTop > 0 && root.scrollTop + root.clientHeight >= root.scrollHeight - 2;
+    const passed = links.filter((link) => {
+      const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+      return heading && heading.getBoundingClientRect().top < root.clientHeight / 3;
+    });
+    const current = (atEnd ? links : passed).at(-1);
+    for (const link of links) {
+      if (link === current) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  }
+
+  update();
+  addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+</script>

@@ -1,0 +1,81 @@
+import { fileURLToPath } from "node:url";
+import { unified } from "@astrojs/markdown-remark";
+import mdx from "@astrojs/mdx";
+import react from "@astrojs/react";
+import tailwindcss from "@tailwindcss/vite";
+import type { AstroIntegration } from "astro";
+import { markBlocks, refreshContent, startEditor } from "../dev/esqia";
+import { STAGE } from "../dev/names";
+
+export type { Product, Site } from "./lib/site";
+
+const here = (file: string): string => fileURLToPath(new URL(file, import.meta.url));
+
+const ROUTES = {
+  "/": "./pages/index.astro",
+  "/404": "./pages/404.astro",
+  "/[...slug]": "./pages/[...slug].astro",
+  "/[...slug].md": "./pages/[...slug].md.ts",
+  "/favicon.svg": "./pages/favicon.svg.ts",
+};
+
+/**
+ * Sapling, the docs framework, as one Astro integration. The project it is added to holds only what differs between sites:
+ * `docs.config.ts`, `content/` and `demos/`.
+ *
+ * In development it adds an editor that saves to the MDX files (Esqia), notes for a coding agent (Agentation) and a
+ * preview at `/stageshow`. A build has none of them.
+ */
+export function sapling(): AstroIntegration {
+  return {
+    name: "@method/sapling",
+    hooks: {
+      "astro:config:setup": ({ command, config, injectRoute, injectScript, updateConfig }) => {
+        const root = fileURLToPath(config.root);
+        for (const [pattern, file] of Object.entries(ROUTES)) {
+          injectRoute({ pattern, entrypoint: here(file) });
+        }
+
+        const dev = command === "dev";
+        if (dev) {
+          injectRoute({ pattern: STAGE, entrypoint: here("../dev/stage.astro") });
+          injectScript("page", `import ${JSON.stringify(here("../dev/tools.tsx"))};`);
+        }
+
+        updateConfig({
+          integrations: [react(), mdx()],
+          // The editor and notes buttons take the corners it would cover.
+          devToolbar: { enabled: false },
+          markdown: {
+            // Remark rather than Astro's default processor, because Esqia's half of the pipeline is a remark plugin.
+            processor: unified({ remarkPlugins: dev ? [markBlocks] : [] }),
+            shikiConfig: { theme: "css-variables" },
+          },
+          prefetch: { prefetchAll: true, defaultStrategy: "hover" },
+          vite: {
+            define: dev ? startEditor() : {},
+            plugins: [tailwindcss(), dev && refreshContent(root)],
+            resolve: {
+              alias: { "@site": root.replace(/\/$/, "") },
+              dedupe: ["react", "react-dom"],
+            },
+            optimizeDeps: {
+              // Every island is scanned at start-up. A dependency found later would reload the page mid-visit.
+              entries: ["demos/*.tsx", here("./components/*.tsx"), here("../dev/*.tsx")],
+              include: [
+                // Linked source of thousands of modules: bundled once, instead of one request per icon.
+                "@compose/symbols",
+                "react",
+                "react-dom",
+                "react-dom/client",
+                "react/jsx-dev-runtime",
+                "@method/sapling > agentation",
+                "@method/sapling > esqia",
+              ],
+            },
+          },
+        });
+      },
+    },
+  };
+}

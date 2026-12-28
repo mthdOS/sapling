@@ -1,0 +1,43 @@
+---
+import SearchIcon from "@compose/symbols/icons/magnifying-glass";
+import { Kbd } from "@compose/ui/components/kbd";
+import { Links } from "./links";
+import Logo from "./logo.astro";
+import { Theme } from "./theme";
+import { guides } from "../lib/pages";
+---
+
+<nav aria-label="Main" class="sticky top-0 flex h-(--screen) flex-col ps-7 pe-6 pt-24 pb-8">
+  <Logo />
+  <button
+    type="button"
+    data-search
+    aria-keyshortcuts="Meta+K Control+K"
+    class="-mx-2 mt-6 flex h-8 shrink-0 cursor-pointer items-center gap-2 bg-field px-2 text-sm text-muted-foreground transition-colors duration-(--duration-control) hover:text-foreground"
+  >
+    <SearchIcon aria-hidden="true" className="size-4 [stroke-width:var(--icon-stroke)]" />
+    Search
+    <Kbd aria-hidden="true" dir="ltr" className="ms-auto bg-transparent">⌘K</Kbd>
+  </button>
+  <div
+    data-nav-scroll
+    data-refresh="nav"
+    class="-ms-3 mt-5 min-h-0 flex-1 overflow-y-auto overscroll-contain py-1 ps-3 pb-6 [scrollbar-width:none] scroll-mask-y-edge-6"
+  >
+    <Links guides={guides} path={Astro.url.pathname} />
+  </div>
+  <div class="-ms-2 pt-4">
+    <Theme />
+  </div>
+</nav>
+<script is:inline>
+  // Each page is a new document, so bring its own link back into view.
+  {
+    const list = document.querySelector("[data-nav-scroll]");
+    const current = list?.querySelector("[aria-current=page]");
+    if (current) {
+      const offset = current.getBoundingClientRect().top - list.getBoundingClientRect().top;
+      if (offset > list.clientHeight - 60) list.scrollTop = offset - list.clientHeight / 2;
+    }
+  }
+</script>

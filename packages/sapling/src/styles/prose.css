@@ -1,0 +1,144 @@
+/*
+ * Rendered Markdown. Text stays within 75 characters; code, tables and demos use the whole column.
+ *
+ * In development Esqia wraps every block in a `display: contents` element, so nothing here may rely on blocks being
+ * siblings or direct children of `.prose`. Spacing comes from each block's own margins, which collapse.
+ * `.not-prose` marks a subtree, such as a live demo, that keeps its own styles.
+ */
+@layer components {
+  .prose {
+    color: var(--muted-foreground);
+    font-size: var(--text-ui);
+    line-height: 1.6;
+  }
+
+  .prose :where(p, ul, ol, table):not(:where(.not-prose, .not-prose *)) {
+    margin-block-end: 1.25rem;
+  }
+
+  .prose :where(p, ul, ol):not(:where(.not-prose, .not-prose *)) {
+    max-inline-size: 38rem;
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+  }
+
+  .prose :where(h1, h2, h3):not(:where(.not-prose, .not-prose *)) {
+    color: var(--foreground);
+    text-wrap: balance;
+  }
+
+  .prose :where(h1):not(:where(.not-prose, .not-prose *)) {
+    margin-block-end: 0.75rem;
+    font-family: var(--font-serif);
+    font-size: 1.875rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .prose :where(h2):not(:where(.not-prose, .not-prose *)) {
+    margin-block: 3.5rem 0.75rem;
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+
+  .prose :where(h3):not(:where(.not-prose, .not-prose *)) {
+    margin-block: 2.25rem 0.5rem;
+    font-size: var(--text-ui);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .prose :where(ul, ol):not(:where(.not-prose, .not-prose *)) {
+    padding-inline-start: 1.25rem;
+  }
+
+  .prose :where(ul):not(:where(.not-prose, .not-prose *)) {
+    list-style: square;
+  }
+
+  .prose :where(ol):not(:where(.not-prose, .not-prose *)) {
+    list-style: decimal;
+  }
+
+  .prose :where(li):not(:where(.not-prose, .not-prose *)) {
+    margin-block-end: 0.375rem;
+  }
+
+  .prose :where(li):not(:where(.not-prose, .not-prose *))::marker {
+    color: var(--muted-foreground);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .prose :where(strong):not(:where(.not-prose, .not-prose *)) {
+    color: var(--foreground);
+    font-weight: 600;
+  }
+
+  .prose :where(p, li, td) :where(a):not(:where(.not-prose, .not-prose *)) {
+    color: var(--foreground);
+    text-decoration: underline;
+    text-decoration-color: var(--shade-55);
+    text-decoration-thickness: from-font;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color var(--duration-control) var(--ease-out-quint);
+  }
+
+  @media (hover: hover) {
+    .prose :where(p, li, td) :where(a:hover):not(:where(.not-prose, .not-prose *)) {
+      text-decoration-color: currentcolor;
+    }
+  }
+
+  .prose :where(code):not(:where(pre *, .not-prose, .not-prose *)) {
+    padding: 0.1em 0.3em;
+    background: var(--shade-5);
+    color: var(--foreground);
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    overflow-wrap: break-word;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  .prose :where(table):not(:where(.not-prose, .not-prose *)) {
+    inline-size: 100%;
+    font-size: var(--text-meta);
+    line-height: 1.5;
+    text-align: start;
+  }
+
+  .prose :where(th):not(:where(.not-prose, .not-prose *)) {
+    padding-block: 0.5rem;
+    border-block-end: 1px solid var(--rule);
+    color: var(--foreground);
+    font-weight: 500;
+    text-align: start;
+  }
+
+  .prose :where(td):not(:where(.not-prose, .not-prose *)) {
+    padding-block: 0.625rem;
+    border-block-end: 1px solid var(--border);
+    vertical-align: baseline;
+  }
+
+  .prose :where(th, td):not(:where(:last-child, .not-prose, .not-prose *)) {
+    padding-inline-end: 1.5rem;
+  }
+}
+
+/* Code is achromatic like the rest of the base: ink for what a reader scans for, grey for the rest. */
+:root {
+  --astro-code-foreground: var(--muted-foreground);
+  --astro-code-background: transparent;
+  --astro-code-token-constant: var(--foreground);
+  --astro-code-token-string: var(--foreground);
+  --astro-code-token-comment: var(--muted-foreground);
+  --astro-code-token-keyword: var(--muted-foreground);
+  --astro-code-token-parameter: var(--foreground);
+  --astro-code-token-function: var(--foreground);
+  --astro-code-token-string-expression: var(--foreground);
+  --astro-code-token-punctuation: var(--muted-foreground);
+  --astro-code-token-link: var(--foreground);
+}

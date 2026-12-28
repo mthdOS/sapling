@@ -1,0 +1,15 @@
+---
+import { MethodShaded } from "./method";
+import site from "@site/docs.config";
+
+const { name, logoText } = site;
+---
+
+<a
+  href="/"
+  class="relative inline-flex min-h-6 w-fit items-center gap-2 text-foreground before:absolute before:-inset-2.5"
+>
+  <MethodShaded className="shrink-0" height={logoText ? 18 : 22} />
+  {logoText && <span class="font-serif text-xl leading-none tracking-[-0.02em]">{logoText}</span>}
+  <span class="sr-only">{logoText ? "home" : `${name} docs home`}</span>
+</a>

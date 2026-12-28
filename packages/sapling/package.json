@@ -1,0 +1,54 @@
+{
+  "name": "@method/sapling",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Sapling, the Method docs framework: an Astro integration, and the starter for a new site.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./logo": "./src/components/sapling.tsx"
+  },
+  "scripts": {
+    "create": "bun create.ts",
+    "check:types": "tsc --noEmit",
+    "test": "vp test run"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.0",
+    "@astrojs/mdx": "^8.2.1",
+    "@compose/fonts": "workspace:*",
+    "@compose/symbols": "workspace:*",
+    "@compose/ui": "workspace:*",
+    "@tailwindcss/vite": "^4.3.5",
+    "agentation": "^3.1.2",
+    "esqia": "^0.2.10",
+    "github-slugger": "^2.0.0",
+    "mdast-util-to-string": "^4.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-mdx": "^3.1.1",
+    "remark-parse": "^11.0.0",
+    "tailwindcss": "^4.3.5",
+    "unified": "^11.0.5",
+    "unist-util-visit": "^5.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/react": "^7.1.11",
+    "@compose/tsconfig": "workspace:*",
+    "@types/mdast": "^4.0.4",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "astro": "^7.5.3",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "typescript": "7.1.1-rc",
+    "vite": "^8.4.0",
+    "vite-plus": "1.9.0",
+    "vitest": "5.1.2"
+  },
+  "peerDependencies": {
+    "@astrojs/react": "^7.1.11",
+    "astro": "^7.5.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

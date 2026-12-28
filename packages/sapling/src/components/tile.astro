@@ -1,0 +1,22 @@
+---
+import ArrowRightIcon from "@compose/symbols/icons/arrow-right";
+
+/** A full-width row that goes to another page. `prev` points the arrow back and puts it first. */
+interface Props {
+  href: string;
+  rel?: "prev" | "next";
+}
+
+const { href, rel } = Astro.props;
+const icon = "size-4 shrink-0 [stroke-width:1.75]";
+---
+
+<a
+  href={href}
+  rel={rel}
+  class="flex min-h-11 min-w-0 flex-1 items-center gap-3 bg-raised px-4 py-2.5 text-start text-meta text-muted-foreground transition-colors duration-(--duration-control) hover:bg-raised-hover hover:text-foreground"
+>
+  {rel === "prev" && <ArrowRightIcon aria-hidden="true" className={`${icon} ltr:-scale-x-100`} />}
+  <span class="min-w-0 flex-1"><slot /></span>
+  {rel !== "prev" && <ArrowRightIcon aria-hidden="true" className={`${icon} rtl:-scale-x-100`} />}
+</a>

@@ -1,0 +1,86 @@
+---
+import "../styles/globals.css";
+import Bar from "./bar.astro";
+import Copy from "./copy.astro";
+import Nav from "./nav.astro";
+import { Search } from "./search";
+import site from "@site/docs.config";
+import { guides } from "../lib/pages";
+
+interface Props {
+  /** Left out on the home page, which takes the site's own title. */
+  title?: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title ? `${title} · Docs` : site.title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      // Before first paint, so a dark page never flashes light.
+      {
+        const system = matchMedia("(prefers-color-scheme: dark)");
+        const paint = () => {
+          const theme = localStorage.getItem("theme") ?? (system.matches ? "dark" : "light");
+          document.documentElement.classList.toggle("dark", theme === "dark");
+        };
+        paint();
+        system.addEventListener("change", paint);
+        addEventListener("storage", paint);
+      }
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a
+      href="#content"
+      class="fixed start-4 top-4 z-(--layer-overlay) -translate-y-24 bg-primary px-4 py-2 text-meta text-primary-foreground focus:translate-y-0"
+    >
+      Skip to content
+    </a>
+    <Bar />
+    <div
+      class="mx-auto flex w-full max-w-[calc(var(--margin-width)*2+var(--column-width))] justify-center"
+    >
+      <div class="hidden w-(--margin-width) shrink-0 lg:block">
+        <Nav />
+      </div>
+      <main
+        id="content"
+        tabindex="-1"
+        class="rails relative isolate min-h-(--screen) min-w-0 flex-1 pt-8 pb-20 outline-none lg:max-w-(--column-width) lg:pt-24 lg:pb-28"
+      >
+        <slot />
+      </main>
+      <div class="hidden w-(--margin-width) shrink-0 xl:block">
+        <slot name="margin" />
+      </div>
+    </div>
+    <Copy />
+    <Search client:idle guides={guides} />
+    <script>
+      document.addEventListener("click", (event) => {
+        if (!(event.target instanceof Element) || !event.target.closest("[data-theme-toggle]")) return;
+        const root = document.documentElement;
+        root.dataset.themeSwitch = "";
+        const dark = root.classList.toggle("dark");
+        localStorage.setItem("theme", dark ? "dark" : "light");
+        // Apply the new colours while transitions are off, then allow them again.
+        void getComputedStyle(root).backgroundColor;
+        requestAnimationFrame(() => delete root.dataset.themeSwitch);
+      });
+    </script>
+    <script>
+      import { trackPointerFocus } from "@compose/ui/lib/focus";
+      trackPointerFocus();
+    </script>
+  </body>
+</html>

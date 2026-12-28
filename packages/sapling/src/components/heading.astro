@@ -1,0 +1,20 @@
+---
+/** A heading that links to itself. MDX uses it for `##`. */
+interface Props {
+  as?: "h2" | "h3";
+  id: string;
+  class?: string;
+}
+
+const { as: Tag = "h2", id, class: className } = Astro.props;
+---
+
+<Tag id={id} class={className}
+  ><a href={`#${id}`} class="group/heading"
+    ><slot /><span
+      aria-hidden="true"
+      class="ps-2 text-muted-foreground opacity-0 transition-opacity duration-(--duration-control) group-hover/heading:opacity-100 group-focus-visible/heading:opacity-100"
+      >#</span
+    ></a
+  ></Tag
+>

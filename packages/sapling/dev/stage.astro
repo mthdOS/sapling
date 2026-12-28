@@ -1,0 +1,18 @@
+---
+import "../src/styles/globals.css";
+import { Site } from "./stage";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stageshow · Docs</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="grid min-h-(--screen) place-items-center overflow-hidden bg-(--shade-10) p-4">
+    <h1 class="sr-only">The site in a browser and on a phone</h1>
+    <Site client:only="react" />
+  </body>
+</html>
