@@ -128,6 +128,27 @@
   }
 }
 
+/* Diagrams, which Pele draws from `mermaid` fences. The class `shaded` in a diagram fills a box. */
+.pele {
+  --pele-bg: var(--background);
+  --pele-fg: var(--foreground);
+  --pele-muted: var(--muted-foreground);
+  --pele-line: var(--shade-55);
+  --pele-surface: var(--background);
+  --pele-surface-alt: var(--shade-5);
+  --pele-border: var(--shade-55);
+  --pele-accent: var(--highlight);
+  --pele-critical: var(--destructive);
+  --pele-font: var(--font-sans);
+  --pele-font-mono: var(--font-mono);
+  --pele-radius: var(--corner-sm);
+  margin-block: 2rem;
+}
+
+.pele .shaded > :first-child {
+  fill: var(--shade-10);
+}
+
 /*
  * The colours of Sugar High's tokens. Code is achromatic like the rest of the base: ink for what a reader scans for, grey
  * for the rest.

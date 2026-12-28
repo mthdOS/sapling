@@ -52,6 +52,28 @@ const answer = 42;
 ```
 ````
 
+## Diagram
+
+Write a diagram in [Mermaid](https://mermaid.js.org/syntax/flowchart.html), and [Pele](https://pele.run) draws it when the site is built. It uses your site's colours and fonts, in light and in dark.
+
+````md
+```mermaid
+flowchart TB
+  accTitle: How a page is published
+  write[You push a page] --> build[Your host builds the site] --> live[The page is live]
+  class write shaded
+```
+````
+
+```mermaid
+flowchart TB
+  accTitle: How a page is published
+  write[You push a page] --> build[Your host builds the site] --> live[The page is live]
+  class write shaded
+```
+
+The class `shaded` fills a box, so you can set some of them apart. `accTitle` names the diagram for people who use a screen reader. Draw from top to bottom with `TB`, because a wide diagram gets too small to read on a phone.
+
 ## Table
 
 Tables are written in Markdown too. If one is too wide for the screen, it scrolls sideways, so you don't need a separate version for phones.
