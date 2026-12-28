@@ -1,4 +1,4 @@
-import StarIcon from "@compose/symbols/icons/star-filled";
+import { StarFilledIcon } from "@compose/symbols/unicode";
 import { describeRepository, type Repository } from "../lib/host";
 import { GitHub } from "./github";
 import { Tangled } from "./tangled";
@@ -25,7 +25,7 @@ export function RepositoryLink({ name, repository }: Props) {
       {host}
       {stars && (
         <span className="inline-flex items-center gap-1 text-xs">
-          <StarIcon aria-hidden="true" className="size-3" />
+          <StarFilledIcon aria-hidden="true" className="size-3" />
           {stars}
         </span>
       )}

@@ -87,7 +87,7 @@ export function sapling(): AstroIntegration {
               entries: ["demos/*.tsx", here("./components/*.tsx"), here("../dev/*.tsx")],
               include: [
                 // Linked source of thousands of modules: bundled once, instead of one request per icon.
-                "@compose/symbols",
+                "@compose/symbols/unicode",
                 "react",
                 "react-dom",
                 "react-dom/client",

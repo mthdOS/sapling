@@ -67,7 +67,7 @@ Takumi doesn't run a browser, so check that it supports a style before using it.
 
 ## Icons
 
-Interface icons, such as search and copy, come from `@compose/symbols`. Marks for tools, languages and frameworks, such as Markdown or GitHub, come from [svgl](https://svgl.app) where it has them. Make each one a component like `method.tsx`, drawn in `currentColor` where the mark is a single colour.
+Interface icons, such as search and copy, come from `@compose/symbols/unicode`, which draws them as characters of a font. Marks for tools, languages and frameworks, such as Markdown or GitHub, come from [svgl](https://svgl.app) where it has them. Make each one a component like `method.tsx`, drawn in `currentColor` where the mark is a single colour.
 
 ## Blocks
 

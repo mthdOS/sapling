@@ -1,6 +1,5 @@
 ---
-import Checkmark1Icon from "@compose/symbols/icons/checkmark-1";
-import CopyIcon from "@compose/symbols/icons/copy-simple";
+import { CheckmarkIcon, CopyIcon } from "@compose/symbols/unicode";
 import { buttonVariants } from "@compose/ui/components/button";
 import { highlight } from "sugar-high";
 
@@ -37,7 +36,7 @@ const oneLine = !html.trimEnd().includes("\n");
       aria-label="Copy code"
       class={buttonVariants({ variant: "ghost-muted", size: "icon-sm" })}
     >
-      <span class="swap"><CopyIcon /><Checkmark1Icon /></span>
+      <span class="swap"><CopyIcon /><CheckmarkIcon /></span>
     </button>
   </div>
 </figure>

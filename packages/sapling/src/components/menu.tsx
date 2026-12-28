@@ -1,4 +1,4 @@
-import MenuIcon from "@compose/symbols/icons/bars-three";
+import { MenuIcon } from "@compose/symbols/unicode";
 import { Button } from "@compose/ui/components/button";
 import {
   Drawer,

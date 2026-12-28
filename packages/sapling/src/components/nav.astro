@@ -1,5 +1,5 @@
 ---
-import SearchIcon from "@compose/symbols/icons/magnifying-glass";
+import { SearchIcon } from "@compose/symbols/unicode";
 import { Kbd } from "@compose/ui/components/kbd";
 import { Links } from "./links";
 import Logo from "./logo.astro";
@@ -15,7 +15,7 @@ import { sections } from "../lib/pages";
     aria-keyshortcuts="Meta+K Control+K"
     class="-mx-2 mt-6 flex h-8 shrink-0 cursor-pointer items-center gap-2 bg-field px-2 text-sm text-muted-foreground transition-colors duration-(--duration-control) hover:text-foreground"
   >
-    <SearchIcon aria-hidden="true" className="size-4 [stroke-width:var(--icon-stroke)]" />
+    <SearchIcon aria-hidden="true" className="size-4 [font-weight:var(--icon-weight)]" />
     Search
     <Kbd aria-hidden="true" dir="ltr" className="ms-auto bg-transparent">⌘K</Kbd>
   </button>
