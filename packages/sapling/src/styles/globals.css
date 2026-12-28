@@ -70,12 +70,6 @@
   }
 }
 
-/* The router works inside a view transition. Nothing takes part in it: the content fades below, and the rest of the page
-   stays live. */
-:root {
-  view-transition-name: none;
-}
-
 /* The content of a page, which lib/router.ts changes. It blurs out, then the next comes into focus. With reduced motion
    both durations are 0. */
 :is(main, [data-margin]) > * {

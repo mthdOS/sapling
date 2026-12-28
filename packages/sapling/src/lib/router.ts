@@ -44,6 +44,30 @@ function enter(): void {
   delete root.dataset["switching"];
 }
 
+const keepViewTransitions = () => Reflect.deleteProperty(document, "startViewTransition");
+
+/**
+ * Makes the router's next change of page a plain one. It would run in a view transition, and while one starts and ends
+ * the browser ignores clicks on the page. Demos can still start their own: this answers one call, then steps aside.
+ */
+function skipViewTransition(): void {
+  if (!("startViewTransition" in document)) return;
+  document.startViewTransition = (options) => {
+    keepViewTransitions();
+    const update = typeof options === "function" ? options : options?.update;
+    const done = Promise.resolve().then(async () => {
+      await update?.();
+    });
+    return {
+      finished: done,
+      ready: done,
+      skipTransition: () => {},
+      types: new Set<string>(),
+      updateCallbackDone: done,
+    } as unknown as ViewTransition;
+  };
+}
+
 /** Puts the content of the next page in this document. */
 function replace(next: Document): void {
   swapFunctions.deselectScripts(next);
@@ -80,9 +104,11 @@ export function start(): void {
     event.loader = async () => {
       await loader();
       if (!still && !signal.aborted && !event.defaultPrevented) await leave();
+      if (!signal.aborted && !event.defaultPrevented) skipViewTransition();
     };
     // Another click takes over: the content comes back unless that one fades it too.
     signal.addEventListener("abort", () => {
+      keepViewTransitions();
       delete root.dataset["switching"];
       point(location);
     });
