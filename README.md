@@ -1,6 +1,6 @@
 # Sapling
 
-The docs framework for Method products, and the Method docs site built with it.
+The docs framework by Method Computer.
 
 | Path               | Package           | Contents                                      |
 | ------------------ | ----------------- | --------------------------------------------- |
