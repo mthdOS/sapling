@@ -26,6 +26,15 @@
   }
 }
 
+/*
+ * Compose's paper grain, a layer fixed over the whole screen that is clear unless a page turns it on. Safari on iPhone
+ * colours the area behind the clock from what is fixed at the top edge. It found the clear layer there instead of the
+ * bar, so text showed above the bar as the page scrolled.
+ */
+body::after {
+  display: none;
+}
+
 @layer base {
   html {
     scroll-padding-block-start: calc(var(--bar-height) + 1rem);
