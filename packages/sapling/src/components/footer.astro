@@ -3,12 +3,13 @@ import site from "@site/docs.config";
 import { GitHub } from "./github";
 import type { Repository } from "../lib/github";
 
-/** A row across the end of the page, with the link to the site's repository at the content's far edge. */
+/** A row across the end of the page. The latest release is at the content's near edge, and the repository at its far edge. */
 interface Props {
   repository: Repository;
 }
 
 const { repository } = Astro.props;
+const { href, version } = repository;
 ---
 
 <footer class="bg-(--shade-5) text-muted-foreground">
@@ -16,8 +17,21 @@ const { repository } = Astro.props;
     class="mx-auto flex min-h-18 w-full max-w-[calc(var(--margin-width)*2+var(--column-width))] items-center justify-center"
   >
     <p class="shrink-0 ps-6 text-sm lg:w-(--margin-width) lg:ps-7">Built @Method</p>
-    <div class="flex min-w-0 flex-1 justify-end px-6 lg:max-w-(--column-width) lg:px-8">
-      <GitHub name={site.name} repository={repository} />
+    <div class="flex min-w-0 flex-1 items-center gap-4 px-6 lg:max-w-(--column-width) lg:px-8">
+      {
+        version && (
+          <a
+            aria-label={`${site.name} ${version}, latest release`}
+            class="min-w-0 truncate py-2 text-sm transition-colors duration-(--duration-control) hover:text-foreground"
+            href={`${href}/releases/tag/${version}`}
+          >
+            {version}
+          </a>
+        )
+      }
+      <div class="ms-auto shrink-0">
+        <GitHub name={site.name} repository={repository} />
+      </div>
     </div>
     <div class="hidden w-(--margin-width) shrink-0 xl:block"></div>
   </div>
