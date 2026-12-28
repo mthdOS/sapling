@@ -11,13 +11,16 @@ interface Props {
 
 const LABEL = "mb-1 text-muted-foreground text-xs";
 const LINK =
-  "relative block text-muted-foreground transition-colors duration-(--duration-control) before:absolute before:-start-3 before:w-0.5 before:bg-foreground before:opacity-0 hover:text-foreground aria-[current=page]:text-foreground aria-[current=page]:before:opacity-100";
+  "relative block text-muted-foreground transition-colors duration-(--duration-control) hover:text-foreground aria-[current=page]:text-foreground";
 const SIZE = {
-  sm: "py-1 text-sm before:inset-y-1.5",
-  lg: "py-2.5 text-ui before:inset-y-2.5",
+  sm: "py-1 text-sm",
+  lg: "py-2.5 text-ui",
 };
+const TICKER =
+  "absolute -start-3 w-0.5 bg-foreground transition-[translate] duration-(--duration-overlay) ease-standard forced-colors:bg-[Highlight]";
+const TICKER_SIZE = { sm: "inset-y-1.5", lg: "inset-y-2.5" };
 
-/** The pages under their headings. The bar beside a row marks the open page. */
+/** The pages under their headings. The ticker beside a row marks the open page, and slides in the sidebar. */
 export function Links({ sections, path, size = "sm" }: Props) {
   const here = pageOf(path);
   return sections.map((section) => (
@@ -31,6 +34,13 @@ export function Links({ sections, path, size = "sm" }: Props) {
               className={`${LINK} ${SIZE[size]}`}
               href={href}
             >
+              {here === href && (
+                <span
+                  aria-hidden="true"
+                  className={`${TICKER} ${TICKER_SIZE[size]}`}
+                  data-ticker=""
+                />
+              )}
               {title}
             </a>
           </li>

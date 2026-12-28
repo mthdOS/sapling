@@ -60,4 +60,5 @@ const { headings } = Astro.props;
   update();
   addEventListener("scroll", update, { passive: true });
   addEventListener("resize", update);
+  document.addEventListener("astro:after-swap", update);
 </script>
