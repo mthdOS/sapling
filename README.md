@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/starter-dark.png">
-  <img src="assets/starter-light.png" width="1600" height="900" alt="Sapling, the docs framework by Method Computer. Beside it, a new site with navigation, search and an introduction page to type over.">
+  <img src="assets/starter-light.png" width="1600" alt="Sapling, the docs framework by Method Computer. Beside it, a new site with navigation, search and an introduction page to type over.">
 </picture>
 
 This is a new site before you change anything. `bun run docs:new <name>` makes one.
