@@ -1,0 +1,46 @@
+# Checks every push to main and every pull request into it. The docs build also finds dead links and missing pages. When
+# everything passes on main, it publishes the docs to sapling.method.computer, which needs the repository secret
+# CLOUDFLARE_API_TOKEN.
+#
+# One machine does it all: after setup the steps take about ten seconds together, so there is little to gain from
+# splitting them.
+#
+# Kept between runs: the downloaded packages, where a new bun.lock starts from the last ones, and Compose's icons, which
+# .tangled/setup.sh rebuilds when their source changes.
+when:
+  - event: [push, pull_request, manual]
+    branch: main
+    paths:
+      - apps/**
+      - packages/**
+      - compose
+      - README.md
+      - package.json
+      - bun.lock
+      - vite.config.ts
+      - .tangled/**
+engine: microvm
+image: nixos
+dependencies: [nodejs_24, "unstable#bun"]
+environment:
+  ASTRO_TELEMETRY_DISABLED: "1"
+cache:
+  - key: bun
+    hash: [bun.lock]
+    fallback: true
+    paths: [node_modules/.bun-cache]
+  - key: icons
+    paths: [node_modules/.icons]
+steps:
+  - name: Install packages and build the icons
+    command: .tangled/setup.sh
+  - name: Check formatting and lint
+    command: bun run check
+  - name: Check types
+    command: bun run vp run --filter './packages/*' --filter './apps/*' check:types
+  - name: Run the tests
+    command: bun run test
+  - name: Build the docs
+    command: bun run --cwd apps/docs build
+  - name: Publish
+    command: .tangled/publish.sh apps/docs/wrangler.jsonc

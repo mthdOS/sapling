@@ -9,8 +9,9 @@ The docs for Sapling, built with Sapling and served at `sapling.method.computer`
 | `bun run preview` | Serve the build                                         |
 | `bun run deploy`  | Build, and publish to `sapling.method.computer`         |
 
-Publishing needs access to the Cloudflare account that holds `method.computer`. Sign in once with
-`bunx wrangler login`.
+A push to `main` publishes the site once its checks pass, with `.tangled/workflows/ci.yml`. That needs a Cloudflare API
+token as the secret `CLOUDFLARE_API_TOKEN` in the repository's Settings > Pipelines on Tangled. To publish by hand, sign
+in once with `bunx wrangler login`. Both need the Cloudflare account that holds `method.computer`.
 
 Add `--open /stageshow` to `bun run dev` to see the site in a browser window and on a phone.
 
