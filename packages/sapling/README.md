@@ -85,4 +85,4 @@ Esqia wraps blocks in extra elements during development, so `prose.css` must not
 
 ## Checks
 
-`bun run test` covers reading the content, the files for agents and creating a site. Building a site stops at a page that is missing or unlisted, a link that goes nowhere, or a demo that doesn't exist. TypeScript does not check `.astro` files; a build catches what breaks in them.
+`bun run test` covers reading the content, highlighting code, the files for agents and creating a site. Building a site stops at a page that is missing or unlisted, a link that goes nowhere, or a demo that doesn't exist. TypeScript does not check `.astro` files; a build catches what breaks in them.

@@ -1,0 +1,25 @@
+import type { Root } from "hast";
+import { toString } from "mdast-util-to-string";
+import { highlight } from "sugar-high";
+import { lang } from "sugar-high/lang";
+import { visit } from "unist-util-visit";
+
+/**
+ * A rehype plugin that colours every fence with Sugar High. The colours are the `--sh-*` properties in
+ * `styles/prose.css`. A fence with no language, or one Sugar High doesn't know, stays plain text.
+ */
+export function highlightFences() {
+  return (tree: Root): void => {
+    visit(tree, "element", (pre) => {
+      const [code] = pre.children;
+      if (pre.tagName !== "pre" || code?.type !== "element" || code.tagName !== "code") return;
+      const name = /\blanguage-(\S+)/.exec(String(code.properties.className))?.[1] ?? "";
+      const html = highlight(toString(code).trimEnd(), { lang: lang(name) ?? "plaintext" });
+      // The same directive as in an Astro component, so the HTML goes in as it is.
+      code.properties["set:html"] = html;
+      code.children = [];
+      // A long line scrolls sideways, and the keyboard can only scroll what takes focus.
+      pre.properties.tabindex = "0";
+    });
+  };
+}

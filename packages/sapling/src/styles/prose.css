@@ -128,17 +128,18 @@
   }
 }
 
-/* Code is achromatic like the rest of the base: ink for what a reader scans for, grey for the rest. */
+/*
+ * The colours of Sugar High's tokens. Code is achromatic like the rest of the base: ink for what a reader scans for, grey
+ * for the rest.
+ */
 :root {
-  --astro-code-foreground: var(--muted-foreground);
-  --astro-code-background: transparent;
-  --astro-code-token-constant: var(--foreground);
-  --astro-code-token-string: var(--foreground);
-  --astro-code-token-comment: var(--muted-foreground);
-  --astro-code-token-keyword: var(--muted-foreground);
-  --astro-code-token-parameter: var(--foreground);
-  --astro-code-token-function: var(--foreground);
-  --astro-code-token-string-expression: var(--foreground);
-  --astro-code-token-punctuation: var(--muted-foreground);
-  --astro-code-token-link: var(--foreground);
+  --sh-class: var(--foreground);
+  --sh-comment: var(--muted-foreground);
+  --sh-entity: var(--foreground);
+  --sh-identifier: var(--foreground);
+  --sh-jsxliterals: var(--muted-foreground);
+  --sh-keyword: var(--muted-foreground);
+  --sh-property: var(--foreground);
+  --sh-sign: var(--muted-foreground);
+  --sh-string: var(--foreground);
 }

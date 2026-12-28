@@ -8,6 +8,7 @@ import { markBlocks, refreshContent, startEditor } from "../dev/esqia";
 import { STAGE } from "../dev/names";
 import { drawnIcons, followsInSafari, iconLinks } from "./icons";
 import { FULL_TEXT, PAGE_LIST } from "./lib/address";
+import { highlightFences } from "./lib/highlight";
 
 export type { Site } from "./lib/site";
 
@@ -56,8 +57,12 @@ export function sapling(): AstroIntegration {
           devToolbar: { enabled: false },
           markdown: {
             // Remark rather than Astro's default processor, because Esqia's half of the pipeline is a remark plugin.
-            processor: unified({ remarkPlugins: dev ? [markBlocks] : [] }),
-            shikiConfig: { theme: "css-variables" },
+            processor: unified({
+              remarkPlugins: dev ? [markBlocks] : [],
+              rehypePlugins: [highlightFences],
+            }),
+            // Sugar High colours the code instead of Astro's own highlighter.
+            syntaxHighlight: false,
           },
           prefetch: { prefetchAll: true, defaultStrategy: "hover" },
           vite: {
