@@ -12,6 +12,7 @@
 <script>
   const status = document.querySelector<HTMLElement>("[data-copy-status]");
   let timer = 0;
+  let clicks = 0;
 
   document.addEventListener("click", async (event) => {
     if (!(event.target instanceof Element) || !status) return;
@@ -25,12 +26,16 @@
     };
     clearTimeout(timer);
     reset();
+    // Only the newest click reports back. An earlier copy may still be on its way.
+    const click = ++clicks;
     try {
       await navigator.clipboard.writeText(code);
+      if (click !== clicks) return;
       button.dataset.copied = "";
       status.textContent = "Copied";
       timer = window.setTimeout(reset, 2000);
     } catch {
+      if (click !== clicks) return;
       status.dataset.failed = "";
       status.textContent = "Unable to copy. Select the code and copy it instead.";
       timer = window.setTimeout(reset, 6000);

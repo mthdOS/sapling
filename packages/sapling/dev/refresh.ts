@@ -14,10 +14,14 @@ document.addEventListener("astro:after-swap", () => {
 
 /** Brings the open page up to date with its MDX, keeping scroll, running demos and the open editor. */
 export async function refresh(): Promise<void> {
+  let page = before;
   try {
-    const previous = await before;
-    before = load();
-    const next = await before;
+    const previous = await page;
+    // Another page has come in, or a refresh that began after this save has.
+    if (page !== before) return;
+    page = before = load();
+    const next = await page;
+    if (page !== before) return;
     document.title = next.title;
     patchBlocks(previous, next);
     for (const region of document.querySelectorAll<HTMLElement>("[data-refresh]")) {
@@ -28,6 +32,7 @@ export async function refresh(): Promise<void> {
     // The outline marks the heading being read when it hears a scroll.
     dispatchEvent(new Event("scroll"));
   } catch {
+    if (page !== before) return;
     // The page no longer compiles. A reload shows Astro's error.
     location.reload();
   }
