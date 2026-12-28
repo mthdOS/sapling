@@ -51,3 +51,53 @@ describe("a fence", () => {
     expect(render("ts", "a").pre.properties.tabindex).toBe("0");
   });
 });
+
+describe("a mermaid fence", () => {
+  /** Two fences on one page. */
+  function draw(...sources: string[]): Element[] {
+    const fences = sources.map((value): Element => ({
+      type: "element",
+      tagName: "pre",
+      properties: {},
+      children: [
+        {
+          type: "element",
+          tagName: "code",
+          properties: { className: ["language-mermaid"] },
+          children: [{ type: "text", value }],
+        },
+      ],
+    }));
+    highlightFences()({ type: "root", children: fences });
+    return fences;
+  }
+
+  const DIAGRAM =
+    "flowchart TB\n  accTitle: Two steps\n  a[First] --> b[Second]\n  class b shaded\n";
+
+  it("becomes a drawing with its title and its labels as text", () => {
+    const [figure] = draw(DIAGRAM);
+    const html = String(figure?.properties["set:html"]);
+    expect(figure?.tagName).toBe("figure");
+    expect(html).toMatch(/^<svg/);
+    for (const text of ["Two steps", "First", "Second"]) expect(html).toContain(`>${text}<`);
+  });
+
+  it("keeps the class `shaded`, which prose.css fills", () => {
+    expect(String(draw(DIAGRAM)[0]?.properties["set:html"])).toMatch(
+      /class="pele-node[^"]* shaded"/,
+    );
+  });
+
+  it("shares no id with another diagram on the page", () => {
+    const ids = draw(DIAGRAM, DIAGRAM).flatMap(({ properties }) =>
+      [...String(properties["set:html"]).matchAll(/ id="([^"]+)"/g)].map(([, id]) => id),
+    );
+    expect(ids.length).toBeGreaterThan(1);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("stops the build when the diagram can't be read", () => {
+    expect(() => draw("flowchart TB\n  a[First --> b")).toThrow(/line 2/);
+  });
+});
