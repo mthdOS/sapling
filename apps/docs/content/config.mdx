@@ -24,14 +24,14 @@ export default site;
 | `sections` | Headings in the navigation, each with its pages in order    | Yes    |
 | `logo`     | A React component that draws the logo at a `size` in pixels | No     |
 | `logoText` | Text beside the logo, if you want something other than `name` | No   |
-| `github`   | A GitHub repository to link to in a footer, as `owner/name` | No     |
+| `github`   | A GitHub repository to link to in the footer, as `owner/name` | No     |
 | `share`    | The `title` and `description` in the first page's link preview | No   |
 
 Each name in `sections` is a file, so `quickstart` is `content/quickstart.mdx`. One of them has to be `index`, the first page.
 
 ## Logo
 
-The header shows your logo with the site's `name` beside it. Import the component at the top of the config, then set it as `logo`:
+The header shows your logo with the site's `name` beside it, and the footer shows it larger. Import the component at the top of the config, then set it as `logo`:
 
 ```ts
 import { Handbook } from "./logos/handbook";
@@ -44,11 +44,11 @@ const site: Site = {
 
 Draw it in `currentColor`, so it follows the theme.
 
-Without a `logo`, the header shows the Method logo, alone unless you set `logoText`.
+Without a `logo`, both show the Method logo. In the header it's alone unless you set `logoText`.
 
 ## GitHub
 
-Set `github` to add a footer with a link to your repository and its number of stars:
+Set `github` to add a link in the footer to your repository, with its number of stars:
 
 ```ts
 github: "example/handbook",

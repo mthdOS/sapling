@@ -47,9 +47,9 @@ Safari ignores the theme inside an SVG icon, so `lib/icon.ts` also draws `/favic
 import { Sapling } from "@method/sapling/logo";
 ```
 
-## GitHub link
+## Footer
 
-A site that sets `github` gets a footer with a link to its repository. Other sites have no footer. `src/lib/github.ts` asks GitHub for the star count once per build. A count it can't get is left out with a warning, so GitHub being down never stops a build.
+The footer shows the site's name and `logo`, or the Method logo without one. The logo is drawn at 112px and scaled down on phones, so a logo with two drawings should use its detailed one there. A site that sets `github` also gets a link to its repository. `src/lib/github.ts` asks GitHub for the star count once per build. A count it can't get is left out with a warning, so GitHub being down never stops a build.
 
 ## Link previews
 
