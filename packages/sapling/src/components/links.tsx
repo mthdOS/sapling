@@ -17,8 +17,8 @@ const SIZE = {
   lg: "py-2.5 text-ui",
 };
 const TICKER =
-  "absolute -start-3 w-0.5 bg-foreground transition-[translate] duration-(--duration-overlay) ease-standard forced-colors:bg-[Highlight]";
-const TICKER_SIZE = { sm: "inset-y-1.5", lg: "inset-y-2.5" };
+  "absolute w-0.5 bg-foreground transition-[translate] duration-(--duration-overlay) ease-standard forced-colors:bg-[Highlight]";
+const TICKER_SIZE = { sm: "inset-y-1.5 -start-2", lg: "inset-y-2.5 -start-3" };
 
 /** The pages under their headings. The ticker beside a row marks the open page, and slides in the sidebar. */
 export function Links({ sections, path, size = "sm" }: Props) {
