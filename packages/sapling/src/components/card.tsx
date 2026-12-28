@@ -18,7 +18,7 @@ export interface CardText {
 }
 
 interface Props extends CardText, Pick<Site, "logo" | "name"> {
-  /** In pixels. `lib/card.ts` picks the largest that fits. */
+  /** In pixels. `lib/card.ts` picks it, from how many lines the title needs. */
   titleSize: number;
   titleLines: number;
 }
@@ -86,7 +86,7 @@ export function Card({ logo: Logo, name, section, description, titleLines, ...ti
         <div
           style={{
             fontSize: 30,
-            lineClamp: titleLines > 2 ? 2 : 4,
+            lineClamp: 4,
             lineHeight: 1.4,
             marginTop: 30,
             textWrap: "balance",
