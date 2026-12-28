@@ -31,6 +31,13 @@
     -webkit-text-size-adjust: 100%;
   }
 
+  /* On the way to a section that a link named. lib/glide.ts sets it. */
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-gliding] {
+      scroll-behavior: smooth;
+    }
+  }
+
   @media (width >= 64rem) {
     html {
       scroll-padding-block-start: 3rem;

@@ -1,5 +1,6 @@
 import { swapFunctions } from "astro:transitions/client";
 import { isMarkdown, pageOf } from "./address";
+import { startGliding } from "./glide";
 import { carry, measure } from "./place";
 import { point } from "./ticker";
 
@@ -8,6 +9,8 @@ const REGIONS = ["main", "[data-margin]"];
 /** What the head says about one page. The rest of the head is the same on all of them. */
 const ABOUT =
   'meta[name="description"], meta[name^="twitter:"], meta[property], link[rel="canonical"], link[rel="alternate"]';
+/** Astro links a page's large stylesheets and writes the small ones into its head. */
+const STYLES = 'link[rel="stylesheet"], style';
 /** Longer than any fade. Firefox sometimes never reports the end of a fade that turned around midway. */
 const PATIENCE = 250;
 
@@ -71,6 +74,8 @@ function skipViewTransition(): void {
   };
 }
 
+const nameOf = (sheet: Element) => sheet.getAttribute("href") ?? sheet.textContent;
+
 /** Puts the content of the next page in this document. */
 function replace(next: Document): void {
   swapFunctions.deselectScripts(next);
@@ -78,11 +83,9 @@ function replace(next: Document): void {
   for (const old of document.head.querySelectorAll(ABOUT)) old.remove();
   document.head.append(...next.head.querySelectorAll(ABOUT));
   // Styles only add up. The ones on this page may belong to the parts that stay.
-  for (const sheet of next.head.querySelectorAll('link[rel="stylesheet"]')) {
-    const href = sheet.getAttribute("href");
-    if (!document.head.querySelector(`link[rel="stylesheet"][href="${href}"]`)) {
-      document.head.append(sheet);
-    }
+  const known = new Set([...document.head.querySelectorAll(STYLES)].map(nameOf));
+  for (const sheet of next.head.querySelectorAll(STYLES)) {
+    if (!known.has(nameOf(sheet))) document.head.append(sheet);
   }
   for (const region of REGIONS) {
     const [old, fresh] = [document, next].map((page) => page.querySelector(region));
@@ -162,4 +165,6 @@ export function start(): void {
 
   // Text wraps again at another width, so the same position shows something else.
   addEventListener("resize", () => (last = undefined));
+
+  startGliding();
 }

@@ -33,7 +33,12 @@ beforeEach(() => {
 /** Changes the page the way Astro's router does. */
 async function go(
   path: string,
-  { by, type = "push", swipe = false }: { by?: Element; type?: string; swipe?: boolean } = {},
+  {
+    by,
+    head = "",
+    type = "push",
+    swipe = false,
+  }: { by?: Element; head?: string; type?: string; swipe?: boolean } = {},
 ) {
   const from = new URL(location.href);
   const to = new URL(path, from);
@@ -48,6 +53,7 @@ async function go(
   document.dispatchEvent(before);
   await before.loader();
   const newDocument = document.implementation.createHTMLDocument();
+  newDocument.head.innerHTML = head;
   newDocument.body.innerHTML = "<main></main>";
   const swap = Object.assign(new Event("astro:before-swap"), shared, { newDocument, swap() {} });
   const update = () => {
@@ -88,4 +94,12 @@ it("leaves view transitions to the page after a swipe back", async () => {
   await go("/edit");
   await go("/", { swipe: true, type: "traverse" });
   expect(document.startViewTransition).toBe(native);
+});
+
+it("brings along the styles of the next page, linked or written into its head, once", async () => {
+  const head = '<link rel="stylesheet" href="/page.css"><style>.grid { display: grid }</style>';
+  await go("/edit", { head });
+  await go("/", { head });
+  expect(document.head.querySelectorAll('link[href="/page.css"]')).toHaveLength(1);
+  expect(document.head.querySelectorAll("style")).toHaveLength(1);
 });

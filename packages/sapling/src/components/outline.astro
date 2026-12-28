@@ -41,7 +41,12 @@ const { headings } = Astro.props;
 </div>
 
 <script>
-  /** Marks the last heading above the upper third of the screen, or the last one once the page can scroll no further. */
+  import { destination } from "../lib/glide";
+
+  /**
+   * Marks the last heading above the upper third of the screen, or the last one once the page can scroll no further. On
+   * the way to a heading, marks that one.
+   */
   function update() {
     // Read each time, because an edit in development replaces the list.
     const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-outline] a")];
@@ -52,7 +57,10 @@ const { headings } = Astro.props;
       const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
       return heading && heading.getBoundingClientRect().top < root.clientHeight / 3;
     });
-    const current = (atEnd ? links : passed).at(-1);
+    const going = destination();
+    const current =
+      links.find((link) => going && decodeURIComponent(link.hash.slice(1)) === going) ??
+      (atEnd ? links : passed).at(-1);
     for (const link of links) {
       if (link === current) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
