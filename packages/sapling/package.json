@@ -1,6 +1,6 @@
 {
   "name": "@method/sapling",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "Sapling, the Method docs framework: an Astro integration, and the starter for a new site.",
   "type": "module",
