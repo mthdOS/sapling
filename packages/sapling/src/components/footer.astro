@@ -1,7 +1,7 @@
 ---
 import site from "@site/docs.config";
-import { GitHub } from "./github";
-import type { Repository } from "../lib/github";
+import { RepositoryLink } from "./repository-link";
+import type { Repository } from "../lib/host";
 
 /** A row across the end of the page. The latest release is at the content's near edge, and the repository at its far edge. */
 interface Props {
@@ -30,7 +30,7 @@ const { href, version } = repository;
         )
       }
       <div class="ms-auto shrink-0">
-        <GitHub name={site.name} repository={repository} />
+        <RepositoryLink name={site.name} repository={repository} />
       </div>
     </div>
     <div class="hidden w-(--margin-width) shrink-0 xl:block"></div>

@@ -8,6 +8,7 @@ import { Sapling } from "@method/sapling/logo";
 const site: Site = {
   name: "Sapling",
   logo: Sapling,
+  tangled: "method.tngl.sh/sapling",
   share: {
     title: "The docs framework by Method Computer",
     description: "Write pages in Markdown and edit them on the page.",
