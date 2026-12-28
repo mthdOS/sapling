@@ -1,6 +1,6 @@
 version: 2.1
 
-# Checks every change, and publishes the docs from main. The repository lives on Tangled:
+# Checks every change, and publishes the docs from main and after a release. The repository lives on Tangled:
 # .tangled/workflows/circleci.yml copies each change to GitHub, where CircleCI builds it, and reports back.
 #
 # One machine does all the checks: after setup they take about ten seconds together, so there is little to gain from
@@ -16,6 +16,13 @@ jobs:
     steps:
       - checkout:
           method: blobless
+      # A release tag may be on an older commit than the docs on main.
+      - when:
+          condition: << pipeline.git.tag >>
+          steps:
+            - run:
+                name: Use the newest main
+                command: git fetch --quiet origin main && git checkout --quiet FETCH_HEAD
       - restore_cache:
           keys:
             - bun-v1-{{ arch }}-{{ checksum "bun.lock" }}
@@ -45,11 +52,12 @@ jobs:
       # Also finds dead links and missing pages.
       - run:
           name: Build the docs
-          command: bun run --cwd apps/docs build
+          command: bun run --cwd apps/docs build && git rev-parse HEAD > apps/docs/dist-commit
       - persist_to_workspace:
           root: .
           paths:
             - apps/docs/dist
+            - apps/docs/dist-commit
 
   # Publishes sapling.method.computer. The context `docs` holds CLOUDFLARE_API_TOKEN.
   publish:
@@ -61,21 +69,22 @@ jobs:
     steps:
       - checkout:
           method: blobless
+      - attach_workspace:
+          at: .
       - run:
           name: Leave it to a newer commit if main has one
           command: |
-            if [ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$CIRCLE_SHA1" ]; then
+            if [ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$(cat apps/docs/dist-commit)" ]; then
               echo "main has moved on, and the newer run publishes."
               circleci-agent step halt
             fi
-      - attach_workspace:
-          at: .
       - run:
           name: Publish the docs
           command: npx --yes wrangler@4.177.0 deploy --config apps/docs/wrangler.jsonc
 
 workflows:
   ci:
+    when: not (pipeline.git.tag starts-with "v")
     jobs:
       - verify
       - publish:
@@ -83,3 +92,19 @@ workflows:
           serial-group: << pipeline.project.slug >>/publish
           requires: [verify]
           filters: pipeline.git.branch == "main"
+
+  # The docs' footer shows the latest tag.
+  release:
+    when: pipeline.git.tag starts-with "v"
+    jobs:
+      - verify:
+          filters:
+            tags:
+              only: /^v.*/
+      - publish:
+          context: docs
+          serial-group: << pipeline.project.slug >>/publish
+          requires: [verify]
+          filters:
+            tags:
+              only: /^v.*/

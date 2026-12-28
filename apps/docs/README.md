@@ -9,8 +9,9 @@ The docs for Sapling, built with Sapling and served at `sapling.method.computer`
 | `bun run preview` | Serve the build                                         |
 | `bun run deploy`  | Build, and publish to `sapling.method.computer`         |
 
-A push to `main` publishes the site once its checks pass, with the job `publish` in `.circleci/config.yml`. That needs a
-Cloudflare API token as `CLOUDFLARE_API_TOKEN` in the CircleCI context `docs`. To publish by hand, sign in once with
+A push to `main` publishes the site once its checks pass, with the job `publish` in `.circleci/config.yml`. So does a
+release tag, because the footer shows the latest version. That needs a Cloudflare API token as `CLOUDFLARE_API_TOKEN` in
+the CircleCI context `docs`. To publish by hand, sign in once with
 `bunx wrangler login`. Both need the Cloudflare account that holds `method.computer`.
 
 Add `--open /stageshow` to `bun run dev` to see the site in a browser window and on a phone.
