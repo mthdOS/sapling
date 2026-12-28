@@ -12,6 +12,7 @@ Built with Sapling (`@method/sapling`), an Astro integration. This folder holds 
 - List every page in `docs.config.ts`. A page that is missing or unlisted stops the build.
 - Link between pages by address, without the extension: `[Quick start](/quickstart)`. A dead link stops the build.
 - Write straight quotes. The site turns them into curly ones.
+- Write commands for npm in an `npm` fence. Readers can switch them to pnpm, Yarn or Bun.
 - `<Demo>`, `<Note>` and `<Kbd>` need no import. Write a shortcut as `<Kbd>⌘K</Kbd>`.
 
 ## Style

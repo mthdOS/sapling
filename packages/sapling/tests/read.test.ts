@@ -110,4 +110,12 @@ describe("toMarkdown", () => {
     const code = "```mdx\n<Kbd>⌘K</Kbd>\n```";
     expect(toMarkdown(`Press <Kbd>⌘K</Kbd>.\n\n${code}\n`, String)).toBe(`Press ⌘K.\n\n${code}\n`);
   });
+
+  it("writes npm's commands in a fence that other tools know", () => {
+    const code = "```npm\nnpm install zod\n```";
+    const example = `\`\`\`\`md\n${code}\n\`\`\`\``;
+    expect(toMarkdown(`${example}\n\n${code}\n`, String)).toBe(
+      `${example}\n\n\`\`\`bash\nnpm install zod\n\`\`\`\n`,
+    );
+  });
 });

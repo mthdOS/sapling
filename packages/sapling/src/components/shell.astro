@@ -72,10 +72,12 @@ const exists = pages.some(({ href }) => href === pageOf(Astro.url.pathname));
     <script>
       import { trackPointerFocus } from "@compose/ui/lib/focus";
       import { trackScrolling } from "@compose/ui/lib/scrollbar";
+      import { shareChoice } from "../lib/choice";
       import { start } from "../lib/router";
 
       trackPointerFocus();
       trackScrolling();
+      shareChoice();
       start();
     </script>
   </body>

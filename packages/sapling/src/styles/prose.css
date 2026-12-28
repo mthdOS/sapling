@@ -128,6 +128,14 @@
   }
 }
 
+/* An `npm` fence holds a command for each package manager, and shows the one that is chosen above it. */
+figure:has([value="npm"]:checked) [data-manager]:not([data-manager="npm"]),
+figure:has([value="pnpm"]:checked) [data-manager]:not([data-manager="pnpm"]),
+figure:has([value="yarn"]:checked) [data-manager]:not([data-manager="yarn"]),
+figure:has([value="bun"]:checked) [data-manager]:not([data-manager="bun"]) {
+  display: none;
+}
+
 /* Diagrams, which Pele draws from `mermaid` fences. The class `shaded` in a diagram fills a box. */
 .pele {
   --pele-bg: var(--background);

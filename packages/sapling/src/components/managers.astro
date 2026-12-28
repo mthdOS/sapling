@@ -1,0 +1,41 @@
+---
+import { MANAGERS } from "../lib/managers";
+
+/**
+ * Chooses the package manager whose command the code block shows. `styles/prose.css` hides the other commands. A choice
+ * applies to every block on the site, and the browser remembers it.
+ */
+---
+
+<!-- Radio buttons are one group within one form, so each block has its own. Enter submits a form, and with `dialog` that does nothing here. -->
+<form method="dialog">
+  <!-- As tall as the copy button with the space around it, so that both sit on one line. -->
+  <fieldset
+    class="flex h-[calc(var(--control-sm)+--spacing(2))] min-w-0 border-b ps-1 sm:h-[calc(var(--control-xs)+--spacing(2))]"
+  >
+    <legend class="sr-only">Package manager</legend>
+    {
+      // The ring follows `:focus`, because Safari's `:focus-visible` doesn't match after an arrow key moves the choice.
+      MANAGERS.map((manager, index) => (
+        <label class="relative flex cursor-pointer items-center px-3 text-sm text-muted-foreground transition-colors duration-(--duration-control) after:absolute after:inset-x-3 after:-bottom-px hover:text-foreground has-checked:text-foreground has-checked:after:border-b-2 has-checked:after:border-foreground has-focus:not-in-data-pointer-focus:outline-(length:--focus-ring-width) has-focus:not-in-data-pointer-focus:-outline-offset-2 has-focus:not-in-data-pointer-focus:outline-ring">
+          <input
+            type="radio"
+            name="package-manager"
+            value={manager}
+            checked={index === 0}
+            class="sr-only"
+          />
+          {manager}
+        </label>
+      ))
+    }
+  </fieldset>
+</form>
+<script is:inline>
+  // Runs before the first paint, so a reader who chose another package manager never sees npm's command first.
+  {
+    const manager = localStorage.getItem("package-manager");
+    const choice = document.currentScript.previousElementSibling.querySelector(`[value="${manager}"]`);
+    if (choice) choice.checked = true;
+  }
+</script>
