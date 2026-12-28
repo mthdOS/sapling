@@ -11,6 +11,11 @@ interface Props {
 }
 
 const { code, ...rest } = Astro.props;
+const html =
+  code === undefined
+    ? await Astro.slots.render("default")
+    : `<code>${highlight(code, { lang: "typescript" })}</code>`;
+const oneLine = !html.trimEnd().includes("\n");
 ---
 
 <!-- The `pre` scrolls, and `tabindex` lets the keyboard scroll it too. -->
@@ -18,14 +23,14 @@ const { code, ...rest } = Astro.props;
   dir="ltr"
   class="relative my-5 bg-(--shade-5) text-start [.not-prose_&]:my-0 [&>pre]:max-h-120 [&>pre]:overflow-auto [&>pre]:overscroll-x-contain [&>pre]:py-4 [&>pre]:ps-4 [&>pre]:pe-14 [&>pre]:font-mono [&>pre]:text-sm-minus [&>pre]:leading-[1.6] [&_code]:font-mono"
 >
-  {
-    code === undefined ? (
-      <pre {...rest}><slot /></pre>
-    ) : (
-      <pre tabindex="0"><code set:html={highlight(code, { lang: "typescript" })} /></pre>
-    )
-  }
-  <div class="absolute end-0 top-0 bg-(--shade-5) p-1">
+  <pre tabindex="0" {...rest} set:html={html} />
+  {/* Beside a single line, the box is as tall as the line and its padding, so the button is level with the text. */}
+  <div
+    class:list={[
+      "absolute end-0 top-0 bg-(--shade-5) p-1",
+      oneLine && "flex h-[calc(1lh+2rem)] items-center text-sm-minus leading-[1.6]",
+    ]}
+  >
     <button
       type="button"
       data-copy
