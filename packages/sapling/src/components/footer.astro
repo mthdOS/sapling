@@ -1,32 +1,23 @@
 ---
 import site from "@site/docs.config";
 import { GitHub } from "./github";
-import { MethodShaded } from "./method";
 import type { Repository } from "../lib/github";
 
-/** The end of the page: the site's name and logo in the left margin. A link to its repository, if it has one, sits at the content's far edge. */
+/** A row across the end of the page, with the link to the site's repository at the content's far edge. */
 interface Props {
-  repository?: Repository;
+  repository: Repository;
 }
 
 const { repository } = Astro.props;
-const { name, logo: Logo } = site;
-/** In pixels, and the largest the logo gets. The classes on its box make it smaller on a phone. */
-const SIZE = 112;
 ---
 
 <footer class="bg-(--shade-5) text-muted-foreground">
   <div
-    class="mx-auto flex w-full max-w-[calc(var(--margin-width)*2+var(--column-width))] justify-center py-10 lg:py-12"
+    class="mx-auto flex min-h-18 w-full max-w-[calc(var(--margin-width)*2+var(--column-width))] items-center justify-center"
   >
-    <div class="flex shrink-0 flex-col gap-6 ps-6 lg:w-(--margin-width) lg:px-7">
-      <p class="py-2 text-sm">{name} docs</p>
-      <div class="[&>svg]:h-20 [&>svg]:w-auto lg:[&>svg]:h-28">
-        {Logo ? <Logo size={SIZE} /> : <MethodShaded height={SIZE} />}
-      </div>
-    </div>
-    <div class="flex min-w-0 flex-1 items-start justify-end px-6 lg:max-w-(--column-width) lg:px-8">
-      {repository && <GitHub name={name} repository={repository} />}
+    <p class="shrink-0 ps-6 text-sm lg:w-(--margin-width) lg:ps-7">{site.name} docs</p>
+    <div class="flex min-w-0 flex-1 justify-end px-6 lg:max-w-(--column-width) lg:px-8">
+      <GitHub name={site.name} repository={repository} />
     </div>
     <div class="hidden w-(--margin-width) shrink-0 xl:block"></div>
   </div>

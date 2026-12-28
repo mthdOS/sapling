@@ -69,7 +69,7 @@ const { title, description } = Astro.props;
         <slot name="margin" />
       </div>
     </div>
-    <Footer repository={repository} />
+    {repository && <Footer repository={repository} />}
     <Place />
     <Copy />
     <Search client:idle sections={sections} />
