@@ -49,7 +49,7 @@ import { Sapling } from "@method/sapling/logo";
 
 ## GitHub link
 
-A site that sets `github` gets a link to its repository, at the bottom of the navigation and in the menu on narrow screens. `src/lib/github.ts` asks GitHub for the star count once per build. A count it can't get is left out with a warning, so GitHub being down never stops a build.
+A site that sets `github` gets a footer with a link to its repository. Other sites have no footer. `src/lib/github.ts` asks GitHub for the star count once per build. A count it can't get is left out with a warning, so GitHub being down never stops a build.
 
 ## Link previews
 

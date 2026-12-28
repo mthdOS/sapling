@@ -2,11 +2,13 @@
 import "../styles/globals.css";
 import Bar from "./bar.astro";
 import Copy from "./copy.astro";
+import Footer from "./footer.astro";
 import Icons from "./icons.astro";
 import Nav from "./nav.astro";
 import Place from "./place.astro";
 import { Search } from "./search";
 import { sections } from "../lib/pages";
+import { repository } from "../lib/repository";
 
 interface Props {
   title: string;
@@ -67,6 +69,7 @@ const { title, description } = Astro.props;
         <slot name="margin" />
       </div>
     </div>
+    {repository && <Footer repository={repository} />}
     <Place />
     <Copy />
     <Search client:idle sections={sections} />

@@ -1,14 +1,10 @@
 ---
 import SearchIcon from "@compose/symbols/icons/magnifying-glass";
-import { buttonVariants } from "@compose/ui/components/button";
 import { Kbd } from "@compose/ui/components/kbd";
-import { GitHub } from "./github";
 import { Links } from "./links";
 import Logo from "./logo.astro";
 import View from "./view.astro";
-import site from "@site/docs.config";
 import { sections } from "../lib/pages";
-import { repository } from "../lib/repository";
 ---
 
 <nav aria-label="Main" class="sticky top-0 flex h-(--screen) flex-col ps-7 pe-6 pt-24 pb-8">
@@ -31,21 +27,8 @@ import { repository } from "../lib/repository";
   >
     <Links sections={sections} path={Astro.url.pathname} />
   </div>
-  <div class="-mx-2 flex items-center pt-4">
+  <div class="-ms-2 pt-4">
     <View />
-    {
-      repository && (
-        <GitHub
-          name={site.name}
-          repository={repository}
-          className={buttonVariants({
-            className: "ms-auto gap-1.5 px-2 font-normal",
-            size: "lg",
-            variant: "ghost-muted",
-          })}
-        />
-      )
-    }
   </div>
 </nav>
 <script is:inline>

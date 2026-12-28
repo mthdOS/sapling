@@ -24,18 +24,19 @@ interface Props {
   /** The site's name, for screen readers. */
   name: string;
   repository: Repository;
-  className?: string;
-  /** Shows the word "GitHub" beside the mark. */
-  labelled?: boolean;
 }
 
 /** A link to the site's repository, with its stars. */
-export function GitHub({ name, repository, className, labelled = false }: Props) {
+export function GitHub({ name, repository }: Props) {
   const { href, stars } = repository;
   return (
-    <a aria-label={describeRepository(name, repository)} className={className} href={href}>
+    <a
+      aria-label={describeRepository(name, repository)}
+      className="inline-flex items-center gap-2 py-2 text-sm transition-colors duration-(--duration-control) hover:text-foreground"
+      href={href}
+    >
       <GitHubMark className="size-4 shrink-0" />
-      {labelled && "GitHub"}
+      GitHub
       {stars && (
         <span className="inline-flex items-center gap-1 text-xs">
           <StarIcon aria-hidden="true" className="size-3" />
