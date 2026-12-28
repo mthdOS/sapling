@@ -6,7 +6,7 @@ Documentation: [sapling.method.computer](https://sapling.method.computer)
 
 ## Start a site
 
-Needs Node 22.12 or later, or Bun.
+Needs Node 22.23.4 or later, or Bun.
 
 ```bash
 npx @mthd/sapling handbook
