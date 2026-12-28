@@ -15,7 +15,7 @@ const { repository } = Astro.props;
   <div
     class="mx-auto flex min-h-18 w-full max-w-[calc(var(--margin-width)*2+var(--column-width))] items-center justify-center"
   >
-    <p class="shrink-0 ps-6 text-xs lg:w-(--margin-width) lg:ps-7">{site.name} docs</p>
+    <p class="shrink-0 ps-6 text-sm lg:w-(--margin-width) lg:ps-7">{site.name} docs</p>
     <div class="flex min-w-0 flex-1 justify-end px-6 lg:max-w-(--column-width) lg:px-8">
       <GitHub name={site.name} repository={repository} />
     </div>
