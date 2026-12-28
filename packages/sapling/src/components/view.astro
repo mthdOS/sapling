@@ -4,7 +4,11 @@ import { Markdown } from "./markdown";
 import { isMarkdown, markdownOf, pageOf } from "../lib/address";
 import { pages } from "../lib/pages";
 
-/** Switches between a page and its Markdown. In the browser, lib/ticker.ts keeps it up to date. An address with no page, such as a missing one, has nothing to switch to. */
+/**
+ * Switches between a page and its Markdown. In the browser, lib/ticker.ts keeps it up to date. An address with no page,
+ * such as a missing one, has nothing to switch to. In the sidebar, from `lg`, the button is as wide as the search field
+ * is tall, so its icon shares a centre line with the search icon.
+ */
 const { pathname } = Astro.url;
 const page = pages.find(({ href }) => href === pageOf(pathname));
 const open = isMarkdown(pathname);
@@ -20,7 +24,7 @@ const label = open ? "View page" : "View Markdown";
       data-open={open ? "" : undefined}
       class:list={[
         buttonVariants({ variant: "ghost-muted", size: "icon-lg" }),
-        "group/view relative data-open:bg-(--shade-10)",
+        "group/view relative lg:size-8 data-open:bg-(--shade-10)",
       ]}
     >
       <Markdown className="h-auto w-6!" />
