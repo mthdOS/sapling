@@ -1,0 +1,18 @@
+# CI runs on CircleCI (.circleci/config.yml), which can only build from GitHub. This copies each change to the mirror
+# at github.com/mthdOS/sapling, then waits for CircleCI and ends the way it did, so the result shows here.
+#
+# Needs the repository secret GITHUB_MIRROR_TOKEN: a fine-grained GitHub token that can write that repository's
+# contents. Tangled gives no secrets to a pull request from a fork, so push such a change to a branch here to run its CI.
+when:
+  - event: [push, pull_request, manual]
+    branch: main
+  - event: push
+    tag: "**"
+engine: microvm
+image: nixos
+dependencies: [git, curl, jq]
+clone:
+  submodules: false
+steps:
+  - name: Run CI on CircleCI
+    command: .tangled/circleci.sh mthdOS/sapling

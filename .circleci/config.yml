@@ -1,0 +1,85 @@
+version: 2.1
+
+# Checks every change, and publishes the docs from main. The repository lives on Tangled:
+# .tangled/workflows/circleci.yml copies each change to GitHub, where CircleCI builds it, and reports back.
+#
+# One machine does all the checks: after setup they take about ten seconds together, so there is little to gain from
+# splitting them. Bun's downloads are cached.
+
+jobs:
+  verify:
+    docker:
+      - image: cimg/node:24.21
+    resource_class: large
+    environment:
+      ASTRO_TELEMETRY_DISABLED: "1"
+    steps:
+      - checkout:
+          method: blobless
+      - restore_cache:
+          keys:
+            - bun-v1-{{ arch }}-{{ checksum "bun.lock" }}
+            - bun-v1-{{ arch }}-
+      - run:
+          name: Install Bun and the packages
+          command: |
+            npm install --global --silent --prefix "$HOME/.bun" "$(node -p 'require("./package.json").packageManager')"
+            echo 'export PATH="$HOME/.bun/bin:$PATH"' >> "$BASH_ENV"
+            "$HOME/.bun/bin/bun" install --frozen-lockfile
+      - save_cache:
+          key: bun-v1-{{ arch }}-{{ checksum "bun.lock" }}
+          paths:
+            - ~/.bun/install/cache
+      - run:
+          name: Check formatting and lint
+          command: bun run check
+      - run:
+          name: Check types
+          command: bun run check:types
+      - run:
+          name: Run the tests
+          command: |
+            bun run test --reporter=default --reporter=junit --outputFile.junit="$PWD/test-results/sapling.xml"
+      - store_test_results:
+          path: test-results
+      # Also finds dead links and missing pages.
+      - run:
+          name: Build the docs
+          command: bun run --cwd apps/docs build
+      - persist_to_workspace:
+          root: .
+          paths:
+            - apps/docs/dist
+
+  # Publishes sapling.method.computer. The context `docs` holds CLOUDFLARE_API_TOKEN.
+  publish:
+    docker:
+      - image: cimg/node:24.21
+    resource_class: small
+    environment:
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - checkout:
+          method: blobless
+      - run:
+          name: Leave it to a newer commit if main has one
+          command: |
+            if [ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$CIRCLE_SHA1" ]; then
+              echo "main has moved on, and the newer run publishes."
+              circleci-agent step halt
+            fi
+      - attach_workspace:
+          at: .
+      - run:
+          name: Publish the docs
+          command: npx --yes wrangler@4.177.0 deploy --config apps/docs/wrangler.jsonc
+
+workflows:
+  ci:
+    jobs:
+      - verify
+      - publish:
+          context: docs
+          serial-group: << pipeline.project.slug >>/publish
+          requires: [verify]
+          filters: pipeline.git.branch == "main"
