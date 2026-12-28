@@ -8,6 +8,9 @@ async function load(): Promise<Document> {
 
 /** The page as the server last sent it. The live page differs, since its demos have started and it may be mid-edit. */
 let before = load();
+document.addEventListener("astro:after-swap", () => {
+  before = load();
+});
 
 /** Brings the open page up to date with its MDX, keeping scroll, running demos and the open editor. */
 export async function refresh(): Promise<void> {

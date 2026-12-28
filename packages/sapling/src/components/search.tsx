@@ -9,6 +9,7 @@ import {
   CommandList,
   CommandSearch,
 } from "@compose/ui/components/command";
+import { navigate } from "astro:transitions/client";
 import { useEffect, useState } from "react";
 import type { Section } from "../lib/pages";
 
@@ -58,7 +59,10 @@ export function Search({ sections }: { sections: Section[] }) {
                   <CommandItem
                     key={href}
                     keywords={[title, description, ...headings.map(({ text }) => text)]}
-                    onSelect={() => location.assign(href)}
+                    onSelect={() => {
+                      setOpen(false);
+                      void navigate(href);
+                    }}
                     value={href}
                   >
                     {title}

@@ -32,7 +32,7 @@ import { sections } from "../lib/pages";
   </div>
 </nav>
 <script is:inline>
-  // Each page is a new document, so bring its own link back into view, clear of the fade.
+  // A page can be opened from outside, so bring its own link into view, clear of the fade, before the first paint.
   {
     const list = document.querySelector("[data-nav-scroll]");
     const current = list?.querySelector("[aria-current=page]");

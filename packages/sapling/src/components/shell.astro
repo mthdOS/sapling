@@ -1,13 +1,14 @@
 ---
 import "../styles/globals.css";
+import { ClientRouter } from "astro:transitions";
 import Bar from "./bar.astro";
 import Copy from "./copy.astro";
 import Footer from "./footer.astro";
 import Icons from "./icons.astro";
 import Nav from "./nav.astro";
-import Place from "./place.astro";
 import { Search } from "./search";
-import { sections } from "../lib/pages";
+import { pageOf } from "../lib/address";
+import { pages, sections } from "../lib/pages";
 import { repository } from "../lib/repository";
 
 interface Props {
@@ -16,6 +17,7 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
+const exists = pages.some(({ href }) => href === pageOf(Astro.url.pathname));
 ---
 
 <!doctype html>
@@ -26,6 +28,8 @@ const { title, description } = Astro.props;
     <title>{title}</title>
     <meta name="description" content={description} />
     <Icons />
+    {/* A missing address has no Markdown link to keep up to date, so links from it load in full. */}
+    {exists && <ClientRouter fallback="swap" />}
     <script is:inline>
       // The theme follows the system. This runs before first paint, so a dark page never flashes light.
       {
@@ -33,13 +37,6 @@ const { title, description } = Astro.props;
         const paint = () => document.documentElement.classList.toggle("dark", system.matches);
         paint();
         system.addEventListener("change", paint);
-      }
-      // A place to return to, which place.astro reads once the content is there. Until then the content stays hidden, or
-      // a browser may paint its start first.
-      try {
-        if (sessionStorage.getItem("sapling:place")) document.documentElement.dataset.placing = "";
-      } catch {
-        // Without storage, the page opens at the top.
       }
     </script>
     <slot name="head" />
@@ -61,21 +58,23 @@ const { title, description } = Astro.props;
       <main
         id="content"
         tabindex="-1"
-        class="in-data-placing:invisible rails relative isolate min-h-(--screen) min-w-0 flex-1 pt-8 pb-20 outline-none lg:max-w-(--column-width) lg:pt-24 lg:pb-28"
+        class="rails relative isolate min-h-(--screen) min-w-0 flex-1 pt-8 pb-20 outline-none lg:max-w-(--column-width) lg:pt-24 lg:pb-28"
       >
         <slot />
       </main>
-      <div class="hidden w-(--margin-width) shrink-0 xl:block">
+      <div data-margin class="hidden w-(--margin-width) shrink-0 xl:block">
         <slot name="margin" />
       </div>
     </div>
     {repository && <Footer repository={repository} />}
-    <Place />
     <Copy />
     <Search client:idle sections={sections} />
     <script>
       import { trackPointerFocus } from "@compose/ui/lib/focus";
+      import { start } from "../lib/router";
+
       trackPointerFocus();
+      start();
     </script>
   </body>
 </html>
