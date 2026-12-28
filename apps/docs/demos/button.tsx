@@ -1,4 +1,4 @@
-import { Button } from "@compose/ui/components/button";
+import { Button } from "@mthd/compose/button";
 
 export default function ButtonDemo() {
   return (

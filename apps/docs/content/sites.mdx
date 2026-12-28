@@ -2,14 +2,16 @@
 
 You start with a small site that already works, then change it bit by bit.
 
-Pick a name, such as `handbook`, and run these from the root of the repository:
+You need Node 22.23.4 or later. Pick a name, such as `handbook`, and run these in the folder where you keep your projects:
 
 ```bash
-bun run docs:new handbook
-bun install
-bun run symbols
-bun run --cwd apps/handbook dev
+npx @mthd/sapling handbook
+cd handbook
+npm install
+npm run dev
 ```
+
+If you use Bun, write `bunx` for `npx` and `bun` for `npm`.
 
 The last command prints an address. Open it and you'll see a page called "Introduction", with the Method logo above the navigation.
 
@@ -17,7 +19,7 @@ That page is only there to be replaced. Press <Kbd>⌘⌥E</Kbd>, click into the
 
 ## File structure
 
-Your site is in `apps/handbook`. These are the files you'll use:
+Your site is in `handbook`. These are the files you'll use:
 
 ```text
 content/          One file for each page

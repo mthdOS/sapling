@@ -6,19 +6,20 @@ Sapling runs on Astro. You write the pages and one config file that says what or
 
 ## Quick start
 
-From the root of the Sapling repository:
+You need Node 22.23.4 or later.
 
 ```bash
-git submodule update --init
-bun install
-bun run docs
+npx @mthd/sapling handbook
+cd handbook
+npm install
+npm run dev
 ```
 
-This site opens in a [preview](/preview) that shows it in a browser window and on a phone. The site itself is at `localhost:4400`.
+The last command prints the address of your new site. [Create a site](/sites) explains what you get.
 
 ## File structure
 
-A site holds only what is particular to it. This one is in `apps/docs`.
+A site holds only what is particular to it.
 
 | In a site        | What it holds                      |
 | ---------------- | ---------------------------------- |
@@ -26,7 +27,11 @@ A site holds only what is particular to it. This one is in `apps/docs`.
 | `content`        | One file for each page             |
 | `demos`          | Live examples to show on the pages |
 
-Everything else is in `packages/sapling`. Every site shares it, so a fix there reaches all of them.
+Everything else is in the package `@mthd/sapling`. To move a site to the newest version, run this in its folder:
+
+```bash
+npm install @mthd/sapling@latest
+```
 
 ## Next steps
 
