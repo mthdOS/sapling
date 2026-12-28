@@ -1,53 +1,63 @@
 ---
 import Demo from "./demo.astro";
 import Heading from "./heading.astro";
+import Kbd from "./kbd.astro";
 import Note from "./note.astro";
 import Outline from "./outline.astro";
+import Share from "./share.astro";
 import Shell from "./shell.astro";
 import Snippet from "./snippet.astro";
 import Subheading from "./subheading.astro";
 import Tab from "./tab.astro";
 import Table from "./table.astro";
 import Tile from "./tile.astro";
-import { contentOf, guides, pages } from "../lib/pages";
+import site from "@site/docs.config";
+import { demoSource } from "../lib/demos";
+import { toMarkdown } from "../lib/markdown";
+import { contentOf, pages } from "../lib/pages";
 import type { Page } from "../lib/read";
 
-/** One page of a product, with its outline and the way to the pages on either side. */
+/** One page with its outline and the way to the pages on either side, or its Markdown as written. */
 interface Props {
   page: Page;
+  markdown?: boolean;
 }
 
-const { page } = Astro.props;
+const { page, markdown = false } = Astro.props;
 const Content = await contentOf(page);
-const product = guides.find(({ id }) => id === page.product);
 
-const siblings = pages.filter((other) => other.product === page.product);
-const index = siblings.findIndex(({ href }) => href === page.href);
-const previous = siblings[index - 1];
-const next = siblings[index + 1];
+const index = pages.findIndex(({ href }) => href === page.href);
+const previous = pages[index - 1];
+const next = pages[index + 1];
 
 /** What Markdown renders to, and the components a page can use without importing them. */
-const components = { Demo, Note, h2: Heading, h3: Subheading, pre: Snippet, table: Table };
+const components = { Demo, Kbd, Note, h2: Heading, h3: Subheading, pre: Snippet, table: Table };
+const title = markdown ? `${page.title} in Markdown` : page.title;
 ---
 
-<Shell title={`${page.title} · ${product?.name}`} description={page.description}>
-  <link slot="head" rel="alternate" type="text/markdown" href={page.markdown} />
-  <article>
-    <Tab>{page.section}</Tab>
-    <div class="px-6 pt-8 lg:px-8">
-      <div class="prose"><Content components={components} /></div>
-      <nav aria-label="Next and previous pages" class="mt-20 flex flex-col gap-3 sm:flex-row">
-        {previous && <Tile href={previous.href} rel="prev">{previous.title}</Tile>}
-        {next && <Tile href={next.href} rel="next">{next.title}</Tile>}
-      </nav>
-      <p class="mt-8 text-sm">
-        <a
-          href={page.markdown}
-          class="text-muted-foreground underline decoration-(--shade-55) underline-offset-4 transition-colors duration-(--duration-control) hover:text-foreground"
-          >View this page as Markdown</a
-        >
-      </p>
-    </div>
-  </article>
-  <Outline slot="margin" headings={page.headings} />
+<Shell title={`${title} · ${site.name}`} description={page.description}>
+  <Fragment slot="head">
+    <Share page={page} />
+    <link rel="alternate" type="text/markdown" href={page.markdown} />
+  </Fragment>
+  {
+    markdown ? (
+      <article>
+        <h1 class="sr-only">{title}</h1>
+        <pre class="px-6 font-mono text-sm leading-[1.6] wrap-anywhere whitespace-pre-wrap text-muted-foreground lg:px-8">{toMarkdown(page.source, demoSource)}</pre>
+      </article>
+    ) : (
+      <article>
+        <Tab>{page.section}</Tab>
+        <div class="px-6 pt-8 lg:px-8">
+          <div class="prose"><Content components={components} /></div>
+          <nav aria-label="Next and previous pages" class="mt-20 flex flex-col gap-3 sm:flex-row">
+            {previous && <Tile href={previous.href} rel="prev">{previous.title}</Tile>}
+            {next && <Tile href={next.href} rel="next">{next.title}</Tile>}
+          </nav>
+        </div>
+      </article>
+    )
+  }
+  <Outline slot="margin" headings={markdown ? [] : page.headings} />
 </Shell>

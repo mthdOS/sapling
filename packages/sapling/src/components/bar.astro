@@ -3,7 +3,8 @@ import SearchIcon from "@compose/symbols/icons/magnifying-glass";
 import { buttonVariants } from "@compose/ui/components/button";
 import Logo from "./logo.astro";
 import { Menu } from "./menu";
-import { guides } from "../lib/pages";
+import View from "./view.astro";
+import { sections } from "../lib/pages";
 
 /** The navigation on narrow screens. */
 ---
@@ -13,6 +14,7 @@ import { guides } from "../lib/pages";
 >
   <Logo />
   <div class="-me-2 flex items-center gap-1">
+    <View />
     <button
       type="button"
       data-search
@@ -21,6 +23,6 @@ import { guides } from "../lib/pages";
     >
       <SearchIcon />
     </button>
-    <Menu client:media="(width < 64rem)" guides={guides} path={Astro.url.pathname} />
+    <Menu client:media="(width < 64rem)" sections={sections} path={Astro.url.pathname} />
   </div>
 </header>

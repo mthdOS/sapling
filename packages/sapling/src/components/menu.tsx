@@ -8,12 +8,11 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "@compose/ui/components/drawer";
-import type { Guide } from "../lib/pages";
+import type { Section } from "../lib/pages";
 import { Links } from "./links";
-import { Theme } from "./theme";
 
 /** The navigation on narrow screens. */
-export function Menu({ guides, path }: { guides: Guide[]; path: string }) {
+export function Menu({ sections, path }: { sections: Section[]; path: string }) {
   return (
     <Drawer position="right">
       <DrawerTrigger render={<Button aria-label="Open menu" size="icon-lg" variant="ghost" />}>
@@ -25,11 +24,8 @@ export function Menu({ guides, path }: { guides: Guide[]; path: string }) {
         </DrawerHeader>
         <DrawerPanel>
           <nav aria-label="Main" className="ps-3">
-            <Links guides={guides} path={path} size="lg" />
+            <Links sections={sections} path={path} size="lg" />
           </nav>
-          <div className="mt-6 border-t pt-3">
-            <Theme size="lg" />
-          </div>
         </DrawerPanel>
       </DrawerPopup>
     </Drawer>

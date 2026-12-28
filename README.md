@@ -2,6 +2,11 @@
 
 The docs framework by Method Computer.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/sapling-dark.png">
+  <img src="assets/sapling-light.png" width="600" height="315" alt="Sapling, the docs framework by Method Computer">
+</picture>
+
 ![A new site: navigation and search on the left, and an introduction page to type over](assets/starter.png)
 
 This is a new site before you change anything. `bun run docs:new <name>` makes one.

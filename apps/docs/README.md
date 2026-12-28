@@ -12,7 +12,7 @@ Add `--open /stageshow` to `bun run dev` to see the site in a browser window and
 
 ```
 ├── docs.config.ts    The sections, and the order of their pages
-├── content/sapling/  <page>.mdx, served at /<page>
+├── content/          <page>.mdx, served at /<page>
 ├── demos/            Live examples, shown with <Demo name="button" />
 ├── public/           Icons for phones and older browsers
 └── astro.config.ts   Adds Sapling

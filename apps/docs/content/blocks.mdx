@@ -1,0 +1,69 @@
+# Blocks
+
+Most of a page is ordinary Markdown. Here's what else you can add, and how each one looks.
+
+## Demo
+
+Use a demo when something is easier to show than to describe. This line runs `demos/button.tsx` and puts its source underneath:
+
+```mdx
+<Demo name="button" />
+```
+
+<Demo name="button" />
+
+To make your own, add a file to `demos` with a React component as its default export. People will copy the whole file into their own project, so write it the way they would. In particular, import from the package they'd install, not from another file in your site.
+
+If you're importing a package for the first time, add it to your site's `package.json`.
+
+## Note
+
+Notes are for the thing that would otherwise catch someone out.
+
+```mdx
+<Note>
+  The path is relative to your stylesheet.
+</Note>
+```
+
+<Note>
+  The path is relative to your stylesheet.
+</Note>
+
+Try to keep it to one or two on a page. If everything is a note, people stop reading them.
+
+## Keyboard shortcut
+
+Put a shortcut in `Kbd` to make it stand out from the words around it.
+
+```mdx
+Press <Kbd>⌘K</Kbd> to search.
+```
+
+Press <Kbd>⌘K</Kbd> to search.
+
+## Code
+
+Put the name of the language after the backticks, and Sapling highlights the code for you. Every code block has a copy button.
+
+````md
+```ts
+const answer = 42;
+```
+````
+
+## Table
+
+Tables are written in Markdown too. If one is too wide for the screen, it scrolls sideways, so you don't need a separate version for phones.
+
+```md
+| Key            | What it does   |
+| -------------- | -------------- |
+| <Kbd>⌘K</Kbd>  | Opens search   |
+| <Kbd>⌘⌥E</Kbd> | Starts editing |
+```
+
+| Key            | What it does   |
+| -------------- | -------------- |
+| <Kbd>⌘K</Kbd>  | Opens search   |
+| <Kbd>⌘⌥E</Kbd> | Starts editing |

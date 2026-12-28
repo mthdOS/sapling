@@ -9,15 +9,15 @@ import { markBlocks, refreshContent, startEditor } from "../dev/esqia";
 import { STAGE } from "../dev/names";
 import { iconLinks } from "./icons";
 
-export type { Product, Site } from "./lib/site";
+export type { Site } from "./lib/site";
 
 const here = (file: string): string => fileURLToPath(new URL(file, import.meta.url));
 
 const ROUTES = {
-  "/": "./pages/index.astro",
   "/404": "./pages/404.astro",
   "/[...slug]": "./pages/[...slug].astro",
   "/[...slug].md": "./pages/[...slug].md.ts",
+  "/cards/[name].png": "./pages/card.png.ts",
 };
 
 /**
@@ -60,6 +60,7 @@ export function sapling(): AstroIntegration {
           prefetch: { prefetchAll: true, defaultStrategy: "hover" },
           vite: {
             define: {
+              "import.meta.env.SAPLING_URL": JSON.stringify(import.meta.url),
               "import.meta.env.SAPLING_ICONS": JSON.stringify(iconLinks(config.publicDir)),
               ...(dev ? startEditor() : {}),
             },

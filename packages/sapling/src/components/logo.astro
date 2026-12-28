@@ -1,11 +1,10 @@
 ---
 import { MethodShaded } from "./method";
 import site from "@site/docs.config";
-import { only } from "../lib/pages";
 
-/** The product's own logo and name on a site about one product, and otherwise Method's. */
-const Logo = only && site.products[only.id]?.logo;
-const text = site.logoText ?? (Logo && only?.name);
+/** The site's logo and name, or the Method logo alone. */
+const { name, logo: Logo } = site;
+const text = site.logoText ?? (Logo && name);
 ---
 
 <a
@@ -14,5 +13,5 @@ const text = site.logoText ?? (Logo && only?.name);
 >
   {Logo ? <Logo size={18} /> : <MethodShaded className="shrink-0" height={text ? 18 : 22} />}
   {text && <span class="font-serif text-xl leading-none tracking-[-0.02em]">{text}</span>}
-  <span class="sr-only">{text ? "home" : `${site.name} docs home`}</span>
+  <span class="sr-only">{text ? "home" : `${name} docs home`}</span>
 </a>

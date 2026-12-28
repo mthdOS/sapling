@@ -10,20 +10,20 @@ Run that from the repository root to copy `template/` to `apps/handbook`. Saplin
 
 A site holds only what differs from the others: `docs.config.ts`, `content/` and `demos/`. The framework reads them through the alias `@site`, and adds the routes, styles and editor.
 
-A site about one product is served from the root, with its first page at `/`. With several, `/` lists them and each has its own folder in the address. `src/lib/read.ts` decides every address.
+A site documents one product and has its own address, such as `sapling.method.computer`. `content/edit.mdx` is served at `/edit`, and `content/index.mdx` at `/`.
 
 ## Files
 
-| Path              | Holds                                                                   |
-| ----------------- | ----------------------------------------------------------------------- |
-| `src/index.ts`    | The integration a site adds in `astro.config.ts`                        |
-| `src/components/` | The parts of a site                                                     |
-| `src/lib/`        | Reading the content: `read.ts` is plain TypeScript, `pages.ts` loads it |
-| `src/pages/`      | Routes, including a `.md` copy of every page                            |
-| `src/styles/`     | `globals.css` for the layout, `prose.css` for rendered Markdown         |
-| `dev/`            | Development only: the editor, notes and Stageshow                       |
-| `template/`       | The starter, a complete site                                            |
-| `create.ts`       | Copies the starter                                                      |
+| Path              | Holds                                                                    |
+| ----------------- | ------------------------------------------------------------------------ |
+| `src/index.ts`    | The integration a site adds in `astro.config.ts`                         |
+| `src/components/` | The parts of a site                                                      |
+| `src/lib/`        | Reading the content: `read.ts` is plain TypeScript, `pages.ts` loads it  |
+| `src/pages/`      | Routes: every page, its Markdown at `/<page>/markdown`, and a `.md` file |
+| `src/styles/`     | `globals.css` for the layout, `prose.css` for rendered Markdown          |
+| `dev/`            | Development only: the editor, notes and Stageshow                        |
+| `template/`       | The starter, a complete site                                             |
+| `create.ts`       | Copies the starter                                                       |
 
 ### Names
 
@@ -33,23 +33,31 @@ A site about one product is served from the root, with its first page at `/`. Wi
 
 ## Logos
 
-A site about one product shows that product's `logo` and name in the header. Any other shows the Method logo, alone unless `logoText` is set in `docs.config.ts`.
+The header shows the site's `logo` and `name` from `docs.config.ts`. A site with no `logo` shows the Method logo, alone unless `logoText` is set.
 
-`src/components/method.tsx` holds the logo twice: `MethodShaded` for the header, which matches the shading of the product logos, and the solid `Method` for sizes where those lines would blur. Both take the colour of the text around them, so they follow the site's theme. `favicon.tsx` draws `/favicon.svg`, which follows the system's theme because browser tabs do: the product's `logo` on a site about one product, and otherwise the solid Method logo on a square. `icons.ts` lists the other icon files a site can add in `public/`.
+`src/components/method.tsx` holds the logo twice: `MethodShaded` for the header, which matches the shading of the product logos, and the solid `Method` for sizes where those lines would blur. Both take the colour of the text around them, so they follow the site's theme. `favicon.tsx` draws `/favicon.svg`, which follows the system's theme because browser tabs do: the site's `logo`, or the solid Method logo on a square. `icons.ts` lists the other icon files a site can add in `public/`.
 
 `src/components/sapling.tsx` is Sapling's own logo, for places that are about the framework. It has two drawings and picks one by `size`: detailed from 48px, and simpler below that. Its three circles are growth rings that meet at the root, so keep them touching at the bottom.
 
-A site gives a product a logo with `logo` in `docs.config.ts`. It is a component that takes a `size` in pixels, drawn in the site or, as in `apps/docs`, imported:
+`logo` is a component that takes a `size` in pixels, drawn in the site or, as in `apps/docs`, imported:
 
 ```ts
 import { Sapling } from "@method/sapling/logo";
 ```
 
-With several products, it appears beside the name on the home page instead of in the header.
+## Link previews
+
+`/cards/<page>.png` is the image an app shows when someone shares a link to the page. `src/components/card.tsx` is the design, half paper and half ink so that one image suits light and dark chats. `src/lib/card.ts` picks the title's size and draws it with [Takumi](https://takumi.kane.tw/docs), and `src/components/share.astro` adds the tags.
+
+Takumi doesn't run a browser, so check that it supports a style before using it. It never uses the computer's own fonts either. A letter that isn't in Compose's typefaces or in Takumi's built-in font, which covers Western European languages, is drawn as an empty box and the build prints a warning.
 
 ## Icons
 
 Interface icons, such as search and copy, come from `@compose/symbols`. Marks for tools, languages and frameworks, such as Markdown or GitHub, come from [svgl](https://svgl.app) where it has them. Make each one a component like `method.tsx`, drawn in `currentColor` where the mark is a single colour.
+
+## Blocks
+
+A page can use `<Demo>`, `<Note>` and `<Kbd>` without importing them. To add another, put an `.astro` file in `src/components/` and name it in the `components` list in `src/components/page.astro`. To offer it in the editor's `/` menu, add it to `snippets` in `dev/esqia.ts`.
 
 ## Editing in the browser
 

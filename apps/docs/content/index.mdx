@@ -1,0 +1,35 @@
+# Introduction
+
+A framework for docs sites that you write in Markdown and edit on the page.
+
+Sapling runs on Astro. You write the pages and one config file that says what order they come in. Sapling adds the layout, search, light and dark themes, a plain Markdown copy of every page and an editor.
+
+## Quick start
+
+From the root of the Sapling repository:
+
+```bash
+git submodule update --init
+bun install
+bun run docs
+```
+
+This site opens in a [preview](/preview) that shows it in a browser window and on a phone. The site itself is at `localhost:4400`.
+
+## File structure
+
+A site holds only what is particular to it. This one is in `apps/docs`.
+
+| In a site        | What it holds                      |
+| ---------------- | ---------------------------------- |
+| `docs.config.ts` | The name, logo and page order      |
+| `content`        | One file for each page             |
+| `demos`          | Live examples to show on the pages |
+
+Everything else is in `packages/sapling`. Every site shares it, so a fix there reaches all of them.
+
+## Next steps
+
+- [Create a site](/sites) from the starter.
+- [Edit a page](/edit) in the browser.
+- [Put a site online](/deploy).

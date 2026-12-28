@@ -1,0 +1,53 @@
+# Pages
+
+To add a page, create a file in `content` and list it in `docs.config.ts`.
+
+## Create a page
+
+Say you're documenting a dialog. Create `content/dialog.mdx` and start it like this:
+
+```md
+# Dialog
+
+A window that opens over the page for one short task.
+
+## Usage
+```
+
+Every page needs a title followed by a short paragraph. The title is also used in the navigation and the browser tab. Search engines can show the paragraph under your link, so make sure it says something useful on its own.
+
+If you've used other docs tools, you may be looking for the frontmatter. There isn't any, because Sapling gets what it needs from those two lines.
+
+## Navigation
+
+Now add the file's name to a section in `docs.config.ts`:
+
+```ts
+sections: {
+  Components: ["button", "dialog", "menu"],
+},
+```
+
+Readers see the pages in this order. If you forget this step, you'll get an error that names the file. You'll also get one if you list a page that doesn't exist.
+
+## File names
+
+The file name becomes the address, so `dialog.mdx` ends up at `/dialog`. Keep it short, and put a hyphen between words, as in `date-picker`.
+
+Your first page has to be called `index`. You can't use `404`, `markdown` or `stageshow`, because Sapling has pages at those addresses already.
+
+## Links
+
+Link to a page by its address, without `.mdx`:
+
+```md
+Read about the [dialog](/dialog), or skip to [how to use it](/dialog#usage).
+```
+
+You don't have to keep track of links when you rename a page. The next build stops and lists any that still go to the old address.
+
+## Markdown copy
+
+Every page has a plain Markdown copy. To see it, click the Markdown button at the bottom of the navigation, or at the top of the page on a phone. Click it again to go back.
+
+This is useful when you want to give a page to a coding agent. You can also send it the file itself, which has the same address with `.md` at the end, as in [/pages.md](/pages.md). Demos are swapped for their source code, so the agent can read those too.

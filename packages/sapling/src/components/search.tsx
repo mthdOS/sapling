@@ -10,7 +10,7 @@ import {
   CommandSearch,
 } from "@compose/ui/components/command";
 import { useEffect, useState } from "react";
-import type { Guide } from "../lib/pages";
+import type { Section } from "../lib/pages";
 
 /** Keeps pages that contain every word typed, and puts matches in the title first. */
 function rank(_href: string, search: string, [title = "", ...rest]: string[] = []): number {
@@ -21,7 +21,7 @@ function rank(_href: string, search: string, [title = "", ...rest]: string[] = [
 }
 
 /** Opens from ⌘K, Ctrl K, or any element marked `data-search`. Finds a page by its title, description or headings. */
-export function Search({ guides }: { guides: Guide[] }) {
+export function Search({ sections }: { sections: Section[] }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -52,20 +52,18 @@ export function Search({ guides }: { guides: Guide[] }) {
           <CommandSearch placeholder="Page or heading" />
           <CommandList>
             <CommandEmpty>No page matches. Try a shorter word.</CommandEmpty>
-            {guides.map((guide) => (
-              <CommandGroup heading={guide.name} key={guide.id}>
-                {guide.sections
-                  .flatMap((section) => section.pages)
-                  .map(({ href, title, description, headings }) => (
-                    <CommandItem
-                      key={href}
-                      keywords={[title, description, ...headings.map(({ text }) => text)]}
-                      onSelect={() => location.assign(href)}
-                      value={href}
-                    >
-                      {title}
-                    </CommandItem>
-                  ))}
+            {sections.map((section) => (
+              <CommandGroup heading={section.title} key={section.title}>
+                {section.pages.map(({ href, title, description, headings }) => (
+                  <CommandItem
+                    key={href}
+                    keywords={[title, description, ...headings.map(({ text }) => text)]}
+                    onSelect={() => location.assign(href)}
+                    value={href}
+                  >
+                    {title}
+                  </CommandItem>
+                ))}
               </CommandGroup>
             ))}
           </CommandList>

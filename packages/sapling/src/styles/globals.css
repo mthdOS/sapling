@@ -60,11 +60,6 @@
   }
 }
 
-/* Set for one frame while the theme changes, so every colour switches together. */
-[data-theme-switch] * {
-  transition: none !important;
-}
-
 /* Two icons in one place, one shown at a time. The state is `data-copied` on the button around them. */
 .swap {
   display: grid;

@@ -5,24 +5,18 @@ import { PHONE } from "./names";
 const WIDTH = 1720;
 const HEIGHT = 1000;
 
-/** The theme the framed site last chose. Both frames and this page share its storage. */
+/** The system's theme, which the framed site follows too. */
 function useDark(): boolean {
   const [dark, setDark] = useState(false);
   useEffect(() => {
     const system = matchMedia("(prefers-color-scheme: dark)");
     const read = () => {
-      const next =
-        (localStorage.getItem("theme") ?? (system.matches ? "dark" : "light")) === "dark";
-      setDark(next);
-      document.documentElement.classList.toggle("dark", next);
+      setDark(system.matches);
+      document.documentElement.classList.toggle("dark", system.matches);
     };
     read();
-    addEventListener("storage", read);
     system.addEventListener("change", read);
-    return () => {
-      removeEventListener("storage", read);
-      system.removeEventListener("change", read);
-    };
+    return () => system.removeEventListener("change", read);
   }, []);
   return dark;
 }

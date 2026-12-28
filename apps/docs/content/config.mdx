@@ -1,0 +1,90 @@
+# Configuration
+
+Every option in `docs.config.ts`, the one config file a site needs.
+
+```ts
+import type { Site } from "@method/sapling";
+
+const site: Site = {
+  name: "Handbook",
+  sections: {
+    Start: ["index", "quickstart"],
+    Write: ["blocks"],
+  },
+};
+
+export default site;
+```
+
+## Options
+
+| Option     | What it sets                                                | Needed |
+| ---------- | ----------------------------------------------------------- | ------ |
+| `name`     | What the site documents, also shown in the browser tab      | Yes    |
+| `sections` | Headings in the navigation, each with its pages in order    | Yes    |
+| `logo`     | A React component that draws the logo at a `size` in pixels | No     |
+| `logoText` | Text beside the logo, if you want something other than `name` | No   |
+| `share`    | The `title` and `description` in the first page's link preview | No   |
+
+Each name in `sections` is a file, so `quickstart` is `content/quickstart.mdx`. One of them has to be `index`, the first page.
+
+## Logo
+
+The header shows your `logo` with the site's `name` beside it. Without a `logo`, it shows the Method logo, alone unless you set `logoText`.
+
+Import the component at the top of the config:
+
+```ts
+import { Handbook } from "./logos/handbook";
+```
+
+Draw it in `currentColor`, so it follows the theme.
+
+## Icons
+
+The browser tab shows your `logo`, or the Method logo if you haven't set one. It is drawn for you at `/favicon.svg` and follows the reader's light or dark system theme.
+
+To cover phones and older browsers too, put any of these in the site's `public` folder. Every page then links to the ones it finds.
+
+| File                                                          | Where it shows                          |
+| ------------------------------------------------------------- | --------------------------------------- |
+| `favicon-16x16.png`, `favicon-32x32.png`, `favicon-96x96.png` | Tabs in browsers that can't show an SVG |
+| `apple-touch-icon.png`, 180 pixels square                     | The home screen on iPhone and iPad      |
+| `site.webmanifest`                                            | Android, through the icons it lists     |
+
+<Note>
+  Give `apple-touch-icon.png` a solid background. iPhones turn a clear one black. A `favicon.svg` of your own replaces the drawn one.
+</Note>
+
+## Link previews
+
+When someone shares a link to your docs, most apps show a card with an image. Sapling draws one for every page, with its title, its first paragraph and your logo. It is redrawn on every build. To see one, open `/cards/config.png` on your site, using the name of any page.
+
+The first page stands for the whole site, so its card shows the site's `name` instead of a title. Use `share` to say something better:
+
+```ts
+share: {
+  title: "How we work",
+  description: "Everything a new colleague needs in the first week.",
+},
+```
+
+Apps only show the image if they know its full address, so add the site's own to `astro.config.ts`:
+
+```ts
+export default defineConfig({
+  site: "https://handbook.example.com",
+  integrations: [sapling()],
+});
+```
+
+## Port
+
+The address in development is Astro's to set, in `astro.config.ts`. Give each site its own port to run two at once.
+
+```ts
+export default defineConfig({
+  integrations: [sapling()],
+  server: { port: 4400 },
+});
+```

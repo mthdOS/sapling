@@ -1,8 +1,8 @@
-# Put a site online
+# Deploy
 
 A build is a folder of plain files, so any host for static sites can serve it.
 
-## Build it
+## Build
 
 From the root of the repository, with a fresh copy of the code:
 
@@ -17,7 +17,7 @@ The site is then in `apps/docs/dist`. For another site, use its folder instead o
 
 `bun run symbols` draws the icons, which are not kept in Git. Run it again after you update Compose.
 
-## Check it
+## Test locally
 
 Serve the build on your machine before you upload it.
 
@@ -27,7 +27,7 @@ bun run --cwd apps/docs preview
 
 The build has already stopped for any page that is missing, any link between pages that goes nowhere and any demo that doesn't exist.
 
-## Set up the host
+## Host settings
 
 | Setting       | Value                                    |
 | ------------- | ---------------------------------------- |
@@ -36,6 +36,8 @@ The build has already stopped for any page that is missing, any link between pag
 | Submodules    | On, if the host has a setting for it     |
 | Bun           | The version in `.bun-version`            |
 | Node          | 24                                       |
+
+Before the first build, set the site's address as `site` in `astro.config.ts`. [Link previews](/config#link-previews) have no image without it.
 
 Set two things if the host doesn't do them already:
 
@@ -46,7 +48,7 @@ Set two things if the host doesn't do them already:
   Give each site a domain or subdomain of its own. Links start at the root, so a site can't live in a folder of another one, such as `example.com/docs`.
 </Note>
 
-## Several sites
+## Multiple sites
 
 Set up each site as its own project on the host, with its own output folder and subdomain. They can all build from this repository.
 

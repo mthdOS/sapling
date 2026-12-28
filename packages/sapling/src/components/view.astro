@@ -1,0 +1,34 @@
+---
+import { buttonVariants } from "@compose/ui/components/button";
+import { Markdown } from "./markdown";
+import { isMarkdown, markdownOf, pageOf } from "../lib/address";
+import { pages } from "../lib/pages";
+
+/** Switches between a page and its Markdown. An address with no page, such as a missing one, has nothing to switch to. */
+const { pathname } = Astro.url;
+const page = pages.find(({ href }) => href === pageOf(pathname));
+const open = isMarkdown(pathname);
+const label = open ? "View page" : "View Markdown";
+---
+
+{
+  page && (
+    <a
+      href={open ? page.href : markdownOf(page.href)}
+      aria-label={label}
+      data-open={open ? "" : undefined}
+      class:list={[
+        buttonVariants({ variant: "ghost-muted", size: "icon-lg" }),
+        "group/view relative data-open:bg-(--shade-10)",
+      ]}
+    >
+      <Markdown className="h-auto w-6!" />
+      <span
+        aria-hidden="true"
+        class="pointer-events-none absolute start-full ms-2 hidden text-xs font-normal whitespace-nowrap text-muted-foreground opacity-0 transition-opacity duration-(--duration-control) group-hover/view:opacity-100 group-focus-visible/view:opacity-100 lg:block"
+      >
+        {label}
+      </span>
+    </a>
+  )
+}

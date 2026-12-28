@@ -1,13 +1,15 @@
 ---
 import Page from "../components/page.astro";
+import { markdownOf } from "../lib/address";
 import { pages } from "../lib/pages";
 
 export function getStaticPaths() {
-  // `index.astro` serves the page at `/`.
-  return pages
-    .filter(({ href }) => href !== "/")
-    .map((page) => ({ params: { slug: page.href.slice(1) }, props: { page } }));
+  // Astro serves the page with no slug at `/`.
+  return pages.flatMap((page) => [
+    { params: { slug: page.href.slice(1) || undefined }, props: { page } },
+    { params: { slug: markdownOf(page.href).slice(1) }, props: { page, markdown: true } },
+  ]);
 }
 ---
 
-<Page page={Astro.props.page} />
+<Page {...Astro.props} />

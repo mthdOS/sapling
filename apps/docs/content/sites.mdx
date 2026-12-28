@@ -1,0 +1,36 @@
+# Create a site
+
+You start with a small site that already works, then change it bit by bit.
+
+Pick a name, such as `handbook`, and run these from the root of the repository:
+
+```bash
+bun run docs:new handbook
+bun install
+bun run symbols
+bun run --cwd apps/handbook dev
+```
+
+The last command prints an address. Open it and you'll see a page called "Introduction", with the Method logo above the navigation.
+
+That page is only there to be replaced. Press <Kbd>⌘⌥E</Kbd>, click into the text and start typing.
+
+## File structure
+
+Your site is in `apps/handbook`. These are the files you'll use:
+
+```text
+content/          One file for each page
+demos/            Live examples to show on your pages
+docs.config.ts    The site's name, and the order of its pages
+astro.config.ts   Adds Sapling, so you can usually leave it alone
+AGENTS.md         Instructions for coding agents
+```
+
+You'll spend most of your time in `content`. When you add a page there, list it in `docs.config.ts` too, because that's where the navigation comes from.
+
+## Next steps
+
+- [Add a page](/pages).
+- [Use your own logo](/config#logo).
+- [Deploy the site](/deploy).

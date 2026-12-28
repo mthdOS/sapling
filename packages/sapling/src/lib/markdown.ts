@@ -12,6 +12,7 @@ export function toMarkdown(source: string, demo: (name: string) => string): stri
               /^<Demo name="([^"]+)" \/>$/gm,
               (_, name: string) => `\`\`\`tsx\n${demo(name)}\n\`\`\``,
             )
+            .replace(/<Kbd>(.*?)<\/Kbd>/g, "$1")
             .replace(/^<\/?[A-Z]\w*[^>]*>\n?/gm, ""),
     )
     .join("")

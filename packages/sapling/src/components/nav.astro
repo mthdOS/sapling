@@ -3,8 +3,8 @@ import SearchIcon from "@compose/symbols/icons/magnifying-glass";
 import { Kbd } from "@compose/ui/components/kbd";
 import { Links } from "./links";
 import Logo from "./logo.astro";
-import { Theme } from "./theme";
-import { guides } from "../lib/pages";
+import View from "./view.astro";
+import { sections } from "../lib/pages";
 ---
 
 <nav aria-label="Main" class="sticky top-0 flex h-(--screen) flex-col ps-7 pe-6 pt-24 pb-8">
@@ -24,10 +24,10 @@ import { guides } from "../lib/pages";
     data-refresh="nav"
     class="-ms-3 mt-5 min-h-0 flex-1 overflow-y-auto overscroll-contain py-1 ps-3 pb-6 [scrollbar-width:none] scroll-mask-y-edge-6"
   >
-    <Links guides={guides} path={Astro.url.pathname} />
+    <Links sections={sections} path={Astro.url.pathname} />
   </div>
   <div class="-ms-2 pt-4">
-    <Theme />
+    <View />
   </div>
 </nav>
 <script is:inline>

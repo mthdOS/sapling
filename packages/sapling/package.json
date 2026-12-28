@@ -28,6 +28,7 @@
     "remark-mdx": "^3.1.1",
     "remark-parse": "^11.0.0",
     "tailwindcss": "^4.3.5",
+    "takumi-js": "^2.24.1",
     "unified": "^11.0.5",
     "unist-util-visit": "^5.0.0"
   },

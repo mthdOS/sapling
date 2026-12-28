@@ -4,11 +4,11 @@ import Bar from "./bar.astro";
 import Copy from "./copy.astro";
 import Nav from "./nav.astro";
 import { Search } from "./search";
-import { guides } from "../lib/pages";
+import { sections } from "../lib/pages";
 
 interface Props {
   title: string;
-  description?: string;
+  description: string;
 }
 
 const { title, description } = Astro.props;
@@ -22,20 +22,16 @@ const icons: Record<string, string>[] = import.meta.env.SAPLING_ICONS;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
-    {description && <meta name="description" content={description} />}
+    <meta name="description" content={description} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {icons.map((icon) => <link {...icon} />)}
     <script is:inline>
-      // Before first paint, so a dark page never flashes light.
+      // The theme follows the system. This runs before first paint, so a dark page never flashes light.
       {
         const system = matchMedia("(prefers-color-scheme: dark)");
-        const paint = () => {
-          const theme = localStorage.getItem("theme") ?? (system.matches ? "dark" : "light");
-          document.documentElement.classList.toggle("dark", theme === "dark");
-        };
+        const paint = () => document.documentElement.classList.toggle("dark", system.matches);
         paint();
         system.addEventListener("change", paint);
-        addEventListener("storage", paint);
       }
     </script>
     <slot name="head" />
@@ -66,19 +62,7 @@ const icons: Record<string, string>[] = import.meta.env.SAPLING_ICONS;
       </div>
     </div>
     <Copy />
-    <Search client:idle guides={guides} />
-    <script>
-      document.addEventListener("click", (event) => {
-        if (!(event.target instanceof Element) || !event.target.closest("[data-theme-toggle]")) return;
-        const root = document.documentElement;
-        root.dataset.themeSwitch = "";
-        const dark = root.classList.toggle("dark");
-        localStorage.setItem("theme", dark ? "dark" : "light");
-        // Apply the new colours while transitions are off, then allow them again.
-        void getComputedStyle(root).backgroundColor;
-        requestAnimationFrame(() => delete root.dataset.themeSwitch);
-      });
-    </script>
+    <Search client:idle sections={sections} />
     <script>
       import { trackPointerFocus } from "@compose/ui/lib/focus";
       trackPointerFocus();
