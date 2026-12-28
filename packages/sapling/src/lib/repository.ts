@@ -1,5 +1,13 @@
 import site from "@site/docs.config";
-import { readRepository } from "./github";
+import { readGitHub } from "./github";
+import type { Repository } from "./host";
+import { readTangled } from "./tangled";
 
-/** The site's repository, if it names one. Its stars and latest release are read once, when the site is built. */
-export const repository = site.github ? await readRepository(site.github) : undefined;
+async function findRepository(): Promise<Repository | undefined> {
+  if (site.github) return readGitHub(site.github);
+  if (site.tangled) return readTangled(site.tangled);
+  return undefined;
+}
+
+/** The site's repository, if it names one. What the footer shows of it is read once, when the site is built. */
+export const repository = await findRepository();

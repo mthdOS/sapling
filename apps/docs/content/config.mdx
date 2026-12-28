@@ -25,6 +25,7 @@ export default site;
 | `logo`     | A React component that draws the logo at a `size` in pixels | No     |
 | `logoText` | Text beside the logo, if you want something other than `name` | No   |
 | `github`   | A GitHub repository to link to in a footer, as `owner/name` | No     |
+| `tangled`  | A Tangled repository to link to instead, as `owner/name`    | No     |
 | `share`    | The `title` and `description` in the first page's link preview | No   |
 
 Each name in `sections` is a file, so `quickstart` is `content/quickstart.mdx`. One of them has to be `index`, the first page.
@@ -57,6 +58,16 @@ github: "example/handbook",
 The release shows as its tag, such as `v1.2.0`. If your repository has no releases, the footer shows no version.
 
 Both are read when you build the site, so build it again after each release. If GitHub doesn't answer, the footer leaves them out. On a shared build server, set `GITHUB_TOKEN` to raise GitHub's limit on requests.
+
+## Tangled
+
+If your repository is on Tangled, set `tangled` to add the footer with a link to it and its number of stars:
+
+```ts
+tangled: "example.tngl.sh/handbook",
+```
+
+The stars are read when you build the site, and left out if Tangled doesn't answer. This footer has no version. If you set `github` too, the footer links to GitHub.
 
 ## Icons
 

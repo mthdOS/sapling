@@ -1,15 +1,14 @@
-import StarIcon from "@compose/symbols/icons/star-filled";
-import { describeRepository, type Repository } from "../lib/github";
+import type { SVGProps } from "react";
 
-/** The GitHub mark, from svgl.app, in the colour of the text around it. Size it with a class. */
-function GitHubMark({ className }: { className?: string }) {
+/** The GitHub logo, from svgl.app, in the colour of the text around it. Size it with a class. */
+export function GitHub(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
       aria-hidden="true"
-      className={className}
       fill="currentColor"
       viewBox="0 0 16 16"
       xmlns="http://www.w3.org/2000/svg"
+      {...props}
     >
       <path
         clipRule="evenodd"
@@ -17,32 +16,5 @@ function GitHubMark({ className }: { className?: string }) {
         fillRule="evenodd"
       />
     </svg>
-  );
-}
-
-interface Props {
-  /** The site's name, for screen readers. */
-  name: string;
-  repository: Repository;
-}
-
-/** A link to the site's repository, with its stars. */
-export function GitHub({ name, repository }: Props) {
-  const { href, stars } = repository;
-  return (
-    <a
-      aria-label={describeRepository(name, repository)}
-      className="inline-flex items-center gap-2 py-2 text-sm transition-colors duration-(--duration-control) hover:text-foreground"
-      href={href}
-    >
-      <GitHubMark className="size-4 shrink-0" />
-      GitHub
-      {stars && (
-        <span className="inline-flex items-center gap-1 text-xs">
-          <StarIcon aria-hidden="true" className="size-3" />
-          {stars}
-        </span>
-      )}
-    </a>
   );
 }
