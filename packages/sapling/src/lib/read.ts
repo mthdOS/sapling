@@ -1,4 +1,5 @@
 import GithubSlugger from "github-slugger";
+import type { Root } from "mdast";
 import { toString } from "mdast-util-to-string";
 import remarkGfm from "remark-gfm";
 import remarkMdx from "remark-mdx";
@@ -27,6 +28,22 @@ export interface Parsed {
 }
 
 const parser = unified().use(remarkParse).use(remarkMdx).use(remarkGfm);
+const plainParser = unified().use(remarkParse).use(remarkGfm);
+
+/** Every `##` and `###`, with where it starts in the text. */
+function headingsOf(tree: Root): (Heading & { start: number })[] {
+  // The same slugger over the same headings as Astro, so the ids match the rendered page.
+  const slugger = new GithubSlugger();
+  const headings: (Heading & { start: number })[] = [];
+  visit(tree, "heading", ({ children, depth, position }) => {
+    const text = toString(children);
+    const id = slugger.slug(text);
+    if (depth === 2 || depth === 3) {
+      headings.push({ depth, id, text, start: position?.start.offset ?? 0 });
+    }
+  });
+  return headings;
+}
 
 /** Reads what the navigation, search and outline need from a page's own Markdown, so no page repeats it as metadata. */
 export function parse(source: string): Parsed {
@@ -39,19 +56,26 @@ export function parse(source: string): Parsed {
     throw new Error("Follow the title with one paragraph that says what the page is for.");
   }
 
-  // The same slugger over the same headings as Astro, so the ids match the rendered page.
-  const slugger = new GithubSlugger();
-  const headings: Heading[] = [];
+  const headings = headingsOf(tree).map(({ depth, id, text }) => ({ depth, id, text }));
   const links: string[] = [];
-  visit(tree, (node) => {
-    if (node.type === "link") links.push(node.url);
-    if (node.type !== "heading") return;
-    const text = toString(node);
-    const id = slugger.slug(text);
-    if (node.depth === 2 || node.depth === 3) headings.push({ depth: node.depth, id, text });
-  });
+  visit(tree, "link", ({ url }) => void links.push(url));
 
   return { title: toString(first), description: toString(second), headings, links };
+}
+
+/**
+ * Splits plain Markdown before each `##` and `###`. A part has the id its heading has on the page, and what comes before
+ * the first heading has none.
+ */
+export function splitAtHeadings(markdown: string): { id?: string; text: string }[] {
+  const headings = headingsOf(plainParser.parse(markdown));
+  return [
+    { text: markdown.slice(0, headings[0]?.start) },
+    ...headings.map(({ id, start }, index) => ({
+      id,
+      text: markdown.slice(start, headings[index + 1]?.start),
+    })),
+  ];
 }
 
 export interface Page extends Parsed {

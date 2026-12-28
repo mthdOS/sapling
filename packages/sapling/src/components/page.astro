@@ -15,7 +15,7 @@ import site from "@site/docs.config";
 import { demoSource } from "../lib/demos";
 import { toMarkdown } from "../lib/markdown";
 import { contentOf, pages } from "../lib/pages";
-import type { Page } from "../lib/read";
+import { splitAtHeadings, type Page } from "../lib/read";
 
 /** One page with its outline and the way to the pages on either side, or its Markdown as written. */
 interface Props {
@@ -44,7 +44,7 @@ const title = markdown ? `${page.title} in Markdown` : page.title;
     markdown ? (
       <article>
         <h1 class="sr-only">{title}</h1>
-        <pre class="px-6 font-mono text-sm leading-[1.6] wrap-anywhere whitespace-pre-wrap text-muted-foreground lg:px-8">{toMarkdown(page.source, demoSource)}</pre>
+        <pre class="px-6 font-mono text-sm leading-[1.6] wrap-anywhere whitespace-pre-wrap text-muted-foreground lg:px-8">{splitAtHeadings(toMarkdown(page.source, demoSource)).map(({ id, text }) => <span data-section={id}>{text}</span>)}</pre>
       </article>
     ) : (
       <article>

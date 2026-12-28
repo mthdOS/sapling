@@ -3,6 +3,7 @@ import "../styles/globals.css";
 import Bar from "./bar.astro";
 import Copy from "./copy.astro";
 import Nav from "./nav.astro";
+import Place from "./place.astro";
 import { Search } from "./search";
 import { sections } from "../lib/pages";
 
@@ -33,6 +34,13 @@ const icons: Record<string, string>[] = import.meta.env.SAPLING_ICONS;
         paint();
         system.addEventListener("change", paint);
       }
+      // A place to return to, which place.astro reads once the content is there. Until then the content stays hidden, or
+      // a browser may paint its start first.
+      try {
+        if (sessionStorage.getItem("sapling:place")) document.documentElement.dataset.placing = "";
+      } catch {
+        // Without storage, the page opens at the top.
+      }
     </script>
     <slot name="head" />
   </head>
@@ -53,7 +61,7 @@ const icons: Record<string, string>[] = import.meta.env.SAPLING_ICONS;
       <main
         id="content"
         tabindex="-1"
-        class="rails relative isolate min-h-(--screen) min-w-0 flex-1 pt-8 pb-20 outline-none lg:max-w-(--column-width) lg:pt-24 lg:pb-28"
+        class="in-data-placing:invisible rails relative isolate min-h-(--screen) min-w-0 flex-1 pt-8 pb-20 outline-none lg:max-w-(--column-width) lg:pt-24 lg:pb-28"
       >
         <slot />
       </main>
@@ -61,6 +69,7 @@ const icons: Record<string, string>[] = import.meta.env.SAPLING_ICONS;
         <slot name="margin" />
       </div>
     </div>
+    <Place />
     <Copy />
     <Search client:idle sections={sections} />
     <script>

@@ -1,0 +1,77 @@
+---
+/**
+ * Keeps the reader's place between a page and its Markdown, which are separate documents of different lengths. The
+ * section at the top of the screen stays there, scrolled through by the same share.
+ */
+---
+
+<script is:inline>
+  // Inline, so that the page is in place before its content is first painted.
+  {
+    const KEY = "sapling:place";
+    const trim = (pathname) => pathname.replace(/\/$/, "");
+
+    /** How far to scroll for the start, each section and the end to reach the top of the screen. */
+    const measure = () => {
+      const root = document.documentElement;
+      const inset = Number.parseFloat(getComputedStyle(root).scrollPaddingBlockStart) || 0;
+      const sections = [...document.querySelectorAll("main [data-section]")].map((section) => ({
+        id: section.dataset.section,
+        top: section.getBoundingClientRect().top + scrollY - inset,
+      }));
+      return [{ id: "", top: 0 }, ...sections, { top: root.scrollHeight - inset }];
+    };
+
+    /** The place left behind by the link that opened this page. Reloads, Back and Forward keep the browser's own. */
+    let left;
+    try {
+      left = JSON.parse(sessionStorage.getItem(KEY));
+      sessionStorage.removeItem(KEY);
+    } catch {
+      // Without storage, the page opens at the top.
+    }
+    const [visit] = performance.getEntriesByType("navigation");
+    if (left?.to !== trim(location.pathname) || visit?.type !== "navigate") left = undefined;
+
+    // Shows the content again. The browser paints it after this script, so in place.
+    delete document.documentElement.dataset.placing;
+
+    let landed;
+    if (left) {
+      const land = () => {
+        const stops = measure();
+        const index = Math.max(stops.slice(0, -1).findIndex(({ id }) => id === left.id), 0);
+        const { top } = stops[index];
+        const place = left.exact ?? top + left.share * (stops[index + 1].top - top);
+        scrollTo({ top: Math.round(place), behavior: "instant" });
+        landed = scrollY;
+      };
+      land();
+      // A font that arrives late can wrap the text differently.
+      addEventListener("load", () => scrollY === landed && land(), { once: true });
+    }
+
+    document.addEventListener("click", (event) => {
+      const link = event.target instanceof Element && event.target.closest("[data-view-link]");
+      const elsewhere = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+      if (!link || elsewhere || event.defaultPrevented) return;
+      const stops = measure();
+      const next = Math.max(stops.findIndex(({ top }) => top > scrollY), 1);
+      const { id, top } = stops[next - 1];
+      const place = {
+        to: trim(link.pathname),
+        id,
+        share: (scrollY - top) / (stops[next].top - top),
+        from: scrollY,
+        width: innerWidth,
+        // Going back without having scrolled returns to the exact position.
+        exact: left && scrollY === landed && innerWidth === left.width ? left.from : undefined,
+      };
+      try {
+        sessionStorage.setItem(KEY, JSON.stringify(place));
+      } catch {
+        // Without storage, the next page opens at the top.
+      }
+    });
+  }
+</script>

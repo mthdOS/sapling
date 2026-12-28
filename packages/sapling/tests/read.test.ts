@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 import { toMarkdown } from "../src/lib/markdown";
-import { checkLinks, parse, readPages } from "../src/lib/read";
+import { checkLinks, parse, readPages, splitAtHeadings } from "../src/lib/read";
 import type { Site } from "../src/lib/site";
 
 const site: Site = { name: "Compose", sections: { Start: ["index", "install"], Use: ["menu"] } };
@@ -26,6 +26,26 @@ describe("parse", () => {
   it("says how to start a page that has no title or description", () => {
     expect(() => parse("Text first.")).toThrow("Start the page with its title");
     expect(() => parse("# Tabs\n\n## Use")).toThrow("Follow the title with one paragraph");
+  });
+});
+
+describe("splitAtHeadings", () => {
+  const source =
+    "# Tabs\n\nIntro.\n\n## Use\n\n```md\n## Not a heading\n```\n\n### Use\n\n#### Deeper\n\nText.\n";
+
+  it("gives each part the id its heading has on the page, and skips code and deeper headings", () => {
+    const ids = splitAtHeadings(source).map(({ id }) => id);
+    expect(ids).toEqual([undefined, ...parse(source).headings.map(({ id }) => id)]);
+  });
+
+  it("loses no text", () => {
+    for (const text of [source, "# Tabs\n\nIntro.\n", ""]) {
+      expect(
+        splitAtHeadings(text)
+          .map((part) => part.text)
+          .join(""),
+      ).toBe(text);
+    }
   });
 });
 

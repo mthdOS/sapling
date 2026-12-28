@@ -14,6 +14,7 @@ const label = open ? "View page" : "View Markdown";
 {
   page && (
     <a
+      data-view-link
       href={open ? page.href : markdownOf(page.href)}
       aria-label={label}
       data-open={open ? "" : undefined}
