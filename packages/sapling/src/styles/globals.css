@@ -27,6 +27,16 @@
 }
 
 /*
+ * Compose names one colour scheme at a time. An iPhone that switches to dark with a page open then takes the site for a
+ * light one, and Safari puts its own dark mode offer above the bar. Sapling's theme always follows the system, so it
+ * names both.
+ */
+:root,
+:root.dark {
+  color-scheme: light dark;
+}
+
+/*
  * Compose's paper grain, a layer fixed over the whole screen that is clear unless a page turns it on. Safari on iPhone
  * colours the area behind the clock from what is fixed at the top edge. It found the clear layer there instead of the
  * bar, so text showed above the bar as the page scrolled.
