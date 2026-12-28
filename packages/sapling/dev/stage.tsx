@@ -26,7 +26,11 @@ export function Site() {
   const dark = useDark();
   const [path, setPath] = useState("/");
   const follow = (event: SyntheticEvent<HTMLIFrameElement>) => {
-    setPath(event.currentTarget.contentWindow?.location.pathname ?? "/");
+    const { contentDocument: page } = event.currentTarget;
+    const read = () => setPath(page?.location.pathname ?? "/");
+    read();
+    // Most links change the page without loading the frame again.
+    page?.addEventListener("astro:after-swap", read);
   };
 
   return (

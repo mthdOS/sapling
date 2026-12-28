@@ -70,6 +70,20 @@
   }
 }
 
+/* The content of a page, which lib/router.ts changes. It blurs out, then the next comes into focus. With reduced motion
+   both durations are 0. */
+:is(main, [data-margin]) > * {
+  transition:
+    opacity var(--duration-overlay) var(--ease-standard),
+    filter var(--duration-overlay) var(--ease-standard);
+}
+
+[data-switching] :is(main, [data-margin]) > * {
+  opacity: 0;
+  filter: blur(4px);
+  transition-duration: var(--duration-control);
+}
+
 /* Two icons in one place, one shown at a time. The state is `data-copied` on the button around them. */
 .swap {
   display: grid;
