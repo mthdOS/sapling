@@ -14,6 +14,18 @@
   --bar-height: 3.5rem;
 }
 
+/*
+ * Temporary: delete once compose/packages/ui/src/styles/scroll-mask.css sets these itself. It uses the `animation`
+ * shorthand, which a build merges with the timeline into a declaration that no browser accepts.
+ */
+@supports (animation-timeline: scroll()) {
+  [class*="scroll-mask-"] {
+    animation-name: scroll-mask-y-scroll, scroll-mask-x-scroll;
+    animation-timing-function: linear;
+    animation-timeline: scroll(self block), scroll(self inline);
+  }
+}
+
 @layer base {
   html {
     scroll-padding-block-start: calc(var(--bar-height) + 1rem);

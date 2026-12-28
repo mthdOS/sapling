@@ -19,10 +19,11 @@ import { sections } from "../lib/pages";
     Search
     <Kbd aria-hidden="true" dir="ltr" className="ms-auto bg-transparent">⌘K</Kbd>
   </button>
+  {/* The list fades at each end that has more to scroll to. A link reached with the keyboard stops clear of the fade. */}
   <div
     data-nav-scroll
     data-refresh="nav"
-    class="-ms-3 mt-5 min-h-0 flex-1 overflow-y-auto overscroll-contain py-1 ps-3 pb-6 [scrollbar-width:none] scroll-mask-y-edge-6"
+    class="-ms-3 mt-5 min-h-0 flex-1 scroll-py-(--fade) overflow-y-auto overscroll-contain py-1 ps-3 pb-6 [--fade:min(6rem,20%)] [scrollbar-width:none] scroll-mask-y-edge-(length:--fade) contrast-more:[--fade:0px] forced-colors:[--fade:0px]"
   >
     <Links sections={sections} path={Astro.url.pathname} />
   </div>
@@ -31,13 +32,13 @@ import { sections } from "../lib/pages";
   </div>
 </nav>
 <script is:inline>
-  // Each page is a new document, so bring its own link back into view.
+  // Each page is a new document, so bring its own link back into view, clear of the fade.
   {
     const list = document.querySelector("[data-nav-scroll]");
     const current = list?.querySelector("[aria-current=page]");
     if (current) {
       const offset = current.getBoundingClientRect().top - list.getBoundingClientRect().top;
-      if (offset > list.clientHeight - 60) list.scrollTop = offset - list.clientHeight / 2;
+      if (offset > list.clientHeight * 0.8 - 28) list.scrollTop = offset - list.clientHeight / 2;
     }
   }
 </script>
