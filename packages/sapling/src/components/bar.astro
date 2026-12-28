@@ -4,7 +4,9 @@ import { buttonVariants } from "@compose/ui/components/button";
 import Logo from "./logo.astro";
 import { Menu } from "./menu";
 import View from "./view.astro";
+import site from "@site/docs.config";
 import { sections } from "../lib/pages";
+import { repository } from "../lib/repository";
 
 /** The navigation on narrow screens. */
 ---
@@ -23,6 +25,12 @@ import { sections } from "../lib/pages";
     >
       <SearchIcon />
     </button>
-    <Menu client:media="(width < 64rem)" sections={sections} path={Astro.url.pathname} />
+    <Menu
+      client:media="(width < 64rem)"
+      name={site.name}
+      path={Astro.url.pathname}
+      repository={repository}
+      sections={sections}
+    />
   </div>
 </header>

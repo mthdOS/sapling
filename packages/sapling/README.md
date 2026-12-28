@@ -47,6 +47,10 @@ Safari ignores the theme inside an SVG icon, so `lib/icon.ts` also draws `/favic
 import { Sapling } from "@method/sapling/logo";
 ```
 
+## GitHub link
+
+A site that sets `github` gets a link to its repository, at the bottom of the navigation and in the menu on narrow screens. `src/lib/github.ts` asks GitHub for the star count once per build. A count it can't get is left out with a warning, so GitHub being down never stops a build.
+
 ## Link previews
 
 `/cards/<page>.png` is the image an app shows when someone shares a link to the page. `src/components/card.tsx` is the design, half paper and half ink so that one image suits light and dark chats. `src/lib/card.ts` picks the title's size and draws it with [Takumi](https://takumi.kane.tw/docs), and `src/components/share.astro` adds the tags.

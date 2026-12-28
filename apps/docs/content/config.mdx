@@ -24,6 +24,7 @@ export default site;
 | `sections` | Headings in the navigation, each with its pages in order    | Yes    |
 | `logo`     | A React component that draws the logo at a `size` in pixels | No     |
 | `logoText` | Text beside the logo, if you want something other than `name` | No   |
+| `github`   | The repository to link to, as `owner/name`                  | No     |
 | `share`    | The `title` and `description` in the first page's link preview | No   |
 
 Each name in `sections` is a file, so `quickstart` is `content/quickstart.mdx`. One of them has to be `index`, the first page.
@@ -39,6 +40,18 @@ import { Handbook } from "./logos/handbook";
 ```
 
 Draw it in `currentColor`, so it follows the theme.
+
+## GitHub link
+
+Set `github` to link to the product's repository from the navigation, with the number of stars it has:
+
+```ts
+github: "example/handbook",
+```
+
+The number is read when the site is built, so it changes the next time you build. If GitHub doesn't give a number, the build carries on and the link shows without one.
+
+GitHub limits how often a machine can ask. If your builds run on a shared one, set `GITHUB_TOKEN` in the build's environment to raise the limit.
 
 ## Icons
 

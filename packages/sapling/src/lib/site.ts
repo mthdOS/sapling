@@ -8,6 +8,8 @@ export interface Site {
   logo?: ComponentType<{ size: number }>;
   /** Text beside the logo in the header, in place of `name`. */
   logoText?: string;
+  /** The product's repository on GitHub, as `owner/name`. The navigation links to it with its stars. */
+  github?: `${string}/${string}`;
   /** What a shared link to the first page says. The site's `name` and the page's first paragraph unless set. */
   share?: { title?: string; description?: string };
   /** Headings in the navigation, each with its pages in reading order. A page is a file name in `content/`. */

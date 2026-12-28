@@ -3,6 +3,7 @@ import { buttonVariants } from "@compose/ui/components/button";
 import { Markdown } from "./markdown";
 import { isMarkdown, markdownOf, pageOf } from "../lib/address";
 import { pages } from "../lib/pages";
+import { repository } from "../lib/repository";
 
 /** Switches between a page and its Markdown. An address with no page, such as a missing one, has nothing to switch to. */
 const { pathname } = Astro.url;
@@ -26,7 +27,11 @@ const label = open ? "View page" : "View Markdown";
       <Markdown className="h-auto w-6!" />
       <span
         aria-hidden="true"
-        class="pointer-events-none absolute start-full ms-2 hidden text-xs font-normal whitespace-nowrap text-muted-foreground opacity-0 transition-opacity duration-(--duration-control) group-hover/view:opacity-100 group-focus-visible/view:opacity-100 lg:block"
+        class:list={[
+          "pointer-events-none absolute hidden text-xs font-normal whitespace-nowrap text-muted-foreground opacity-0 transition-opacity duration-(--duration-control) group-hover/view:opacity-100 group-focus-visible/view:opacity-100 lg:block",
+          // The GitHub link takes the room beside the button.
+          repository ? "start-2 bottom-full" : "start-full ms-2",
+        ]}
       >
         {label}
       </span>
