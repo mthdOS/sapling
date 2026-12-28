@@ -3,11 +3,9 @@
 The docs framework by Method Computer.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/sapling-dark.png">
-  <img src="assets/sapling-light.png" width="600" height="315" alt="Sapling, the docs framework by Method Computer">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/starter-dark.png">
+  <img src="assets/starter-light.png" width="1600" height="900" alt="Sapling beside a new site, which has navigation and search on the left and an introduction page to type over">
 </picture>
-
-![A new site: navigation and search on the left, and an introduction page to type over](assets/starter.png)
 
 This is a new site before you change anything. `bun run docs:new <name>` makes one.
 
@@ -33,15 +31,16 @@ bun run docs
 
 ## Commands
 
-| Command                         | Does                                        |
-| ------------------------------- | ------------------------------------------- |
-| `bun run docs`                  | Serve Sapling's docs                        |
-| `bun run docs:new <name>`       | Start another docs site in `apps/<name>`    |
-| `bun run build`                 | Build every site                            |
-| `bun run check` / `bun run fix` | Format and lint                             |
-| `bun run check:types`           | TypeScript 7 across the framework and sites |
-| `bun run test`                  | The framework's tests                       |
-| `bun run ci`                    | Every check, in order                       |
+| Command                          | Does                                        |
+| -------------------------------- | ------------------------------------------- |
+| `bun run docs`                   | Serve Sapling's docs                        |
+| `bun run docs:new <name>`        | Start another docs site in `apps/<name>`    |
+| `bun run build`                  | Build every site                            |
+| `bun run --cwd apps/docs deploy` | Build Sapling's docs and publish them       |
+| `bun run check` / `bun run fix`  | Format and lint                             |
+| `bun run check:types`            | TypeScript 7 across the framework and sites |
+| `bun run test`                   | The framework's tests                       |
+| `bun run ci`                     | Every check, in order                       |
 
 ## Compose
 
