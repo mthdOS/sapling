@@ -1,60 +1,64 @@
 # Pages
 
-To add a page, create a file in `content` and list it in `docs.config.ts`.
+Each page needs an MDX file and one entry in the navigation. The filename determines the URL.
 
 ## Create a page
 
-Say you're documenting a dialog. Create `content/dialog.mdx` and start it like this:
+Create `content/dialog.mdx` with a level-one heading and an introductory paragraph.
 
 ```md
 # Dialog
 
-A window that opens over the page for one short task.
+Use a dialog to rename a project without leaving the project list.
 
 ## Usage
+
+Open the dialog, enter a name and select Save.
 ```
 
-Every page needs a title followed by a short paragraph. The title is also used in the navigation and the browser tab. Search engines can show the paragraph under your link, so make sure it says something useful on its own.
+Sapling uses the first heading as the page title in navigation and the browser tab. The next block must be a paragraph. Write a summary that makes sense on its own in search results.
 
-If you've used other docs tools, you may be looking for the frontmatter. There isn't any, because Sapling gets what it needs from those two lines.
+Omit frontmatter. Sapling reads both values directly from the page.
 
 ## Navigation
 
-Now add the file's name to a section in `docs.config.ts`:
+In the starter’s `docs.config.ts`, add a section for the new page. Keep the existing entries.
 
 ```ts
 sections: {
-  Components: ["button", "dialog", "menu"],
+  Start: ["index", "quickstart"],
+  Write: ["blocks"],
+  Components: ["dialog"],
 },
 ```
 
-Readers see the pages in this order. If you forget this step, you'll get an error that names the file. You'll also get one if you list a page that doesn't exist.
+Open `/dialog` and check that **Dialog** appears under **Components**. The arrays define the reading order. Sapling reports an error if a page is missing, listed twice or absent from the navigation.
 
 ## File names
 
-The file name becomes the address, so `dialog.mdx` ends up at `/dialog`. Keep it short, and put a hyphen between words, as in `date-picker`.
+Store files directly in `content/`. For example, `dialog.mdx` maps to `/dialog`. Separate words with hyphens, as in `date-picker.mdx`.
 
-Your first page has to be called `index`. You can't use `404`, `markdown` or `stageshow`, because Sapling has pages at those addresses already.
+`index.mdx` serves the home page at `/`. Sapling reserves `404`, `markdown` and `stageshow` for its own routes.
 
 ## Links
 
-Link to a page by its address, without `.mdx`:
+Use a root-relative path for a page. Append the heading ID after `#` to link to a section.
 
 ```md
 Read about the [dialog](/dialog), or skip to [how to use it](/dialog#usage).
 ```
 
-You don't have to keep track of links when you rename a page. The next build stops and lists any that still go to the old address.
+When a filename or heading changes, update links to it. The production build reports unresolved internal links. The development server allows them while you write.
 
 ## Markdown copy
 
-Every page has a plain Markdown copy. To see it, click the Markdown button at the bottom of the navigation, or at the top of the page on a phone. Click it again to go back.
+Select **Markdown** to switch between the rendered page and its Markdown view. The control sits below the navigation on desktop and above the page on mobile.
 
-This is useful when you want to give a page to a coding agent. You can also send it the file itself, which has the same address with `.md` at the end, as in [/pages.md](/pages.md). Demos are swapped for their source code, so the agent can read those too.
+To fetch plain Markdown directly, append `.md` to the page name, as in [/pages.md](/pages.md). The home page is `/index.md`. Live demos become source code in the export.
 
-If the agent needs more than one page, give it one of these:
+For tools that read multiple pages, choose an index or the complete text.
 
-- [/llms.txt](/llms.txt) lists every page, with a link and the first paragraph. It follows the [llms.txt format](https://llmstxt.org).
-- [/llms-full.txt](/llms-full.txt) has every page in one file.
+- [/llms.txt](/llms.txt) lists page links and descriptions in the [llms.txt format](https://llmstxt.org).
+- [/llms-full.txt](/llms-full.txt) contains the full documentation in reading order.
 
-Sapling writes both again on every build. Set `site` in `astro.config.ts`, as for [link previews](/config#link-previews), and their links work outside the site too.
+Both files regenerate on each build. Set `site` in `astro.config.ts` to generate absolute links for external readers and [link previews](/config#link-previews).

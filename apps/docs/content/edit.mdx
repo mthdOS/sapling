@@ -1,25 +1,28 @@
 # Editing
 
-You can edit a page right where you're reading it, without hunting for its file.
+Edit a page in the local development server and save changes directly to its MDX source.
 
-Press <Kbd>⌘⌥E</Kbd>, click into some text and type. Your changes are saved to the page's `.mdx` file, so they show up in Git like any other edit. Press <Kbd>⌘⌥E</Kbd> again when you're done. If you're running this site yourself, try it on this paragraph.
+1. Run `npm run dev` and open a page.
+2. Press <Kbd>⌘⌥E</Kbd> on macOS or <Kbd>Ctrl+Alt+E</Kbd> on Windows and Linux.
+3. Change a paragraph and press the shortcut again to leave editing mode.
+4. Check the corresponding file in `content/`. For a page tracked by Git, run `git diff -- content/` to review the edit.
 
-It only works while the site is running on your computer. The editor isn't part of the published site, so nobody can change your docs from there.
+Only the development server includes the editor. Published pages contain no editing controls.
 
 ## Formatting
 
-- Type `/` to add a heading, a list, a code block, a demo or a note.
-- Select some text to make it bold, italic, code or a link.
-- Drag a block by its handle to move it.
+- Type `/` to insert a heading, list, code block, demo or note.
+- Select text to apply bold, italic or inline code, or to add a link.
+- Drag the handle beside a block to reorder it.
 
-If you don't want to remember the shortcut, click the round button at the top left instead. You can drag it to another corner when it's in your way.
+The round button in the top-left corner also toggles editing. Drag it to another corner if it covers the text.
 
-The navigation uses each page's title, so if you change a title, the navigation changes with it.
+Changing the first heading updates the navigation label. The filename still determines the URL.
 
-The editor is [Esqia](https://github.com/jakubkrehel/esqia), by Jakub Krehel.
+Sapling uses [Esqia](https://github.com/jakubkrehel/esqia) by Jakub Krehel for inline editing.
 
 ## Notes
 
-Sometimes you can see that something is wrong, but you'd rather hand it to a coding agent than fix it yourself. That's what the button at the bottom right is for. It comes from [Agentation](https://agentation.dev).
+To report a layout or content issue to a coding agent, open [Agentation](https://agentation.dev) with the bottom-right button.
 
-Click the button, click the part of the page you mean, and write what's wrong. Then copy the note and paste it to your agent. The note says which element you clicked, so you don't have to explain where it is.
+Select the affected element and describe the expected change. Copy the note into your agent’s conversation. The note includes the element you selected.

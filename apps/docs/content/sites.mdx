@@ -1,8 +1,10 @@
 # Create a site
 
-You start with a small site that already works, then change it bit by bit.
+Create a standalone Sapling project and replace the starter’s home page.
 
-You need Node 22.23.4 or later. Pick a name, such as `handbook`, and run these in the folder where you keep your projects:
+With Node.js 22.23.4 or later, run these commands where you keep your projects. The CLI creates `handbook/` and stops if it already exists.
+
+For a different name, start with a lowercase letter. Use only lowercase letters, digits and hyphens.
 
 ```bash
 npx @mthd/sapling handbook
@@ -11,28 +13,28 @@ npm install
 npm run dev
 ```
 
-If you use Bun, write `bunx` for `npx` and `bun` for `npm`.
+For Bun, run `bunx @mthd/sapling handbook`, then `cd handbook`, `bun install` and `bun run dev`.
 
-The last command prints an address. Open it and you'll see a page called "Introduction", with the Method logo above the navigation.
+Open the development URL printed in the terminal. The starter shows **Introduction** with the Method logo above the navigation.
 
-That page is only there to be replaced. Press <Kbd>⌘⌥E</Kbd>, click into the text and start typing.
+Replace the title and opening paragraph in `content/index.mdx`, or [edit the page in the browser](/edit). The navigation label updates with the title.
 
 ## File structure
 
-Your site is in `handbook`. These are the files you'll use:
+The CLI creates these files and directories under `handbook/`.
 
 ```text
-content/          One file for each page
-demos/            Live examples to show on your pages
-docs.config.ts    The site's name, and the order of its pages
-astro.config.ts   Adds Sapling, so you can usually leave it alone
-AGENTS.md         Instructions for coding agents
+content/          MDX pages, including index.mdx at /
+demos/            React examples embedded with Demo
+docs.config.ts    Site identity and navigation
+astro.config.ts   Astro integration and public URL
+AGENTS.md         Project conventions for coding agents
 ```
 
-You'll spend most of your time in `content`. When you add a page there, list it in `docs.config.ts` too, because that's where the navigation comes from.
+Set `name` in `docs.config.ts` to change the site name. For each new `.mdx` file in `content/`, add its name to `sections` once, without the extension.
 
 ## Next steps
 
-- [Add a page](/pages).
-- [Use your own logo](/config#logo).
-- [Deploy the site](/deploy).
+- [Add a page to navigation](/pages).
+- [Replace the default logo](/config#logo).
+- [Publish the generated files](/deploy).

@@ -1,10 +1,10 @@
 # Blocks
 
-Most of a page is ordinary Markdown. Here's what else you can add, and how each one looks.
+Extend Markdown with live React examples, notes, keyboard shortcuts and diagrams.
 
 ## Demo
 
-Use a demo when something is easier to show than to describe. This line runs `demos/button.tsx` and puts its source underneath:
+`<Demo name="button" />` renders the default export of `demos/button.tsx` and displays the file’s source below it.
 
 ```mdx
 <Demo name="button" />
@@ -12,39 +12,39 @@ Use a demo when something is easier to show than to describe. This line runs `de
 
 <Demo name="button" />
 
-To make your own, add a file to `demos` with a React component as its default export. People will copy the whole file into their own project, so write it the way they would. In particular, import from the package they'd install, not from another file in your site.
+Create a `.tsx` file directly in `demos/` and export a React component as the default. Use the filename without its extension as `name`. A missing demo fails the build.
 
-If you're importing a package for the first time, add it to your site's `package.json`.
+Keep the example self-contained so readers can paste it into a project. Import public packages and list them in your site’s `package.json`.
 
 ## Note
 
-Notes are for the thing that would otherwise catch someone out.
+Use `Note` for a constraint that changes how someone follows the surrounding instructions.
 
 ```mdx
 <Note>
-  The path is relative to your stylesheet.
+  Resolve the font URL relative to the stylesheet that declares it.
 </Note>
 ```
 
 <Note>
-  The path is relative to your stylesheet.
+  Resolve the font URL relative to the stylesheet that declares it.
 </Note>
 
-Try to keep it to one or two on a page. If everything is a note, people stop reading them.
+Place the note before the step it affects. Keep the steps themselves in the main text.
 
 ## Keyboard shortcut
 
-Put a shortcut in `Kbd` to make it stand out from the words around it.
+Wrap the keys in `Kbd` to display a shortcut inline. Your application handles the key press.
 
 ```mdx
-Press <Kbd>⌘K</Kbd> to search.
+Open search with <Kbd>⌘K</Kbd> or <Kbd>Ctrl+K</Kbd>.
 ```
 
-Press <Kbd>⌘K</Kbd> to search.
+Open search with <Kbd>⌘K</Kbd> or <Kbd>Ctrl+K</Kbd>.
 
 ## Code
 
-Put the name of the language after the backticks, and [Sugar High](https://sugar-high.vercel.app) highlights the code for you. A language it doesn't know stays plain text. Every code block has a copy button.
+Add a language identifier to a fenced code block for [Sugar High](https://sugar-high.vercel.app) syntax highlighting. Unknown languages render as plain text. Each block includes a copy button.
 
 ````md
 ```ts
@@ -54,7 +54,7 @@ const answer = 42;
 
 ## Diagram
 
-Write a diagram in [Mermaid](https://mermaid.js.org/syntax/flowchart.html), and [Pele](https://pele.run) draws it when the site is built. It uses your site's colours and fonts, in light and in dark.
+Use a `mermaid` fence for a [Mermaid flowchart](https://mermaid.js.org/syntax/flowchart.html). At build time, [Pele](https://pele.run) renders the diagram with the site’s fonts and theme colours.
 
 ````md
 ```mermaid
@@ -72,20 +72,20 @@ flowchart TB
   class write shaded
 ```
 
-The class `shaded` fills a box, so you can set some of them apart. `accTitle` names the diagram for people who use a screen reader. Draw from top to bottom with `TB`, because a wide diagram gets too small to read on a phone.
+Set `accTitle` to give the diagram an accessible name. Apply `shaded` to emphasise a node. Prefer `TB` for a vertical layout that stays legible on narrow screens.
 
 ## Table
 
-Tables are written in Markdown too. If one is too wide for the screen, it scrolls sideways, so you don't need a separate version for phones.
+Use a Markdown table to compare values. Wide tables scroll horizontally within the page.
 
 ```md
-| Key            | What it does   |
+| Key            | Action         |
 | -------------- | -------------- |
-| <Kbd>⌘K</Kbd>  | Opens search   |
-| <Kbd>⌘⌥E</Kbd> | Starts editing |
+| <Kbd>⌘K</Kbd> or <Kbd>Ctrl+K</Kbd> | Open search |
+| <Kbd>⌘⌥E</Kbd> or <Kbd>Ctrl+Alt+E</Kbd> | Toggle editing locally |
 ```
 
-| Key            | What it does   |
+| Key            | Action         |
 | -------------- | -------------- |
-| <Kbd>⌘K</Kbd>  | Opens search   |
-| <Kbd>⌘⌥E</Kbd> | Starts editing |
+| <Kbd>⌘K</Kbd> or <Kbd>Ctrl+K</Kbd> | Open search |
+| <Kbd>⌘⌥E</Kbd> or <Kbd>Ctrl+Alt+E</Kbd> | Toggle editing locally |

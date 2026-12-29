@@ -1,6 +1,6 @@
 # Configuration
 
-The options you set in `docs.config.ts`, and two that belong in `astro.config.ts`.
+Configure navigation, branding and repository links in `docs.config.ts`. Set the public URL and development port in `astro.config.ts`.
 
 ```ts
 import type { Site } from "@mthd/sapling";
@@ -18,85 +18,94 @@ export default site;
 
 ## Options
 
-| Option     | What it sets                                                | Needed |
-| ---------- | ----------------------------------------------------------- | ------ |
-| `name`     | What the site documents, also shown in the browser tab      | Yes    |
-| `sections` | Headings in the navigation, each with its pages in order    | Yes    |
-| `logo`     | A React component that draws the logo at a `size` in pixels | No     |
-| `logoText` | Text beside the logo, if you want something other than `name` | No   |
-| `github`   | A GitHub repository to link to in a footer, as `owner/name` | No     |
-| `tangled`  | A Tangled repository to link to instead, as `owner/name`    | No     |
-| `share`    | The `title` and `description` in the first page's link preview | No   |
+| Option | Value | Required |
+| --- | --- | --- |
+| `name` | Site name for the browser tab and header | Yes |
+| `sections` | Navigation headings mapped to ordered arrays of page names | Yes |
+| `logo` | React component that accepts a numeric `size` in pixels | No |
+| `logoText` | Header text beside the logo | No |
+| `github` | GitHub repository in `owner/name` format | No |
+| `tangled` | Tangled repository in `owner/name` format | No |
+| `share` | Home page preview overrides for `title` and `description` | No |
 
-Each name in `sections` is a file, so `quickstart` is `content/quickstart.mdx`. One of them has to be `index`, the first page.
+Include `index` for the home page. Register each file in `content/` exactly once without its extension. For example, `quickstart` resolves to `content/quickstart.mdx`.
 
 ## Logo
 
-The header shows your logo with the site's `name` beside it. Import the component at the top of the config, then set it as `logo`:
+Assign a React component to `logo`. The header displays the site name beside a custom logo unless you override `logoText`.
 
 ```ts
+import type { Site } from "@mthd/sapling";
 import { Handbook } from "./logos/handbook";
 
 const site: Site = {
   logo: Handbook,
-  // The other options
+  name: "Handbook",
+  sections: { Start: ["index", "quickstart"], Write: ["blocks"] },
 };
+
+export default site;
 ```
 
-Draw it in `currentColor`, so it follows the theme.
+Use `currentColor` for the logo’s fill or stroke so it follows the active theme.
 
-Without a `logo`, the header shows the Method logo, alone unless you set `logoText`.
+Omit `logo` to use the Method mark. The default mark appears alone unless you supply `logoText`.
 
 ## GitHub
 
-Set `github` to add a footer with your latest release, and a link to your repository with its number of stars:
+Set `github` to display a repository link, star count and latest release in the footer. Supply the repository path without the host.
 
 ```ts
 github: "example/handbook",
 ```
 
-The release shows as its tag, such as `v1.2.0`. If your repository has no releases, the footer shows no version.
+The version comes from the latest release tag, such as `v1.2.0`. A repository with tags but no GitHub release has no GitHub version to display.
 
-Both are read when you build the site, so build it again after each release. If GitHub doesn't answer, the footer leaves them out. On a shared build server, set `GITHUB_TOKEN` to raise GitHub's limit on requests.
+Rebuild after a release to refresh the footer. If a request fails, Sapling omits the unavailable value. Set `GITHUB_TOKEN` in the build environment for a higher API rate limit.
 
 ## Tangled
 
-If your repository is on Tangled, set `tangled` to add the footer with your latest version, and a link to your repository with its number of stars:
+Set `tangled` to link the footer to a Tangled repository and display its star count and version.
 
 ```ts
 tangled: "example.tngl.sh/handbook",
 ```
 
-The version is your highest tag, such as `v1.2.0`. Tags for previews, such as `v2.0.0-beta.1`, don't count. As with GitHub, build the site again after each release. If you set `github` too, the footer links to GitHub, and shows the version from Tangled if GitHub has no releases.
+Sapling selects the highest numeric tag with three parts, with or without a leading `v`. It skips prereleases such as `v2.0.0-beta.1`. Rebuild to pick up new tags.
+
+When both hosts are configured, GitHub supplies the link and stars. Sapling uses the Tangled version only if GitHub reports no releases. If the release request fails, the version stays blank.
 
 ## Icons
 
-The browser tab shows your `logo`, light or dark to match the reader's system. For phones and older browsers, add these files to `public`:
+Sapling generates theme-aware tab icons from the logo. Add optional files under `public/` for other browsers and home screens.
 
-| File                                                          | Where it shows                                   |
-| ------------------------------------------------------------- | ------------------------------------------------ |
-| `apple-touch-icon.png`, 180 pixels square                     | The home screen on iPhone and iPad               |
-| `site.webmanifest`                                            | The home screen on Android, with the icons it lists |
-| `favicon-16x16.png`, `favicon-32x32.png`, `favicon-96x96.png` | Tabs in browsers that can't show an SVG          |
+| File | Purpose |
+| --- | --- |
+| `apple-touch-icon.png` | 180 × 180 home screen icon for iOS |
+| `site.webmanifest` | Android home screen settings and icon paths |
+| `favicon-16x16.png`, `favicon-32x32.png`, `favicon-96x96.png` | Fallback tab icons for browsers without SVG support |
 
-Give `apple-touch-icon.png` a solid background, because iPhones turn a clear one black. To open the site from the home screen without the browser's address bar, put `"display": "standalone"` in `site.webmanifest`.
+Give the iOS icon an opaque background. Set `"display": "standalone"` in the manifest to hide the address bar when launched from the home screen.
 
-To replace the icon in the tab, add your own `favicon.svg`. Safari doesn't change it for dark mode, so add `favicon-light.png` and `favicon-dark.png` too, 32 pixels square.
+A custom `public/favicon.svg` disables automatic generation of the tab icons. For Safari theme switching, also provide `favicon-light.png` and `favicon-dark.png` at 32 × 32 pixels.
 
 ## Link previews
 
-Sapling draws an image for every page, which most apps show when someone shares a link to it. The image has the page's title, its first paragraph and your logo. To see one, open `/cards/config.png`, using the name of any page.
+Sapling generates a preview image for each page using the logo, title and opening paragraph. Inspect the result at `/cards/config.png`, replacing `config` with the page name.
 
-Apps need the image's full address, so set the site's own in `astro.config.ts`:
+Set `site` in `astro.config.ts` to the public origin so sharing services receive an absolute image URL.
 
 ```ts
+import { sapling } from "@mthd/sapling";
+import { defineConfig } from "astro/config";
+
 export default defineConfig({
   site: "https://handbook.example.com",
   integrations: [sapling()],
 });
 ```
 
-The first page's image shows the site's `name`. Use `share` to say something else:
+The home page uses `name` and the opening paragraph by default. Override either value with `share` in `docs.config.ts`.
 
 ```ts
 share: {
@@ -107,9 +116,12 @@ share: {
 
 ## Port
 
-To run two sites at once, give each its own port in `astro.config.ts`:
+Set `server.port` in `astro.config.ts` to run multiple development servers on different ports.
 
 ```ts
+import { sapling } from "@mthd/sapling";
+import { defineConfig } from "astro/config";
+
 export default defineConfig({
   integrations: [sapling()],
   server: { port: 4400 },

@@ -1,17 +1,17 @@
 # Preview
 
-If you work on Sapling itself, you can see a site in a browser window and on a phone at the same time. That makes it easier to spot things that don't fit.
+Use the repository’s Stageshow preview to compare desktop and mobile layouts side by side.
 
 <Note>
-  The npm package doesn't include the preview, so a site you made with `npx` has no page at `/stageshow`.
+Sites created with `npx` omit `/stageshow`. To inspect the production build of a standalone site, use [the local preview command](/deploy#test-locally).
 </Note>
 
-Get a copy of [Sapling's repository](https://tangled.org/method.tngl.sh/sapling) and follow the setup in its README. Then `bun run docs` opens the preview. For another site in the repository, run it and go to `/stageshow`.
+Follow the setup instructions in [Sapling’s repository](https://tangled.org/method.tngl.sh/sapling). Run `bun run docs` at the repository root to open Stageshow. For another workspace site, start its development server and visit `/stageshow`.
 
-Click a link in the browser window and the phone goes to the same page. When you save an edit, both of them update.
+Navigate in the desktop view to load the same page in the phone view. Saving a source edit updates both views.
 
-The buttons for editing and leaving notes are only in the browser window. On the phone, they'd cover too much of the page.
+Use the desktop view for inline editing and annotations. The phone view hides these controls.
 
-The site is light or dark to match your computer, so change your system setting to check the other one.
+Switch your system colour scheme to check both themes.
 
-The preview is only there while you work. It isn't part of the published site.
+Stageshow runs only in development. The production build excludes the preview route.

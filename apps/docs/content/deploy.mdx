@@ -1,51 +1,51 @@
 # Deploy
 
-A build is a folder of plain files, so any host for static sites can serve it.
+Publish the contents of `dist/` to a static host at the root of a domain or subdomain.
 
 ## Build
 
-In your site's folder:
+Set `site` in `astro.config.ts` to the production URL for [link previews](/config#link-previews). Run the build from the directory containing `package.json`.
 
 ```bash
 npm run build
 ```
 
-The site is then in `dist`.
+A successful build writes the site to `dist/`. Missing pages or demos and broken internal page or heading links stop the build.
 
 ## Test locally
 
-Serve the build on your machine before you upload it.
+Preview the generated files before deploying them.
 
 ```bash
 npm run preview
 ```
 
-The build has already stopped for any page that is missing, any link between pages that goes nowhere and any demo that doesn't exist.
+Open the printed URL. Follow a navigation link, then reload that page directly to check the route. Run the build again after changing a source file.
 
 ## Host settings
 
-| Setting         | Value            |
-| --------------- | ---------------- |
-| Install command | `npm ci`         |
-| Build command   | `npm run build`  |
-| Output folder   | `dist`           |
-| Node            | 22.23.4 or later |
+| Host setting | npm project |
+| --- | --- |
+| Install | `npm ci` |
+| Build | `npm run build` |
+| Publish directory | `dist` |
+| Node.js | 22.23.4 or later |
 
-Keep `package-lock.json` in Git. `npm ci` needs it, and installs the same versions on the host as on your computer.
+Commit `package-lock.json` so `npm ci` can reproduce the dependency versions used locally.
 
-Before the first build, set the site's address as `site` in `astro.config.ts`. [Link previews](/config#link-previews) have no image without it.
+Set the project root to the folder containing `package.json`. If the host serves a blank site, check that it publishes `dist/` from that folder.
 
-Set two things if the host doesn't do them already:
+Check how the host resolves directory URLs and missing pages.
 
-- Serve `edit/index.html` at `/edit`.
-- Serve `404.html` for an address that doesn't exist.
+- Map a route such as `/edit` to `edit/index.html`.
+- Return `404.html` with a 404 status for an unknown route.
 
 <Note>
-  Give each site a domain or subdomain of its own. Links start at the root, so a site can't live in a folder of another one, such as `example.com/docs`.
+Sapling generates root-relative links. Use a host such as `docs.example.com` instead of mounting the site at `example.com/docs`.
 </Note>
 
 ## Multiple sites
 
-Set up each site as its own project on the host, with its own subdomain. They can share a repository if each one is in its own folder. Choose that folder as the root in the host's settings.
+Create a separate deployment project for each site. In a shared repository, choose the corresponding site directory as each project’s root and assign a distinct domain.
 
-If two addresses should lead to one site, choose one and redirect the other to it permanently. Readers and search engines then settle on a single address.
+For multiple domains serving the same content, select a canonical URL and redirect the others to it permanently.
