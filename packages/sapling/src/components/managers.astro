@@ -1,4 +1,5 @@
 ---
+import { ManagerLogo } from "./manager-logo";
 import { MANAGERS } from "../lib/managers";
 
 /**
@@ -8,7 +9,7 @@ import { MANAGERS } from "../lib/managers";
 ---
 
 <!-- Radio buttons are one group within one form, so each block has its own. Enter submits a form, and with `dialog` that does nothing here. -->
-<form method="dialog">
+<form method="dialog" class="@container">
   <!-- As tall as the copy button with the space around it, so that both sit on one line. -->
   <fieldset
     class="flex h-[calc(var(--control-sm)+--spacing(2))] min-w-0 border-b ps-1 sm:h-[calc(var(--control-xs)+--spacing(2))]"
@@ -17,7 +18,7 @@ import { MANAGERS } from "../lib/managers";
     {
       // The ring follows `:focus`, because Safari's `:focus-visible` doesn't match after an arrow key moves the choice.
       MANAGERS.map((manager, index) => (
-        <label class="relative flex cursor-pointer items-center px-3 text-sm text-muted-foreground transition-colors duration-(--duration-control) after:absolute after:inset-x-3 after:-bottom-px hover:text-foreground has-checked:text-foreground has-checked:after:border-b-2 has-checked:after:border-foreground has-focus:not-in-data-pointer-focus:outline-(length:--focus-ring-width) has-focus:not-in-data-pointer-focus:-outline-offset-2 has-focus:not-in-data-pointer-focus:outline-ring">
+        <label class="relative flex cursor-pointer items-center gap-1.5 px-3 text-sm text-muted-foreground transition-colors duration-(--duration-control) after:absolute after:inset-x-3 after:-bottom-px hover:text-foreground has-checked:text-foreground has-checked:after:border-b-2 has-checked:after:border-foreground has-focus:not-in-data-pointer-focus:outline-(length:--focus-ring-width) has-focus:not-in-data-pointer-focus:-outline-offset-2 has-focus:not-in-data-pointer-focus:outline-ring">
           <input
             type="radio"
             name="package-manager"
@@ -25,6 +26,10 @@ import { MANAGERS } from "../lib/managers";
             checked={index === 0}
             class="sr-only"
           />
+          {/* Four names and four logos don't fit beside the copy button on the narrowest phones. */}
+          <span class="contents @max-[20.75rem]:hidden [&>svg]:size-3.5 [&>svg]:shrink-0">
+            <ManagerLogo manager={manager} />
+          </span>
           {manager}
         </label>
       ))

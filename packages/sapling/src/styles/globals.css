@@ -24,6 +24,14 @@
   color-scheme: light dark;
 }
 
+/* Safari on iPhone paints past the end of the page in the body's colour. Where a footer ends the page, the body has the
+   footer's colour on a phone, and the columns above it have the page's. Outside a layer, like the rule in Compose. */
+@media (width < 64rem) {
+  body:has(> footer) {
+    background-color: var(--shade-5);
+  }
+}
+
 @layer base {
   html {
     scroll-padding-block-start: calc(var(--bar-height) + 1rem);
