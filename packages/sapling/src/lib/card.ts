@@ -1,8 +1,17 @@
 import sans from "@compose/fonts/fonts/ComposeSans/webfonts/ComposeSans-Variable.woff2?inline";
 import serif from "@compose/fonts/fonts/ComposeSerif/webfonts/ComposeSerif-Variable.woff2?inline";
-import { createElement } from "react";
+import { createElement, type CSSProperties } from "react";
 import site from "@site/docs.config";
-import { Card, CARD_SIZE, CardTitle, TEXT_WIDTH, type CardText } from "../components/card";
+import {
+  Card,
+  CARD_SIZE,
+  DESCRIPTION,
+  TEXT_WIDTH,
+  TITLE,
+  type CardText,
+  type Setting,
+} from "../components/card";
+import { evenLines } from "./lines";
 import { measure, render } from "./takumi";
 
 const bytes = (dataUri: string) => Buffer.from(dataUri.slice(dataUri.indexOf(",") + 1), "base64");
@@ -16,17 +25,38 @@ const fonts = [
  * first size, so the images of different pages and sites match. The last one is cut if the title still doesn't fit.
  */
 const TITLES = [
-  { titleSize: 58, titleLines: 3 },
-  { titleSize: 50, titleLines: 4 },
+  { size: 58, most: 3 },
+  { size: 50, most: 4 },
 ];
 
-async function fit(title: string): Promise<(typeof TITLES)[number]> {
-  for (const size of TITLES) {
-    const whole = createElement(CardTitle, { title, ...size, titleLines: 99 });
-    const { height } = await measure(whole, { fonts, width: TEXT_WIDTH });
-    if (height <= size.titleSize * 1.08 * size.titleLines + 1) return size;
+/** The description's sizes, chosen the same way. The larger one fills the width; long descriptions need the smaller. */
+const DESCRIPTIONS = [
+  { size: 34, most: 4 },
+  { size: 30, most: 4 },
+];
+
+/** Sets a text in even lines. Two pixels are kept back, because the words are measured one by one. */
+async function set(text: string, size: number, style: CSSProperties) {
+  const pieces = [...new Set([...text.split(/\s+/), "a", "b", "a b"])];
+  const widths = new Map<string, number>();
+  for (const piece of pieces) {
+    const node = createElement(
+      "div",
+      { style: { ...style, fontSize: size, whiteSpace: "nowrap" } },
+      piece,
+    );
+    widths.set(piece, (await measure(node, { fonts })).width);
   }
-  return TITLES.at(-1)!;
+  return evenLines(text, TEXT_WIDTH - 2, (piece) => widths.get(piece)!);
+}
+
+/** The first setting whose lines fit. If none does, the last one, which wraps by itself and is cut. */
+async function fit(text: string, settings: Setting[], style: CSSProperties): Promise<Setting> {
+  for (const { size, most } of settings) {
+    const lines = await set(text, size, style);
+    if (lines && lines.length <= most) return { size, most, lines };
+  }
+  return settings.at(-1)!;
 }
 
 /** Curly quotes, which Astro gives the same words on the page. */
@@ -35,7 +65,7 @@ const curl = (text: string) => text.replace(/(\w)'/g, "$1’").replace(/"([^"]*)
 /** Draws the image for a shared link, as a PNG. */
 export async function drawCard(text: CardText): Promise<Uint8Array<ArrayBuffer>> {
   const title = curl(text.title);
-  const description = curl(text.description);
+  const description = text.description && curl(text.description);
   const { logo, name } = site;
   const card = createElement(Card, {
     logo,
@@ -43,7 +73,8 @@ export async function drawCard(text: CardText): Promise<Uint8Array<ArrayBuffer>>
     ...text,
     title,
     description,
-    ...(await fit(title)),
+    titleSetting: await fit(title, TITLES, TITLE),
+    descriptionSetting: description ? await fit(description, DESCRIPTIONS, DESCRIPTION) : undefined,
   });
   return new Uint8Array(await render(card, { ...CARD_SIZE, fonts }));
 }

@@ -1,6 +1,6 @@
 # Configuration
 
-Configure navigation, branding and repository links in `docs.config.ts`. Set the public URL and development port in `astro.config.ts`.
+Use `docs.config.ts` for site settings and `astro.config.ts` for the URL and port.
 
 ```ts
 import type { Site } from "@mthd/sapling";
@@ -91,7 +91,7 @@ A custom `public/favicon.svg` disables automatic generation of the tab icons. Fo
 
 ## Link previews
 
-Sapling generates a preview image for each page using the logo, title and opening paragraph. Inspect the result at `/cards/config.png`, replacing `config` with the page name.
+Sapling generates a preview image for each page using the logo, title and opening paragraph. The home page’s image shows the title alone. Inspect the result at `/cards/config.png`, replacing `config` with the page name.
 
 Set `site` in `astro.config.ts` to the public origin so sharing services receive an absolute image URL.
 

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Site } from "../lib/site";
 import { MethodShaded } from "./method";
 
@@ -12,38 +13,52 @@ const INK = { background: "#161616", logo: "#f5f5f5" };
 
 export interface CardText {
   title: string;
-  description: string;
-  /** Left out on the first page, which stands for the whole site. */
+  /** This and the section are left out on the first page, which stands for the whole site. */
+  description?: string;
   section?: string;
 }
 
-interface Props extends CardText, Pick<Site, "logo" | "name"> {
-  /** In pixels. `lib/card.ts` picks it, from how many lines the title needs. */
-  titleSize: number;
-  titleLines: number;
+/** A text in its lines. Without `lines` it wraps by itself, and is cut after `most`. */
+export interface Setting {
+  size: number;
+  lines?: string[];
+  most: number;
 }
 
-/** The title on its own, so it can be measured before the image is drawn. */
-export function CardTitle({
-  title,
-  titleSize,
-  titleLines,
-}: Pick<Props, "title" | "titleSize" | "titleLines">) {
+interface Props extends CardText, Pick<Site, "logo" | "name"> {
+  titleSetting: Setting;
+  descriptionSetting?: Setting;
+}
+
+/** How the two texts look apart from their size, so `lib/card.ts` can measure them before the image is drawn. */
+export const TITLE = {
+  color: PAPER.title,
+  fontFamily: "Compose Serif",
+  letterSpacing: "-0.025em",
+  lineHeight: 1.08,
+} as const;
+export const DESCRIPTION = { fontFamily: "Compose Sans", lineHeight: 1.4 } as const;
+
+function Lines({
+  text,
+  setting: { size, lines, most },
+  style,
+}: {
+  text: string;
+  setting: Setting;
+  style: CSSProperties;
+}) {
+  if (!lines) {
+    const wrap = { lineClamp: most, overflowWrap: "anywhere", width: TEXT_WIDTH } as const;
+    return <div style={{ ...style, ...wrap, fontSize: size }}>{text}</div>;
+  }
   return (
-    <div
-      style={{
-        color: PAPER.title,
-        fontFamily: "Compose Serif",
-        fontSize: titleSize,
-        letterSpacing: "-0.025em",
-        lineClamp: titleLines,
-        lineHeight: 1.08,
-        overflowWrap: "anywhere",
-        textWrap: "balance",
-        width: TEXT_WIDTH,
-      }}
-    >
-      {title}
+    <div style={{ ...style, display: "flex", flexDirection: "column", fontSize: size }}>
+      {lines.map((line) => (
+        <div key={line} style={{ whiteSpace: "nowrap" }}>
+          {line}
+        </div>
+      ))}
     </div>
   );
 }
@@ -52,7 +67,15 @@ export function CardTitle({
  * The image an app shows for a shared link: text on paper, the logo on ink. Apps show one image to everyone, so it
  * has both themes in it and suits a light or a dark chat.
  */
-export function Card({ logo: Logo, name, section, description, titleLines, ...title }: Props) {
+export function Card({
+  logo: Logo,
+  name,
+  section,
+  title,
+  titleSetting,
+  description,
+  descriptionSetting,
+}: Props) {
   return (
     <div style={{ display: "flex", ...CARD_SIZE, fontFamily: "Compose Sans" }}>
       <div
@@ -82,18 +105,14 @@ export function Card({ logo: Logo, name, section, description, titleLines, ...ti
           </div>
         </div>
         <div style={{ flex: 1 }} />
-        <CardTitle {...title} titleLines={titleLines} />
-        <div
-          style={{
-            fontSize: 30,
-            lineClamp: 4,
-            lineHeight: 1.4,
-            marginTop: 30,
-            textWrap: "balance",
-          }}
-        >
-          {description}
-        </div>
+        <Lines text={title} setting={titleSetting} style={TITLE} />
+        {description && descriptionSetting && (
+          <Lines
+            text={description}
+            setting={descriptionSetting}
+            style={{ ...DESCRIPTION, marginTop: 30 }}
+          />
+        )}
       </div>
       <div
         style={{

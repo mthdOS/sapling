@@ -11,7 +11,7 @@ const site: Site = {
   github: "mthdOS/sapling",
   tangled: "method.tngl.sh/sapling",
   share: {
-    title: "Sapling documentation",
+    title: "The docs framework by Method Computer",
     description:
       "Build a static Astro site with Markdown, live React examples and an inline editor.",
   },

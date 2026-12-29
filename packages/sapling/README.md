@@ -57,7 +57,7 @@ A site that sets `tangled` gets the same footer from Tangled. `src/lib/tangled.t
 
 ## Link previews
 
-`/cards/<page>.png` is the image an app shows when someone shares a link to the page. `src/components/card.tsx` is the design, half paper and half ink so that one image suits light and dark chats. `src/lib/card.ts` picks the title's size and draws it with [Takumi](https://takumi.kane.tw/docs), and `src/components/share.astro` adds the tags.
+`/cards/<page>.png` is the image an app shows when someone shares a link to the page. `src/components/card.tsx` is the design, half paper and half ink so that one image suits light and dark chats. `src/lib/lines.ts` breaks the title and description into lines of similar length. `src/lib/card.ts` picks their sizes and draws the image with [Takumi](https://takumi.kane.tw/docs), and `src/components/share.astro` adds the tags.
 
 Takumi doesn't run a browser, so check that it supports a style before using it. It never uses the computer's own fonts either. A letter that isn't in Compose's typefaces or in Takumi's built-in font, which covers Western European languages, is drawn as an empty box and the build prints a warning.
 
