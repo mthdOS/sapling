@@ -36,11 +36,13 @@ const NAMES: [RegExp, string][] = [
   [/@compose\/fonts\//g, "@mthd/compose/fonts/"],
   [/@compose\/symbols\b/g, "@mthd/symbols"],
   [/@method\/sapling\b/g, "@mthd/sapling"],
-  [/\bbun run\b/g, "npm run"],
   [/^.*`\/stageshow`.*\n\n/gm, ""],
   // Compose's own stylesheet names its files for Tailwind.
   [/^@source "[^"]*\/compose\/packages\/ui\/src";\n/gm, ""],
 ];
+
+/** The starter's scripts run with npm. In `src`, `bun run` is the command that an `npm` fence shows for Bun. */
+const STARTER: [RegExp, string][] = [[/\bbun run\b/g, "npm run"]];
 
 const read = (file: string): string => readFileSync(file, "utf8");
 const writeJson = (file: string, value: unknown): void =>
@@ -93,9 +95,10 @@ await build({
 
 for (const file of globSync("**/*.{astro,css,js,md,mdx,ts,tsx}", { cwd: OUT })) {
   const target = path.join(OUT, file);
+  const names = file.startsWith("template") ? [...NAMES, ...STARTER] : NAMES;
   writeFileSync(
     target,
-    NAMES.reduce((text, [from, to]) => text.replaceAll(from, to), read(target)),
+    names.reduce((text, [from, to]) => text.replaceAll(from, to), read(target)),
   );
 }
 

@@ -17,7 +17,8 @@
   document.addEventListener("click", async (event) => {
     if (!(event.target instanceof Element) || !status) return;
     const button = event.target.closest<HTMLElement>("[data-copy]");
-    const code = button?.closest("figure")?.querySelector("pre")?.textContent;
+    // `innerText` leaves out what is hidden, which is the commands for other package managers.
+    const code = button?.closest("figure")?.querySelector("pre")?.innerText;
     if (!button || !code) return;
     const reset = () => {
       for (const copied of document.querySelectorAll("[data-copied]")) copied.removeAttribute("data-copied");

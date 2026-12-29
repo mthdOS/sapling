@@ -1,25 +1,23 @@
-import type { Element, Root } from "hast";
+import type { Element } from "hast";
 import { describe, expect, it } from "vite-plus/test";
 import { highlightFences } from "../src/lib/highlight";
 
-/** What a fence with this language and code becomes. */
-function render(language: string | undefined, code: string): { html: string; pre: Element } {
+/** A fence as it is before `highlightFences`. */
+function fence(language: string | undefined, code: string): Element {
   const className = language === undefined ? undefined : [`language-${language}`];
-  const pre: Element = {
+  const children = [{ type: "text" as const, value: `${code}\n` }];
+  return {
     type: "element",
     tagName: "pre",
     properties: {},
-    children: [
-      {
-        type: "element",
-        tagName: "code",
-        properties: { className },
-        children: [{ type: "text", value: `${code}\n` }],
-      },
-    ],
+    children: [{ type: "element", tagName: "code", properties: { className }, children }],
   };
-  const tree: Root = { type: "root", children: [pre] };
-  highlightFences()(tree);
+}
+
+/** What a fence with this language and code becomes. */
+function render(language: string | undefined, code: string): { html: string; pre: Element } {
+  const pre = fence(language, code);
+  highlightFences()({ type: "root", children: [pre] });
   return { html: String((pre.children[0] as Element).properties["set:html"]), pre };
 }
 
@@ -52,22 +50,25 @@ describe("a fence", () => {
   });
 });
 
+describe("an npm fence", () => {
+  it("holds a command for each package manager", () => {
+    const commands = render("npm", "npm install zod").pre.children.map((code) => {
+      const { properties } = code as Element;
+      return [properties["data-manager"], textOf(String(properties["set:html"]))];
+    });
+    expect(commands).toEqual([
+      ["npm", "npm install zod"],
+      ["pnpm", "pnpm add zod"],
+      ["yarn", "yarn add zod"],
+      ["bun", "bun add zod"],
+    ]);
+  });
+});
+
 describe("a mermaid fence", () => {
   /** Two fences on one page. */
   function draw(...sources: string[]): Element[] {
-    const fences = sources.map((value): Element => ({
-      type: "element",
-      tagName: "pre",
-      properties: {},
-      children: [
-        {
-          type: "element",
-          tagName: "code",
-          properties: { className: ["language-mermaid"] },
-          children: [{ type: "text", value }],
-        },
-      ],
-    }));
+    const fences = sources.map((source) => fence("mermaid", source));
     highlightFences()({ type: "root", children: fences });
     return fences;
   }

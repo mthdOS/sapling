@@ -1,12 +1,16 @@
-const FENCE = /(^```[\s\S]*?^```$)/m;
+/** A fence of four backticks holds one of three as an example, so it's found first. */
+const FENCE = /(^````[\s\S]*?^````$|^```[\s\S]*?^```$)/m;
 
-/** A page as plain Markdown: demos become their source and other components keep only their text. */
+/**
+ * A page as plain Markdown: demos become their source and other components keep only their text. The `npm` fences, which
+ * are Sapling's own, become `bash`.
+ */
 export function toMarkdown(source: string, demo: (name: string) => string): string {
   return source
     .split(FENCE)
     .map((part) =>
       part.startsWith("```")
-        ? part
+        ? part.replace(/^```npm\n/, "```bash\n")
         : part
             .replace(
               /^<Demo name="([^"]+)" \/>$/gm,
