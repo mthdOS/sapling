@@ -54,3 +54,11 @@ it("returns to where going back left the page, even if the browser scrolls on fo
   vi.runAllTimers();
   expect(scrollY).toBe(300);
 });
+
+it("leaves a page that opens within a frame where the router put it", () => {
+  document.dispatchEvent(new Event("astro:before-preparation"));
+  vi.stubGlobal("scrollY", 0);
+  document.dispatchEvent(new Event("astro:after-swap"));
+  vi.runAllTimers();
+  expect(scrollY).toBe(0);
+});
