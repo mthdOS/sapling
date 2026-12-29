@@ -27,6 +27,7 @@ describe("readGitHub", () => {
       host: "GitHub",
       href: "https://github.com/example/handbook",
       stars: "1",
+      version: null,
     });
     expect((await starred(0)).stars).toBe("0");
     expect((await starred(999)).stars).toBe("999");
@@ -40,7 +41,7 @@ describe("readGitHub", () => {
 
   it("shows no version for a repository without releases, and doesn't warn", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-    expect((await starred(1)).version).toBeUndefined();
+    expect((await starred(1)).version).toBeNull();
     expect(warn).not.toHaveBeenCalled();
   });
 

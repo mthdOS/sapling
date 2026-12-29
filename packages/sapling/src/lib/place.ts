@@ -5,10 +5,23 @@ export interface Stop {
   top: number;
 }
 
+/** The room that a link to a section leaves above it, for the bar. */
+const insetOf = (root: Element) =>
+  Number.parseFloat(getComputedStyle(root).scrollPaddingBlockStart) || 0;
+
+/** Whether the page is where a link to this part leads: with the part at the top, or as near to that as it can scroll. */
+export function isAt(part: Element): boolean {
+  const root = document.documentElement;
+  const top = part.getBoundingClientRect().top + scrollY - insetOf(root);
+  const place = Math.min(Math.max(top, 0), root.scrollHeight - root.clientHeight);
+  // Browsers round the place they scroll to.
+  return Math.abs(place - scrollY) < 2;
+}
+
 /** The start, each section and the end of the content on screen. */
 export function measure(): Stop[] {
   const root = document.documentElement;
-  const inset = Number.parseFloat(getComputedStyle(root).scrollPaddingBlockStart) || 0;
+  const inset = insetOf(root);
   const sections = [...document.querySelectorAll<HTMLElement>("main [data-section]")];
   return [
     { top: 0 },

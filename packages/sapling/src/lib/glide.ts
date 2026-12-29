@@ -10,9 +10,28 @@ let timer: ReturnType<typeof setTimeout> | undefined;
 /** The id of the section that the page is on its way to, after a click on a link to it. */
 export const destination = (): string | undefined => root.dataset["gliding"];
 
+/** Ends the trip and says so with a `glideend` event. The page may have stopped short of the section. */
 function arrive(): void {
   clearTimeout(timer);
+  if (!destination()) return;
   delete root.dataset["gliding"];
+  root.dispatchEvent(new Event("glideend"));
+}
+
+/** Moves the page at once. A browser ignores a jump to where the page already is, and carries on with a scroll. */
+function jump(top: number): void {
+  scrollTo({ behavior: "instant", top: top > 0 ? top - 1 : 1 });
+  scrollTo({ behavior: "instant", top });
+}
+
+/** Ends the trip where the page is now. */
+function halt(): void {
+  if (!destination()) return;
+  arrive();
+  const place = scrollY;
+  jump(place);
+  // Chromium scrolls on another thread, which adds its last step to the place after the jump.
+  requestAnimationFrame(() => jump(place));
 }
 
 /** The section of this page that a link leads to. */
@@ -53,4 +72,8 @@ export function startGliding(): void {
   addEventListener("scrollend", arrive);
   // Someone who scrolls has taken over.
   for (const type of ["wheel", "touchmove"]) addEventListener(type, arrive, { passive: true });
+  // So has someone who opens another page or goes back. The router's own listener for `popstate` comes first, so by now
+  // the page is where it was before. A link to a section sends a `popstate` too, without the router's state.
+  document.addEventListener("astro:before-preparation", halt);
+  addEventListener("popstate", ({ state }) => state && halt());
 }

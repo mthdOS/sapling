@@ -18,10 +18,10 @@ async function countStars(path: string, request: typeof fetch): Promise<string> 
   return shortenStars("GitHub", stars);
 }
 
-async function findVersion(path: string, request: typeof fetch): Promise<string | undefined> {
+async function findVersion(path: string, request: typeof fetch): Promise<string | null> {
   const response = await ask(`${path}/releases/latest`, request);
   // GitHub's answer for a repository that has no releases.
-  if (response.status === 404) return undefined;
+  if (response.status === 404) return null;
   if (!response.ok) throw new Error(`GitHub answered ${response.status}`);
   const { tag_name: tag } = (await response.json()) as { tag_name?: unknown };
   if (typeof tag !== "string") throw new Error("GitHub's answer has no tag");

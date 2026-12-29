@@ -4,8 +4,8 @@ export interface Repository {
   href: string;
   /** Shortened from a thousand, as in `1.2k`. Missing when the host didn't give the number. */
   stars?: string;
-  /** The latest release, as its tag names it. Missing without a release, or when the host didn't give one. */
-  version?: string;
+  /** The latest release, as its tag names it. `null` without a release, and missing when the host didn't answer. */
+  version?: string | null;
 }
 
 const PATH = /^[\w.-]+\/[\w.-]+$/;
@@ -27,11 +27,11 @@ export function shortenStars(host: Repository["host"], stars: unknown): string {
 }
 
 /** Waits for a reading, and leaves it out with a warning if it fails, so that the site still builds. */
-export async function orWarn(
+export async function orWarn<Reading>(
   path: string,
   missing: string,
-  reading: Promise<string | undefined>,
-): Promise<string | undefined> {
+  reading: Promise<Reading>,
+): Promise<Reading | undefined> {
   try {
     return await reading;
   } catch (error) {

@@ -27,19 +27,16 @@ async function countStars(server: Promise<string>, request: typeof fetch): Promi
 }
 
 /** Finds the highest version among the tags, such as `v1.2.0`. Previews such as `v2.0.0-beta.1` don't count. */
-async function findVersion(
-  server: Promise<string>,
-  request: typeof fetch,
-): Promise<string | undefined> {
+async function findVersion(server: Promise<string>, request: typeof fetch): Promise<string | null> {
   const response = await request(await server, { signal: AbortSignal.timeout(5000) });
   if (!response.ok) throw new Error(`Tangled answered ${response.status}`);
   // Git's list of branches and tags, one to a line.
   const tags = [...(await response.text()).matchAll(/ refs\/tags\/(v?\d+\.\d+\.\d+)$/gm)];
   const order = new Intl.Collator("en", { numeric: true });
-  return tags
+  const versions = tags
     .map(([, tag = ""]) => tag)
-    .toSorted((a, b) => order.compare(a.replace("v", ""), b.replace("v", "")))
-    .at(-1);
+    .toSorted((a, b) => order.compare(a.replace("v", ""), b.replace("v", "")));
+  return versions.at(-1) ?? null;
 }
 
 /** Reads the stars and the latest version of `owner/name` on Tangled. What it can't read is left out. */

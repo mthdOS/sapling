@@ -37,7 +37,7 @@ describe("readTangled", () => {
   it("counts each person's star once, and shortens the count", async () => {
     const request = tangled(() => Response.json({ count: 1300, distinctAuthors: 1234 }));
     const repository = await readTangled(PATH, request);
-    expect(repository).toEqual({ host: "Tangled", href: HREF, stars: "1.2k" });
+    expect(repository).toEqual({ host: "Tangled", href: HREF, stars: "1.2k", version: null });
     expect(describeRepository("Handbook", repository)).toBe("Handbook on Tangled, 1.2k stars");
     const asked = request.mock.calls.map(([url]) => new URL(String(url)).searchParams);
     expect(asked.map((search) => search.get("subject"))).toContain(IDENTIFIER);
@@ -75,7 +75,9 @@ describe("readTangled", () => {
       offline,
     ];
     for (const request of failures) {
-      expect(await readTangled(PATH, request)).toEqual({ host: "Tangled", href: HREF });
+      const repository = await readTangled(PATH, request);
+      expect(repository).toMatchObject({ host: "Tangled", href: HREF });
+      expect(repository.stars).toBeUndefined();
     }
     // Without the address there are no tags either, which is a second warning.
     expect(warn).toHaveBeenCalledTimes(failures.length + 2);

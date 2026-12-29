@@ -42,25 +42,36 @@ const { headings } = Astro.props;
 
 <script>
   import { destination } from "../lib/glide";
+  import { isAt } from "../lib/place";
+
+  /** The heading that a link named, and where the page was when it was last on the way there. */
+  let chosen: { id: string; at: number } | undefined;
 
   /**
-   * Marks the last heading above the upper third of the screen, or the last one once the page can scroll no further. On
-   * the way to a heading, marks that one.
+   * Marks the last heading above the upper third of the screen, or the last one once the page can scroll no further. A
+   * heading that a link named is marked on the way there, and until the page scrolls again: near the end of the page, it
+   * may not reach the top.
    */
   function update() {
     // Read each time, because an edit in development replaces the list.
     const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-outline] a")];
+    const idOf = (link: HTMLAnchorElement) => decodeURIComponent(link.hash.slice(1));
     const root = document.documentElement;
+    const going = destination();
+    if (going) chosen = { id: going, at: scrollY };
+    // A key, the scrollbar or going back can leave the page somewhere else.
+    else if (chosen) {
+      const heading = document.getElementById(chosen.id);
+      if (chosen.at !== scrollY || !heading || !isAt(heading)) chosen = undefined;
+    }
     const atEnd =
       root.scrollTop > 0 && root.scrollTop + root.clientHeight >= root.scrollHeight - 2;
     const passed = links.filter((link) => {
-      const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+      const heading = document.getElementById(idOf(link));
       return heading && heading.getBoundingClientRect().top < root.clientHeight / 3;
     });
-    const going = destination();
     const current =
-      links.find((link) => going && decodeURIComponent(link.hash.slice(1)) === going) ??
-      (atEnd ? links : passed).at(-1);
+      links.find((link) => idOf(link) === chosen?.id) ?? (atEnd ? links : passed).at(-1);
     for (const link of links) {
       if (link === current) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
@@ -70,5 +81,6 @@ const { headings } = Astro.props;
   update();
   addEventListener("scroll", update, { passive: true });
   addEventListener("resize", update);
+  document.documentElement.addEventListener("glideend", update);
   document.addEventListener("astro:after-swap", update);
 </script>
