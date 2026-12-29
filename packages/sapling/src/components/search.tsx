@@ -27,7 +27,12 @@ function Palette({
   // `Command` sorts its items before the ones a new search adds are on the page, so the order is decided here.
   return (
     <Command label="Search the docs" loop shouldFilter={false} size="compact">
-      <CommandSearch onValueChange={setQuery} placeholder="Page or heading" value={query} />
+      <CommandSearch
+        enterKeyHint="go"
+        onValueChange={setQuery}
+        placeholder="Page or heading"
+        value={query}
+      />
       <CommandList>
         <CommandEmpty>No page matches. Try a shorter word.</CommandEmpty>
         {search(sections, query).map((section) => (
